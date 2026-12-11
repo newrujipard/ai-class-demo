@@ -1,0 +1,53 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>แผนเที่ยวครอบครัว (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>.day{margin-bottom:14px}.stop{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}.stop:last-child{border:0}.tm{font:600 13px Prompt;min-width:52px;color:var(--a1)}.stop a{margin-left:auto;font-size:13px;color:var(--a1);font-weight:600;text-decoration:none;white-space:nowrap}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=number],select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;background:var(--panel);color:var(--ink);width:110px}
+.cd{font:600 44px Prompt}</style>
+<script src="shared.js"></script></head>
+<body><div id="app"></div>
+<script>
+const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const DAYS = [
+  {t: "วันที่ 1 · เดินทางถึงโอซาก้า", s: [["09:30", "ถึงสนามบินคันไซ (KIX)", "Kansai International Airport"], ["12:00", "รับรถเช่า + มื้อเที่ยง", "Kansai Airport Rinku Town"], ["15:00", "เช็กอินที่พัก โดทงบุริ", "Dotonbori Osaka"], ["18:30", "เดินเล่น ตะลุยอาหารริมคลอง", "Dotonbori Glico Sign"]]},
+  {t: "วันที่ 2 · โอซาก้า", s: [["09:00", "ปราสาทโอซาก้า", "Osaka Castle"], ["13:00", "คุโรมง มาร์เก็ต", "Kuromon Ichiba Market"], ["16:00", "อุเมดะ สกายบิลดิ้ง", "Umeda Sky Building"]]},
+  {t: "วันที่ 3 · เกียวโต", s: [["08:30", "ฟุชิมิ อินาริ", "Fushimi Inari Taisha"], ["12:30", "ตลาดนิชิกิ", "Nishiki Market"], ["15:00", "คิโยมิซุเดระ", "Kiyomizu-dera"], ["18:00", "ย่านกิออน", "Gion Kyoto"]]},
+  {t: "วันที่ 4 · อาราชิยาม่า & นารา", s: [["09:00", "ป่าไผ่อาราชิยาม่า", "Arashiyama Bamboo Grove"], ["13:30", "สวนกวางนารา", "Nara Park"], ["16:00", "วัดโทไดจิ", "Todai-ji"]]},
+  {t: "วันที่ 5 · ช้อปปิ้ง & บินกลับ", s: [["10:00", "ช้อปปิ้งชินไซบาชิ", "Shinsaibashi Osaka"], ["14:00", "คืนรถเช่า", "Kansai Airport car rental return"], ["17:30", "เช็กอินขากลับ", "Kansai International Airport"]]}
+];
+const HOUSE = [{n: "ครอบครัว A (4 คน)", p: 4}, {n: "ครอบครัว B (4 คน)", p: 4}];
+const FL = [["ตั๋วเครื่องบินไป-กลับ (ต่อคน)", 15800], ["รถเช่า 7 ที่นั่ง x2 คัน (ทั้งหมด)", 38400], ["ที่พัก 4 คืน (ทั้งหมด)", 96000], ["ค่าเข้าสถานที่ (ผู้ใหญ่ 6 / เด็ก 2)", 7600], ["ค่าอาหารและเบ็ดเตล็ด (ทั้งหมด)", 72000]];
+const TASK = ["จองตั๋วเครื่องบินครบ 8 ที่นั่ง", "จองรถเช่า + ใบขับขี่สากล", "จองที่พัก (ยกเลิกฟรีถึง 14 วันก่อน)", "ซื้อประกันเดินทาง", "ซื้อซิมหรือเช่า Wi-Fi", "แลกเงินเยนล่วงหน้า"];
+let rate = 0.245, buf = 10;
+Dash.init({
+  theme: "emerald", logo: "T", brand: "Family Trip", title: "แผนเที่ยวครอบครัว โอซาก้า–เกียวโต 5 วัน",
+  desc: "แผนรายวันพร้อมปุ่มเปิด Google Maps ตั๋วเครื่องบิน รถเช่า ที่พัก และตัวหารเงินระหว่างครอบครัว เป็นตัวอย่างทริปทั่วไป ข้อมูลทั้งหมดสมมติ",
+  tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "pl", label: "แผนเที่ยว + แผนที่", icon: "map"}, {id: "tk", label: "ตั๋ว & ที่พัก & รถ", icon: "plane"}, {id: "bg", label: "งบ + ใครจ่าย", icon: "wallet"}, {id: "td", label: "ต้องทำ", icon: "check"}],
+  render(tab, el) {
+    if (tab === "ov") {
+      const days = Math.ceil((new Date(2027, 1, 12) - TODAY) / 864e5);
+      el.innerHTML = `<div class="grid g3"><div class="glass kpi main card"><small>นับถอยหลังสู่วันเดินทาง (12 ก.พ. 2570)</small><div class="cd">${days} วัน</div></div><div class="glass kpi card"><small>ผู้เดินทาง</small><div class="num">8 คน</div><small>2 ครอบครัว · รถ 2 คัน</small></div><div class="glass kpi card"><small>เที่ยวทั้งหมด</small><div class="num">5 วัน 4 คืน</div></div></div>
+      <div class="glass card"><h3>วันสำคัญ</h3><table><tr><td>12 ก.พ.</td><td>บินถึงโอซาก้า รับรถเช่า</td></tr><tr><td>13–15 ก.พ.</td><td>เที่ยวโอซาก้า เกียวโต นารา</td></tr><tr><td>16 ก.พ.</td><td>คืนรถ บินกลับกรุงเทพฯ</td></tr></table></div>`;
+    }
+    if (tab === "pl") el.innerHTML = DAYS.map(d => `<div class="glass card day"><h3>${d.t}</h3>${d.s.map(s => `<div class="stop"><span class="tm">${s[0]}</span><span>${s[1]}</span><a target="_blank" rel="noopener" href="${MAP(s[2])}">เปิด Google Maps ↗</a></div>`).join("")}</div>`).join("");
+    if (tab === "tk") el.innerHTML = `<div class="grid g3">
+      <div class="glass card"><h3>✈ ตั๋วเครื่องบิน</h3><table><tr><td>ขาไป</td><td>12 ก.พ. 08:10 → 15:40</td></tr><tr><td>ขากลับ</td><td>16 ก.พ. 18:20 → 23:05</td></tr><tr><td>ผู้โดยสาร</td><td>8 คน (ผู้ใหญ่ 6 / เด็ก 2)</td></tr><tr><td>สถานะ</td><td><span class="badge b-ok">จองแล้ว</span></td></tr></table></div>
+      <div class="glass card"><h3>🚗 รถเช่า</h3><table><tr><td>รถ</td><td>มินิแวน 7 ที่นั่ง x2</td></tr><tr><td>รับรถ</td><td>12 ก.พ. 12:00 สนามบิน</td></tr><tr><td>คืนรถ</td><td>16 ก.พ. 14:00</td></tr><tr><td>สถานะ</td><td><span class="badge b-warn">รอยืนยัน</span></td></tr></table></div>
+      <div class="glass card"><h3>🛏 ที่พัก</h3><table><tr><td>ที่พัก</td><td>อพาร์ตเมนต์ใกล้โดทงบุริ</td></tr><tr><td>เช็กอิน</td><td>12 ก.พ. 15:00</td></tr><tr><td>เช็กเอาต์</td><td>16 ก.พ. 10:00</td></tr><tr><td>สถานะ</td><td><span class="badge b-ok">จองแล้ว</span></td></tr></table><p style="margin:8px 0 0"><a class="btn ghost" target="_blank" rel="noopener" href="${MAP("Dotonbori Osaka")}">ดูแผนที่ ↗</a></p></div></div>`;
+    if (tab === "bg") {
+      const people = HOUSE.reduce((a, h) => a + h.p, 0);
+      const rows = FL.map(([n, v], i) => [n, i === 0 ? v * people : v]);
+      const total = rows.reduce((a, r) => a + r[1], 0), withBuf = total * (1 + buf / 100);
+      el.innerHTML = `<div class="grid g3"><div class="glass kpi main card"><small>งบรวม (เยน) + สำรอง ${buf}%</small><div class="num">¥${fmt(withBuf)}</div></div><div class="glass kpi card"><small>เทียบเป็นบาท</small><div class="num">${baht(withBuf * rate)}</div></div><div class="glass kpi card"><small>ต่อคน</small><div class="num">${baht(withBuf * rate / people)}</div></div></div>
+      <div class="grid g2"><div class="glass card"><h3>รายการค่าใช้จ่าย</h3><table>${rows.map(r => `<tr><td>${r[0]}</td><td class="r">¥${fmt(r[1])}</td></tr>`).join("")}<tr><td><b>รวม</b></td><td class="r"><b>¥${fmt(total)}</b></td></tr></table>
+        <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">เรทเยน→บาท <input type="number" id="rt" step="0.001" value="${rate}"> เงินสำรอง <select id="bf">${[0, 5, 10, 15].map(x => `<option ${x === buf ? "selected" : ""} value="${x}">${x}%</option>`).join("")}</select></p></div>
+      <div class="glass card"><h3>แต่ละครอบครัวจ่ายเท่าไหร่ (หารตามจำนวนคน)</h3><table>${HOUSE.map(h => `<tr><td>${h.n}</td><td class="r">${baht(withBuf * rate * h.p / people)}</td></tr>`).join("")}</table>
+        <p class="note">สมมติครอบครัว A จ่ายค่าที่พักไปก่อน ¥96,000 และครอบครัว B จ่ายค่ารถ ¥38,400 ระบบจะบอกว่าใครต้องโอนให้ใครเท่าไหร่ ผมทำส่วนนี้ให้เป็นสูตรในชีตได้</p></div></div>`;
+      $("#rt").onchange = e => { rate = +e.target.value || rate; Dash.render(); }; $("#bf").onchange = e => { buf = +e.target.value; Dash.render(); };
+    }
+    if (tab === "td") el.innerHTML = `<div class="glass card"><h3>รายการที่ต้องทำก่อนเดินทาง</h3>${TASK.map((t, i) => `<label class="stop" style="cursor:pointer"><input type="checkbox" ${i < 2 ? "checked" : ""}> ${t}</label>`).join("")}<p class="note">ติ๊กได้เลยในหน้านี้ (ตัวอย่างไม่ได้บันทึกค่า)</p></div>`;
+  }
+});
+Dash.status(false); document.getElementById("livetxt").textContent = "ตัวอย่างแผนเที่ยว (ข้อมูลฝังในหน้า)";
+</script></body></html>

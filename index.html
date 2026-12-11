@@ -1,0 +1,88 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เรียนทำระบบธุรกิจด้วย AI จาก Google Sheet ที่คุณมีอยู่แล้ว</title>
+<meta name="description" content="คลาสสำหรับเจ้าของ SME: เปลี่ยนไฟล์ Excel/Google Sheet เป็น dashboard ออนไลน์ที่อัปเดตเอง โดยไม่ต้องเขียนโค้ดเป็น ดูตัวอย่างระบบจริงที่ใช้งานในธุรกิจของผู้สอน (ข้อมูลในหน้านี้เป็นข้อมูลสมมติ)">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--bg:#f6f6f4;--card:#fff;--mute:#666;--hl:#C6F432;--line:rgba(0,0,0,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Prompt,sans-serif;margin:0;line-height:1.25}
+.hero{min-height:92vh;display:flex;align-items:center;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:56px;padding-bottom:56px}
+.eyebrow{display:inline-block;background:var(--hl);color:var(--ink);font:600 13px Prompt;padding:5px 14px;border-radius:99px;margin-bottom:22px}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:700;max-width:860px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--hl)}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:660px;color:#d6d6d0;margin:22px 0 32px}
+.btn{display:inline-block;padding:14px 26px;min-height:48px;border-radius:14px;font:600 16px Prompt;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.p{background:var(--hl);color:var(--ink)}.btn.g{border:1.5px solid rgba(255,255,255,.4);color:#fff;margin-left:10px}
+.fact{margin-top:38px;color:#b9b9b2;font-size:14.5px;border-left:3px solid var(--hl);padding-left:14px;max-width:560px}
+section{padding:84px 0}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:12px}
+.sub{color:var(--mute);max-width:680px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px -22px rgba(0,0,0,.5)}
+.card h3{font-size:19px;margin:10px 0 6px}.card p{margin:0 0 16px;color:var(--mute);font-size:15px;flex:1}
+.tag{font:600 12px Prompt;padding:3px 12px;border-radius:99px;background:#eee;align-self:flex-start}.tag.real{background:var(--hl)}
+.go{font:600 15px Prompt}.go:after{content:" →";transition:margin .2s}.card:hover .go:after{margin-left:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--hl);font:600 17px Prompt;margin-bottom:12px}
+.step h3{font-size:18px;margin-bottom:6px}.step p{margin:0;color:var(--mute);font-size:15px}
+.dark{background:var(--ink);color:#fff}.dark .sub{color:#c9c9c3}
+.sheet{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.cta{background:var(--hl);color:var(--ink);text-align:center;padding:76px 0}.cta .btn{background:var(--ink);color:#fff}
+.note{font-size:13px;color:var(--mute)}
+footer{padding:28px 0;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:560px){.btn.g{margin:12px 0 0}section{padding:60px 0}}
+@media(prefers-reduced-motion:no-preference){.hero .wrap>*{animation:in .7s both}.hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(4){animation-delay:.24s}@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">คลาสสำหรับเจ้าของ SME</span>
+  <h1>เปลี่ยนไฟล์ <em>Excel / Google Sheet</em> ที่คุณมีอยู่แล้ว ให้เป็น dashboard ที่อัปเดตเอง</h1>
+  <p>เรียนทำเว็บแดชบอร์ดและระบบติดตามงานของธุรกิจตัวเองด้วย AI โดยไม่ต้องเขียนโค้ดเป็น กรอกข้อมูลในชีตเหมือนเดิม หน้าเว็บเปลี่ยนตามเอง</p>
+  <a class="btn p" href="#demos">ลองเปิดระบบตัวอย่าง</a><a class="btn g" href="#join">สนใจเรียน</a>
+  <div class="fact">ทุกตัวอย่างข้างล่างทำจากระบบที่ผู้สอนใช้งานจริงในธุรกิจตัวเอง ข้อมูลในหน้านี้เปลี่ยนเป็นข้อมูลสมมติแล้ว</div>
+</div></header>
+
+<section id="demos"><div class="wrap">
+  <h2>ตัวอย่างที่เปิดดูและกดเล่นได้</h2>
+  <p class="sub">ทุกอันเปิดได้เลย ไม่ต้องล็อกอิน ใช้ข้อมูลสมมติ ลองกดเปลี่ยนแท็บ เลือกช่วงวันที่ ค้นหา ลากแถบคิดกำไร</p>
+  <div class="grid">
+    <a class="card" href="sign.html"><span class="tag">ร้านบริการ</span><h3>Dashboard ร้านทำป้าย</h3><p>ยอดขาย ชนิดงาน ช่องทางลูกค้า ยอดค้างชำระ เลือกช่วงวันที่ได้ เทียบกับช่วงก่อนหน้า</p><span class="go">เปิดดู</span></a>
+    <a class="card" href="ops.html"><span class="tag">ทีมงาน</span><h3>Operation Board</h3><p>บอร์ดติดตามงานตามขั้นตอน ใครรับผิดชอบ ต้องทำอะไรต่อ มีค้นหาและตัวกรอง</p><span class="go">เปิดดู</span></a>
+    <a class="card" href="clinic.html"><span class="tag">คลินิก / ความงาม</span><h3>Dashboard คลินิก</h3><p>รายได้ตามบริการ คนไข้ใหม่/มาซ้ำ วันที่คนแน่น และช่องทางที่พาคนเข้ามา ลูกค้าแสดงเป็นรหัส</p><span class="go">เปิดดู</span></a>
+    <a class="card" href="calendar.html"><span class="tag">นัดหมาย</span><h3>ตารางนัดคลินิก</h3><p>ปฏิทินรายสัปดาห์จากชีต สีบอกสถานะ ยืนยันแล้ว รอยืนยัน ยกเลิก</p><span class="go">เปิดดู</span></a>
+    <a class="card" href="camp.html"><span class="tag">ค่าย / ทริปกลุ่ม</span><h3>บริหารแคมป์กีฬาเด็ก</h3><p>ผังที่นั่ง การเก็บเงินเป็นงวด ตั๋วเครื่องบิน ต้นทุน และเครื่องคิดจุดคุ้มทุน</p><span class="go">เปิดดู</span></a>
+    <a class="card" href="trip.html"><span class="tag">ส่วนตัว / ครอบครัว</span><h3>แผนเที่ยวครอบครัว</h3><p>แผนรายวันพร้อมปุ่มเปิด Google Maps ตั๋ว ที่พัก รถเช่า และตัวหารเงินระหว่างครอบครัว</p><span class="go">เปิดดู</span></a>
+    <a class="card" href="https://n7sportwear.com/" target="_blank" rel="noopener"><span class="tag real">เว็บจริง · ใช้งานอยู่</span><h3>เว็บออกแบบเสื้อฟุตบอล</h3><p>ลูกค้าออกแบบชุดทีมแบบ 3D 8 ขั้น เห็นราคาทันที แล้วส่งแบบเข้า LINE ร้าน นี่คือเว็บขายของจริง ไม่ใช่ตัวอย่าง</p><span class="go">เปิดเว็บจริง</span></a>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap sheet">
+  <div style="flex:1 1 360px"><h2>ข้างหลังทุกหน้า คือ Google Sheet หน้าตาแบบนี้</h2>
+  <p class="sub" style="margin:0">เปิดชีตตัวอย่างดูได้เลย แก้ตัวเลขในชีต แล้วกลับมารีเฟรช dashboard จะเปลี่ยนตาม นี่คือหัวใจของที่เราจะเรียนกัน</p></div>
+  <a class="btn p" href="https://docs.google.com/spreadsheets/d/1MLNmx_FSUr0hqhx3-45rQEw94OF4ZbWYEJFE1NDXSCU/edit" target="_blank" rel="noopener">เปิดชีตตัวอย่าง</a>
+</div></section>
+
+<section id="learn"><div class="wrap">
+  <h2>ในคลาสเราทำอะไรกัน</h2><p class="sub">เรียนด้วยการลงมือทำกับข้อมูลของธุรกิจคุณเอง ไม่ใช่ฟังทฤษฎี</p>
+  <div class="steps">
+    <div class="step"><h3>จัดข้อมูลในชีตให้พร้อม</h3><p>วางโครงตารางที่ AI อ่านง่าย และกรอกง่ายสำหรับทีมคุณ</p></div>
+    <div class="step"><h3>ให้ AI สร้างหน้า dashboard</h3><p>เริ่มจากแม่แบบของผู้สอน บอกสิ่งที่อยากเห็นเป็นภาษาไทย ให้ AI สร้างและแก้ให้</p></div>
+    <div class="step"><h3>เชื่อมชีตให้อัปเดตอัตโนมัติ</h3><p>ข้อมูลเปลี่ยนในชีต หน้าเว็บเปลี่ยนเอง ไม่ต้องส่งไฟล์ซ้ำ</p></div>
+    <div class="step"><h3>ขึ้นเว็บ GitHub ฟรี</h3><p>ได้ลิงก์ของตัวเองที่เปิดจากมือถือได้ แล้วตกแต่งสี โลโก้ ให้เป็นของร้านคุณ</p></div>
+  </div>
+  <p class="note" style="margin-top:22px">ผู้เรียนได้แม่แบบและชุดคำสั่ง (สกิล) ที่ผู้สอนใช้จริง กลับไปต่อยอดกับธุรกิจตัวเองได้</p>
+</div></section>
+
+<section class="cta" id="join"><div class="wrap">
+  <h2>สนใจเรียน หรืออยากให้ช่วยวางระบบให้ธุรกิจคุณ</h2>
+  <p style="max-width:600px;margin:10px auto 26px">ทักมาบอกว่าธุรกิจคุณเก็บข้อมูลอะไรอยู่ใน Excel หรือ Google Sheet จะได้คุยว่าทำ dashboard อะไรให้ใช้งานได้จริงเป็นอย่างแรก</p>
+  <!-- TODO: ใส่ลิงก์ LINE หรือ Facebook ของคุณนิวตรงนี้ -->
+  <a class="btn" href="#join" id="contactBtn">ทักคุยเรื่องคลาส</a>
+</div></section>
+
+<footer><div class="wrap">ข้อมูลทุกตัวอย่างในเว็บนี้เป็นข้อมูลสมมติ ยกเว้นเว็บออกแบบเสื้อฟุตบอลที่เป็นเว็บจริง · สร้างด้วย Claude + Google Sheet + GitHub Pages</div></footer>
+</body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>บริหารแคมป์กีฬาเด็ก (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.seat{border-radius:14px;padding:10px;font-size:12.5px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent)}
+.seat b{font:600 18px Prompt;display:block}.s-full{background:color-mix(in srgb,var(--good) 22%,var(--panel))}.s-part{background:color-mix(in srgb,#e0a100 24%,var(--panel))}.s-wait{background:color-mix(in srgb,var(--bad) 18%,var(--panel))}.s-free{opacity:.6;border-style:dashed}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:10px 0 0}.leg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+input[type=range]{width:100%;accent-color:var(--a1)}</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script><script src="shared.js"></script></head>
+<body><div id="app"></div>
+<script>
+let SEATS = [], COSTS = [];
+const cls = {"จ่ายครบ": "s-full", "จ่ายบางส่วน": "s-part", "รอมัดจำ": "s-wait", "ว่าง": "s-free"};
+Dash.init({
+  theme: "sea", logo: "C", brand: "Youth Camp", title: "บริหารแคมป์กีฬาเด็ก ต่างประเทศ",
+  desc: "ผังที่นั่ง การจ่ายเงิน ตั๋วเครื่องบิน และต้นทุนของแคมป์ 19 ที่นั่ง (13 วัน) ตัวอย่างข้อมูลสมมติ ใช้ได้กับค่ายหรือทริปกลุ่มที่เก็บเงินเป็นงวด",
+  tabs: [{id: "ov", label: "ผังที่นั่ง", icon: "seat"}, {id: "fn", label: "การเงิน & กำไร", icon: "wallet"}, {id: "tk", label: "ตั๋วเครื่องบิน", icon: "plane"}],
+  render(tab, el) {
+    const taken = SEATS.filter(s => s.status !== "ว่าง"), rec = sum(SEATS, s => s.paid), exp = sum(taken, s => s.price), cost = sum(COSTS, c => c.amount);
+    if (tab === "ov") {
+      const c = groupSum(SEATS, "status");
+      el.innerHTML = `<div class="grid"><div class="glass kpi main card"><small>ที่นั่งที่ขายแล้ว</small><div class="num">${taken.length} / ${SEATS.length}</div></div>
+      <div class="glass kpi card"><small>จ่ายครบ</small><div class="num">${c["จ่ายครบ"] || 0}</div></div><div class="glass kpi card"><small>จ่ายบางส่วน</small><div class="num">${c["จ่ายบางส่วน"] || 0}</div></div><div class="glass kpi card"><small>รอมัดจำ</small><div class="num" style="color:var(--bad)">${c["รอมัดจำ"] || 0}</div></div></div>
+      <div class="glass card"><h3>ผังที่นั่ง</h3><div class="seats">${SEATS.map(s => `<div class="seat ${cls[s.status]}"><b>#${s.seat}</b>${s.participant || "ที่นั่งว่าง"}<br>${s.status}${s.paid ? " · " + baht(s.paid) : ""}</div>`).join("")}</div>
+      <div class="leg"><span><i style="background:var(--good)"></i>จ่ายครบ</span><span><i style="background:#e0a100"></i>จ่ายบางส่วน</span><span><i style="background:var(--bad)"></i>รอมัดจำ</span><span><i style="border:1px dashed var(--mute)"></i>ว่าง</span></div></div>`;
+    }
+    if (tab === "fn") {
+      const price = SEATS[0] ? SEATS[0].price : 89000;
+      el.innerHTML = `<div class="grid"><div class="glass kpi main card"><small>รับเงินแล้ว</small><div class="num">${baht(rec)}</div></div><div class="glass kpi card"><small>ยอดที่ควรได้จากผู้สมัครแล้ว</small><div class="num">${baht(exp)}</div></div><div class="glass kpi card"><small>ค้างรับ</small><div class="num" style="color:var(--bad)">${baht(exp - rec)}</div></div><div class="glass kpi card"><small>ต้นทุนรวม</small><div class="num">${baht(cost)}</div></div></div>
+      <div class="grid g2"><div class="glass card"><h3>ต้นทุนแต่ละหมวด</h3><canvas id="cc"></canvas></div>
+      <div class="glass card"><h3>เครื่องคิดกำไร: ถ้ามีเด็กกี่คน</h3><div class="num" style="font-size:34px" id="n">19</div><input type="range" id="r" min="5" max="19" value="${taken.length}">
+        <table style="margin-top:10px"><tr><td>รายรับ</td><td class="r" id="t1"></td></tr><tr><td>ต้นทุน</td><td class="r">${baht(cost)}</td></tr><tr><td><b>กำไร / ขาดทุน</b></td><td class="r"><b id="t2"></b></td></tr><tr><td>จุดคุ้มทุน</td><td class="r">${Math.ceil(cost / price)} คน</td></tr></table><p class="note">ราคาต่อคน ${baht(price)} ลากแถบเพื่อดูว่าต้องขายกี่ที่นั่งถึงจะคุ้ม</p></div></div>`;
+      const upd = () => { const n = +$("#r").value; $("#n").textContent = n + " คน"; $("#t1").textContent = baht(n * price); const p = n * price - cost; $("#t2").textContent = (p < 0 ? "-" : "") + baht(Math.abs(p)); $("#t2").style.color = p < 0 ? "var(--bad)" : "var(--good)"; };
+      $("#r").oninput = upd; upd();
+      Dash.chart($("#cc"), {type: "doughnut", data: {labels: COSTS.map(c => c.item), datasets: [{data: COSTS.map(c => c.amount), backgroundColor: COSTS.map((_, i) => ["#22b5c8", "#7fe3ee", "#8E8E9E", "#C49A6C", "#D07F93", "#3b6e78"][i]), borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
+    }
+    if (tab === "tk") {
+      const b = taken.filter(s => s.flight_ticket === "ซื้อแล้ว").length;
+      el.innerHTML = `<div class="grid g3"><div class="glass kpi main card"><small>ซื้อตั๋วแล้ว</small><div class="num">${b} คน</div></div><div class="glass kpi card"><small>ยังไม่ซื้อ</small><div class="num">${taken.length - b} คน</div></div><div class="glass kpi card"><small>กฎของแคมป์</small><div style="margin-top:6px">ซื้อตั๋วหลังจ่ายครบเท่านั้น</div></div></div>
+      <div class="glass card"><h3>รายชื่อผู้เดินทาง</h3><div class="scroll"><table><tr><th>ที่นั่ง</th><th>ผู้เข้าร่วม</th><th>การจ่ายเงิน</th><th>ตั๋วเครื่องบิน</th></tr>${taken.map(s => `<tr><td>#${s.seat}</td><td>${s.participant}</td><td>${s.status}</td><td><span class="badge ${s.flight_ticket === "ซื้อแล้ว" ? "b-ok" : "b-warn"}">${s.flight_ticket}</span></td></tr>`).join("")}</table></div></div>`;
+    }
+  }
+});
+Promise.all([loadSheet("camp_seats"), loadSheet("camp_costs")]).then(([a, b]) => { SEATS = a.rows; COSTS = b.rows; Dash.status(a.live && b.live); Dash.render(); });
+</script></body></html>

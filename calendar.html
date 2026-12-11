@@ -1,0 +1,36 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ตารางงานคลินิก (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>.wk{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.day{padding:12px;min-height:150px}.day h4{margin:0 0 8px;font:600 13.5px Prompt}.day.today{outline:2px solid var(--hl)}
+.slot{border-radius:10px;padding:6px 9px;margin-bottom:6px;font-size:12.5px;border-left:4px solid var(--a1);background:color-mix(in srgb,var(--a1) 8%,transparent)}.slot b{display:block;font-size:12px}
+.slot.wait{border-color:#e0a100}.slot.cancel{border-color:var(--bad);opacity:.55;text-decoration:line-through}
+.nav{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+@media(max-width:860px){.wk{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wk{grid-template-columns:1fr}}</style>
+<script src="data.js"></script><script src="shared.js"></script></head>
+<body><div id="app"></div>
+<script>
+let ROWS = [], off = 0;
+const WN = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์"];
+Dash.init({
+  theme: "wine", logo: "G", brand: "Glow Clinic", title: "ตารางนัดหมายคลินิก",
+  desc: "ปฏิทินนัดรายสัปดาห์ ดึงจาก Google Sheet แก้นัดในชีต หน้านี้เปลี่ยนตามทันที สีบอกสถานะ ยืนยันแล้ว รอยืนยัน ยกเลิก",
+  tabs: [{id: "wk", label: "ตารางสัปดาห์", icon: "cal"}, {id: "st", label: "สรุปนัด", icon: "chart"}],
+  render(tab, el) {
+    if (tab === "wk") {
+      const mon = new Date(TODAY); mon.setDate(TODAY.getDate() - ((TODAY.getDay() + 6) % 7) + off * 7);
+      const days = [...Array(6)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
+      el.innerHTML = `<div class="nav"><button class="btn ghost" id="pv">‹ สัปดาห์ก่อน</button><button class="btn ghost" id="td">สัปดาห์นี้</button><button class="btn ghost" id="nx">สัปดาห์หน้า ›</button><span style="color:var(--mute)">${days[0].getDate()} ${MTH[days[0].getMonth()]} – ${days[5].getDate()} ${MTH[days[5].getMonth()]}</span></div>
+      <div class="wk">${days.map(d => { const list = ROWS.filter(r => iso(parseDate(r.date)) === iso(d)).sort((a, b) => a.time.localeCompare(b.time));
+        return `<div class="glass day ${iso(d) === iso(TODAY) ? "today" : ""}"><h4>${WN[d.getDay()]} ${d.getDate()} ${MTH[d.getMonth()]}</h4>${list.length ? list.map(r => `<div class="slot ${r.status === "รอยืนยัน" ? "wait" : r.status === "ยกเลิก" ? "cancel" : ""}"><b>${r.time} · ${r.service}</b>${r.customer_code} · ${r.staff}</div>`).join("") : `<div class="empty" style="padding:8px">ว่าง</div>`}</div>`; }).join("")}</div>
+      <p class="note">ข้อมูลตัวอย่างมีนัดตั้งแต่ 7 ธ.ค. ถึง 27 ธ.ค. 2569 ใช้ปุ่มเลื่อนสัปดาห์ดู</p>`;
+      $("#pv").onclick = () => { off--; Dash.render(); }; $("#nx").onclick = () => { off++; Dash.render(); }; $("#td").onclick = () => { off = 0; Dash.render(); };
+    } else {
+      const c = groupSum(ROWS, "status"), s = groupSum(ROWS, "staff");
+      el.innerHTML = `<div class="grid g3">${Object.entries(c).map(([k, v]) => `<div class="glass kpi card"><small>${k}</small><div class="num">${v}</div></div>`).join("")}</div>
+      <div class="glass card"><h3>จำนวนนัดแยกตามผู้ให้บริการ</h3><table>${Object.entries(s).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v} นัด</td></tr>`).join("")}</table><p class="note">อัตรายกเลิก ${ROWS.length ? Math.round((c["ยกเลิก"] || 0) / ROWS.length * 100) : 0}% ของนัดทั้งหมด</p></div>`;
+    }
+  }
+});
+loadSheet("clinic_calendar").then(r => { ROWS = r.rows.map(x => ({...x, time: String(x.time).padStart(5, "0")})); Dash.status(r.live); Dash.render(); });
+</script></body></html>

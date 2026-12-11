@@ -1,0 +1,52 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dashboard ร้านป้าย (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script><script src="shared.js"></script></head>
+<body><div id="app"></div>
+<script>
+let ROWS = [];
+function delta(cur, prev) { if (!prev) return ""; const p = (cur - prev) / prev * 100; return `<span class="delta ${p >= 0 ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(0)}% เทียบช่วงก่อน</span>`; }
+function prevRows() { const a = parseDate(Dash.range[0]), b = parseDate(Dash.range[1]); const len = Math.round((b - a) / 864e5) + 1;
+  const pe = new Date(a - 864e5), ps = new Date(pe - (len - 1) * 864e5); return ROWS.filter(r => { const d = iso(parseDate(r.date)); return d >= iso(ps) && d <= iso(pe); }); }
+Dash.init({
+  theme: "lime", logo: "S", brand: "Sign Studio", title: "Dashboard ร้านทำป้าย",
+  desc: "ยอดขาย งาน และช่องทางลูกค้า อัปเดตอัตโนมัติจาก Google Sheet ของร้าน ตัวอย่างนี้ใช้ข้อมูลสมมติทั้งหมด",
+  filters: true,
+  tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "cu", label: "ลูกค้า & ช่องทาง", icon: "users"}, {id: "jb", label: "รายการงาน", icon: "list"}],
+  render(tab, el) {
+    const cur = ROWS.filter(r => Dash.inRange(r.date)), prev = prevRows();
+    const tot = sum(cur, r => r.amount), ptot = sum(prev, r => r.amount);
+    const owed = sum(cur.filter(r => r.payment !== "ชำระครบ"), r => r.amount);
+    if (tab === "ov") {
+      const months = {}; cur.forEach(r => { const d = parseDate(r.date), k = d.getFullYear() * 100 + d.getMonth(); months[k] = (months[k] || 0) + r.amount; });
+      const ks = Object.keys(months).sort(), byType = groupSum(cur, "type", r => r.amount);
+      el.innerHTML = `<div class="grid">
+        <div class="glass kpi main card"><small>ยอดขายช่วงที่เลือก</small><div class="num">${baht(tot)}</div>${delta(tot, ptot)}</div>
+        <div class="glass kpi card"><small>จำนวนงาน</small><div class="num">${fmt(cur.length)}</div>${delta(cur.length, prev.length)}</div>
+        <div class="glass kpi card"><small>ยอดเฉลี่ยต่องาน</small><div class="num">${baht(cur.length ? tot / cur.length : 0)}</div></div>
+        <div class="glass kpi card"><small>ยอดค้างชำระ</small><div class="num" style="color:var(--bad)">${baht(owed)}</div></div></div>
+        <div class="grid g12"><div class="glass card"><h3>ยอดขายรายเดือน</h3><canvas id="c1" height="130"></canvas></div>
+        <div class="glass card"><h3>สัดส่วนยอดตามชนิดป้าย</h3><canvas id="c2"></canvas></div></div>`;
+      if (!cur.length) { el.innerHTML += `<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>`; return; }
+      const now = TODAY.getFullYear() * 100 + TODAY.getMonth();
+      Dash.chart($("#c1"), {type: "bar", data: {labels: ks.map(k => MTH[k % 100] + " " + String(Math.floor(k / 100) + 543).slice(2)), datasets: [{data: ks.map(k => months[k]), backgroundColor: ks.map(k => +k === now ? Dash.col(1) : Dash.col(0)), borderRadius: 6}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
+      Dash.chart($("#c2"), {type: "doughnut", data: {labels: Object.keys(byType), datasets: [{data: Object.values(byType), backgroundColor: Object.keys(byType).map((_, i) => ["#111", "#C6F432", "#2e2e2e", "#8E8E9E", "#C49A6C", "#D07F93"][i % 6]), borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
+    }
+    if (tab === "cu") {
+      const ch = {}; cur.forEach(r => { const c = ch[r.channel] = ch[r.channel] || {n: 0, a: 0, nw: 0}; c.n++; c.a += r.amount; if (r.customer_type === "ลูกค้าใหม่") c.nw++; });
+      const nw = cur.filter(r => r.customer_type === "ลูกค้าใหม่").length;
+      el.innerHTML = `<div class="grid g3"><div class="glass kpi card"><small>ลูกค้าใหม่</small><div class="num">${nw}</div></div><div class="glass kpi card"><small>ลูกค้าเก่ากลับมา</small><div class="num">${cur.length - nw}</div></div><div class="glass kpi card"><small>สัดส่วนลูกค้าใหม่</small><div class="num">${cur.length ? Math.round(nw / cur.length * 100) : 0}%</div></div></div>
+      <div class="grid g12"><div class="glass card"><h3>ยอดขายตามช่องทางที่ลูกค้ารู้จักร้าน</h3><canvas id="c3" height="140"></canvas></div>
+      <div class="glass card"><h3>ตารางช่องทาง</h3><div class="scroll"><table><tr><th>ช่องทาง</th><th class="r">งาน</th><th class="r">ยอด</th><th class="r">ใหม่</th></tr>${Object.entries(ch).sort((a, b) => b[1].a - a[1].a).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v.n}</td><td class="r">${baht(v.a)}</td><td class="r">${v.nw}</td></tr>`).join("")}</table></div><p class="note">ดูว่าช่องทางไหนพาเงินเข้าร้านมากสุด แล้วทุ่มโฆษณาตรงนั้น</p></div></div>`;
+      Dash.chart($("#c3"), {type: "bar", data: {labels: Object.keys(ch), datasets: [{data: Object.values(ch).map(v => v.a), backgroundColor: Dash.col(0), borderRadius: 6}]}, options: {indexAxis: "y", plugins: {legend: {display: false}}}});
+    }
+    if (tab === "jb") {
+      el.innerHTML = `<div class="glass card"><h3>งานล่าสุด (${cur.length} งาน)</h3><div class="scroll"><table><tr><th>วันที่</th><th>รหัส</th><th>ลูกค้า</th><th>ชนิดป้าย</th><th class="r">ยอด</th><th>ชำระ</th></tr>
+      ${cur.slice().reverse().slice(0, 150).map(r => { const d = parseDate(r.date); return `<tr><td>${d.getDate()} ${MTH[d.getMonth()]}</td><td>${r.job_id}</td><td>${r.customer}</td><td>${r.type}</td><td class="r">${baht(r.amount)}</td><td><span class="badge ${r.payment === "ชำระครบ" ? "b-ok" : "b-bad"}">${r.payment}</span></td></tr>`; }).join("")}</table></div></div>`;
+    }
+  }
+});
+loadSheet("sign_jobs").then(r => { ROWS = r.rows; Dash.status(r.live); Dash.render(); });
+</script></body></html>

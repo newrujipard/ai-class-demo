@@ -1,0 +1,34 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Operation Board (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}.col{padding:12px;min-height:200px}.col h4{margin:0 0 10px;font:600 14px Prompt;display:flex;justify-content:space-between}
+.job{background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}.job b{display:block;margin-bottom:2px}.job small{color:var(--mute);display:block}
+.urg{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 9px;border-radius:99px;margin-top:6px}.u1{background:var(--bad);color:#fff}.u2{background:color-mix(in srgb,var(--a1) 12%,transparent)}.u3{opacity:.6;background:color-mix(in srgb,var(--a1) 8%,transparent)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar input,.bar select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;background:var(--panel);color:var(--ink)}</style>
+<script src="data.js"></script><script src="shared.js"></script></head>
+<body><div id="app"></div>
+<script>
+let ROWS = [], q = "", own = "", hideClosed = false;
+const STAGES = ["ขอราคาซัพพลายเออร์", "ส่งใบเสนอราคาแล้ว", "ลูกค้าอนุมัติ", "กำลังผลิต", "ติดตั้งแล้ว", "คุยแล้วหาย"];
+Dash.init({
+  theme: "forest", logo: "O", brand: "Ops Board", title: "Operation Board ติดตามงานทีม",
+  desc: "ทุกงานอยู่ตรงไหนของขั้นตอน ใครรับผิดชอบ ต้องทำอะไรต่อ ข้อมูลมาจากชีต ทีมอัปเดตสถานะในชีต บอร์ดนี้เรียงให้เอง",
+  tabs: [{id: "bd", label: "บอร์ดงาน", icon: "list"}, {id: "sm", label: "สรุป", icon: "chart"}],
+  render(tab, el) {
+    const owners = [...new Set(ROWS.map(r => r.owner))];
+    const f = ROWS.filter(r => (!own || r.owner === own) && (!q || (r.customer + r.next_step + r.sign_type).includes(q)) && !(hideClosed && ["ติดตั้งแล้ว", "คุยแล้วหาย"].includes(r.stage)));
+    if (tab === "bd") {
+      el.innerHTML = `<div class="bar glass" style="padding:10px"><input id="q" placeholder="ค้นหาลูกค้า / งาน" value="${q}"><select id="ow"><option value="">ทุกคน</option>${owners.map(o => `<option ${o === own ? "selected" : ""}>${o}</option>`).join("")}</select><label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="hc" ${hideClosed ? "checked" : ""}>ซ่อนงานปิดแล้ว</label></div>
+      <div class="board">${STAGES.map(s => { const l = f.filter(r => r.stage === s); return `<div class="glass col"><h4>${s}<span class="badge">${l.length}</span></h4>${l.map(r => `<div class="job"><b>${r.customer}</b><small>${r.sign_type} · ผู้ดูแล ${r.owner}</small><small>ต่อไป: ${r.next_step}</small><span class="urg ${r.urgency === "ด่วน" ? "u1" : r.urgency === "ปกติ" ? "u2" : "u3"}">${r.urgency}</span></div>`).join("") || `<div class="empty">ไม่มีงาน</div>`}</div>`; }).join("")}</div>`;
+      $("#q").onchange = e => { q = e.target.value; Dash.render(); }; $("#ow").onchange = e => { own = e.target.value; Dash.render(); }; $("#hc").onchange = e => { hideClosed = e.target.checked; Dash.render(); };
+    } else {
+      const by = groupSum(ROWS, "owner"), urg = ROWS.filter(r => r.urgency === "ด่วน" && !["ติดตั้งแล้ว", "คุยแล้วหาย"].includes(r.stage));
+      el.innerHTML = `<div class="grid g3"><div class="glass kpi main card"><small>งานทั้งหมด</small><div class="num">${ROWS.length}</div></div><div class="glass kpi card"><small>งานด่วนที่ยังเปิดอยู่</small><div class="num" style="color:var(--bad)">${urg.length}</div></div><div class="glass kpi card"><small>ติดตั้งแล้ว</small><div class="num">${ROWS.filter(r => r.stage === "ติดตั้งแล้ว").length}</div></div></div>
+      <div class="grid g2"><div class="glass card"><h3>งานต่อคน</h3><table>${Object.entries(by).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v} งาน</td></tr>`).join("")}</table></div>
+      <div class="glass card"><h3>งานด่วนที่ต้องรีบ</h3>${urg.map(r => `<div class="job"><b>${r.customer}</b><small>${r.stage} · ${r.owner} · ต่อไป ${r.next_step}</small></div>`).join("") || '<div class="empty">ไม่มี</div>'}</div></div>`;
+    }
+  }
+});
+loadSheet("ops_jobs").then(r => { ROWS = r.rows; Dash.status(r.live); Dash.render(); });
+</script></body></html>

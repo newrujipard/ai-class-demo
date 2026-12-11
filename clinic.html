@@ -1,0 +1,49 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dashboard คลินิก (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script><script src="shared.js"></script></head>
+<body><div id="app"></div>
+<script>
+let ROWS = [];
+const WD = ["อา","จ","อ","พ","พฤ","ศ","ส"];
+Dash.init({
+  theme: "navy", logo: "G", brand: "Glow Clinic", title: "Dashboard คลินิกความงาม",
+  desc: "ยอดบริการ ลูกค้าใหม่/มาซ้ำ และช่องทางที่พาคนเข้าคลินิก อัปเดตสดจาก Google Sheet ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ลูกค้าแสดงเป็นรหัสเท่านั้น",
+  filters: true,
+  tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "sv", label: "บริการ & หมอ", icon: "tag"}, {id: "mk", label: "การตลาด", icon: "chart"}],
+  render(tab, el) {
+    const cur = ROWS.filter(r => Dash.inRange(r.date)); if (!cur.length) { el.innerHTML = `<div class="empty glass">ยังไม่มีข้อมูลในช่วงนี้</div>`; return; }
+    const tot = sum(cur, r => r.amount), paid = cur.filter(r => r.amount > 0);
+    const nw = cur.filter(r => r.type === "ใหม่").length;
+    if (tab === "ov") {
+      const wd = Array(7).fill(0); cur.forEach(r => wd[parseDate(r.date).getDay()]++);
+      const mo = {}; cur.forEach(r => { const d = parseDate(r.date), k = d.getFullYear() * 100 + d.getMonth(); mo[k] = (mo[k] || 0) + r.amount; }); const ks = Object.keys(mo).sort();
+      el.innerHTML = `<div class="grid"><div class="glass kpi main card"><small>รายได้</small><div class="num">${baht(tot)}</div></div>
+      <div class="glass kpi card"><small>จำนวนคนไข้/ครั้ง</small><div class="num">${fmt(cur.length)}</div></div>
+      <div class="glass kpi card"><small>ยอดเฉลี่ยต่อบิล (ไม่รวมปรึกษาฟรี)</small><div class="num">${baht(paid.length ? tot / paid.length : 0)}</div></div>
+      <div class="glass kpi card"><small>ลูกค้าใหม่ / มาซ้ำ</small><div class="num">${nw} / ${cur.length - nw}</div></div></div>
+      <div class="grid g12"><div class="glass card"><h3>รายได้รายเดือน</h3><canvas id="c1" height="130"></canvas></div>
+      <div class="glass card"><h3>วันไหนคนแน่นสุด</h3><canvas id="c2"></canvas><p class="note">ใช้จัดเวร หมอ/พนักงาน ให้ตรงกับวันที่คนมาเยอะ</p></div></div>`;
+      Dash.chart($("#c1"), {type: "bar", data: {labels: ks.map(k => MTH[k % 100]), datasets: [{data: ks.map(k => mo[k]), backgroundColor: ks.map(k => +k === 202611 ? Dash.col(1) : Dash.col(0)), borderRadius: 6}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
+      Dash.chart($("#c2"), {type: "bar", data: {labels: WD, datasets: [{data: wd, backgroundColor: Dash.col(2), borderRadius: 6}]}, options: {plugins: {legend: {display: false}}}});
+    }
+    if (tab === "sv") {
+      const sv = {}; cur.forEach(r => { const s = sv[r.service] = sv[r.service] || {n: 0, a: 0}; s.n++; s.a += r.amount; });
+      const st = {}; cur.forEach(r => { const s = st[r.staff] = st[r.staff] || {n: 0, a: 0}; s.n++; s.a += r.amount; });
+      el.innerHTML = `<div class="grid g2"><div class="glass card"><h3>รายได้ตามบริการ</h3><canvas id="c3"></canvas></div>
+      <div class="glass card"><h3>ตารางบริการ</h3><table><tr><th>บริการ</th><th class="r">ครั้ง</th><th class="r">รายได้</th></tr>${Object.entries(sv).sort((a, b) => b[1].a - a[1].a).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v.n}</td><td class="r">${baht(v.a)}</td></tr>`).join("")}</table>
+      <h3 style="margin-top:18px">ตามผู้ให้บริการ</h3><table>${Object.entries(st).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v.n} ครั้ง</td><td class="r">${baht(v.a)}</td></tr>`).join("")}</table></div></div>`;
+      Dash.chart($("#c3"), {type: "doughnut", data: {labels: Object.keys(sv), datasets: [{data: Object.values(sv).map(v => v.a), backgroundColor: Object.keys(sv).map((_, i) => ["#1F2A44", "#FF6B5B", "#34456b", "#8E8E9E", "#C49A6C", "#D07F93"][i]), borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
+    }
+    if (tab === "mk") {
+      const ch = {}; cur.forEach(r => { const c = ch[r.channel] = ch[r.channel] || {n: 0, nw: 0, a: 0}; c.n++; c.a += r.amount; if (r.type === "ใหม่") c.nw++; });
+      el.innerHTML = `<div class="grid g2"><div class="glass card"><h3>คนไข้ใหม่แยกตามช่องทาง</h3><canvas id="c4"></canvas></div>
+      <div class="glass card"><h3>ช่องทางไหนคุ้ม</h3><table><tr><th>ช่องทาง</th><th class="r">คนไข้</th><th class="r">ใหม่</th><th class="r">รายได้</th></tr>${Object.entries(ch).sort((a, b) => b[1].a - a[1].a).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v.n}</td><td class="r">${v.nw}</td><td class="r">${baht(v.a)}</td></tr>`).join("")}</table><p class="note">ตัวอย่างการต่อยอด: ให้ AI สรุปทุกสัปดาห์ว่าช่องทางไหนควรเพิ่มงบ</p></div></div>`;
+      Dash.chart($("#c4"), {type: "bar", data: {labels: Object.keys(ch), datasets: [{data: Object.values(ch).map(v => v.nw), backgroundColor: Dash.col(1), borderRadius: 6}]}, options: {plugins: {legend: {display: false}}}});
+    }
+  }
+});
+loadSheet("clinic_visits").then(r => { ROWS = r.rows; Dash.status(r.live); Dash.render(); });
+</script></body></html>
