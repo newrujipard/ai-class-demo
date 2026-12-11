@@ -83,7 +83,7 @@ const Dash = {
         <a class="homebtn" href="./index.html">← กลับหน้าแรก</a>
         <div class="brand"><div class="logo">${o.logo}</div><div>${o.brand}</div></div>
         ${o.tabs.map(x => `<button class="tab" role="tab" data-tab="${x.id}"><svg viewBox="0 0 24 24">${ICONS[x.icon] || ICONS.list}</svg>${x.label}</button>`).join("")}
-        <div class="sidefoot">ตัวอย่างจากคลาสสอน AI<br>ข้อมูลทั้งหมดเป็นข้อมูลสมมติ<br></div>
+        <div class="sidefoot">ตัวอย่างงานจาก NEW TR Systems<br>ข้อมูลทั้งหมดเป็นข้อมูลสมมติ<br></div>
       </nav>
       <main>
         <a class="homefab" href="./index.html">← หน้าแรก</a>
