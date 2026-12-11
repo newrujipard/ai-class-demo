@@ -7,7 +7,8 @@
 <body><div id="app"></div>
 <script>
 let ROWS = [];
-function delta(cur, prev) { if (!prev) return ""; const p = (cur - prev) / prev * 100; return `<span class="delta ${p >= 0 ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(0)}% เทียบช่วงก่อน</span>`; }
+function delta(cur, prev) { if (!prev || prevStart() < "2025-12-12") return ""; const p = (cur - prev) / prev * 100; return `<span class="delta ${p >= 0 ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(0)}% เทียบช่วงก่อน</span>`; }
+function prevStart() { const a = parseDate(Dash.range[0]), b = parseDate(Dash.range[1]); const len = Math.round((b - a) / 864e5) + 1; return iso(new Date(a - len * 864e5)); }
 function prevRows() { const a = parseDate(Dash.range[0]), b = parseDate(Dash.range[1]); const len = Math.round((b - a) / 864e5) + 1;
   const pe = new Date(a - 864e5), ps = new Date(pe - (len - 1) * 864e5); return ROWS.filter(r => { const d = iso(parseDate(r.date)); return d >= iso(ps) && d <= iso(pe); }); }
 Dash.init({

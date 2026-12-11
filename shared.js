@@ -107,7 +107,7 @@ const Dash = {
       };
       $("#filters").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) pick(c.dataset.r); });
       ["d1", "d2"].forEach(id => $("#" + id).addEventListener("change", () => { this.range = [$("#d1").value, $("#d2").value]; document.querySelectorAll("#filters .chip").forEach(c => c.setAttribute("aria-pressed", false)); this.render(); }));
-      pick("y");
+      pick("30");
     }
     window.addEventListener("hashchange", () => this.tab(location.hash.slice(1), true));
     this.tab(location.hash.slice(1) || o.tabs[0].id, true);
