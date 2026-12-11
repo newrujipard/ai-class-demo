@@ -97,7 +97,7 @@ function render() {
         if (x.closed) { o += `<div class="d hol ${isS ? "sel" : ""} ${past ? "past" : ""}" data-d="${x.k}"><div class="top2"><span class="dn" style="color:#c33">${i}</span></div><div class="hn">${hn || ""}</div><div class="cl">ร้านหยุด</div></div>`; continue; }
         const cls = fr >= 6 ? "g" : fr >= 2 ? "o" : "f";
         o += `<div class="d ${cls} ${isT ? "today" : ""} ${isS ? "sel" : ""} ${past ? "past" : ""}" data-d="${x.k}"><div class="top2"><span class="dn">${i}</span><span class="chips">${x.roster.slice(0, 2).map(r => `<span class="chip ${STAFF[r].c}">${STAFF[r].short || STAFF[r].n}</span>`).join("")}</span></div>${hn ? `<div class="hn" style="font-size:10.5px;color:#c33;font-weight:600">${hn}</div>` : ""}
-          <div class="cnt">${fr <= 0 ? "เต็ม" : "+" + fr}<small>${fr <= 0 ? "จอง " + x.booked + " คิว" : "คิว (จอง " + x.booked + ")"}</small></div><div class="cf">✓ ยืนยัน ${x.conf}/${x.booked}</div><div class="bars"></div></div>`; }
+          <div class="cnt">${fr <= 0 ? "เต็ม" : "+" + fr}<small style="display:block;margin:0">${fr <= 0 ? "จอง " + x.booked + " คิว" : "คิว · จอง " + x.booked}</small></div><div class="cf">✓ ยืนยัน ${x.conf}/${x.booked}</div><div class="bars"></div></div>`; }
       return o; })()}</div></div>${panel()}</div>
     <p class="foot">พนักงาน 1 คนต้องเว้นคิวห่างกัน 2 ชั่วโมง (ลูกค้าขนน้อยเว้น 1.5 ชั่วโมง) · เริ่มคิวได้ 10:00–18:30 · จำนวนเตียงที่ใช้ได้เท่ากับจำนวนพนักงานที่เข้ากะ · ข้อมูลทั้งหมดสมมติเพื่อการสอน</p>`;
   }
