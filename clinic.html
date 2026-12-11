@@ -109,7 +109,7 @@ for (let i = 0; i <= T + FUT; i++) {
   const recent = CUS.filter(x => x.first < i && x.first > i - 420);
   for (let k = 0; k < base; k++) {
     let c, r = R();
-    if (r < .27 || recent.length < 8) c = newCus(i, false); else if (r < .33) c = newCus(i, true); else c = recent[Math.floor(R() * recent.length)];
+    if (r < .27 || recent.length < 8) c = newCus(i, false); else if (r < .285) c = newCus(i, true); else c = recent[Math.floor(R() * recent.length)];
     if (c.v.length && c.v[c.v.length - 1] === i) c = newCus(i, false);
     if (c.first === i) BK[i].init++;
     const sv = c.v.length === 0 ? pick([[SERV[0][0], .6], [SERV[1][0], .14], [SERV[3][0], .14], [SERV[2][0], .12]]) : pick(SERV.map(s => [s[0], s[1]]));
