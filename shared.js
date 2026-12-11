@@ -80,13 +80,15 @@ const Dash = {
     $("#app").innerHTML = `
     <div class="layout">
       <nav class="side glass" role="tablist">
+        <a class="homebtn" href="./index.html">← กลับหน้าแรก</a>
         <div class="brand"><div class="logo">${o.logo}</div><div>${o.brand}</div></div>
         ${o.tabs.map(x => `<button class="tab" role="tab" data-tab="${x.id}"><svg viewBox="0 0 24 24">${ICONS[x.icon] || ICONS.list}</svg>${x.label}</button>`).join("")}
-        <div class="sidefoot">ตัวอย่างจากคลาสสอน AI<br>ข้อมูลทั้งหมดเป็นข้อมูลสมมติ<br><a href="./index.html">← กลับหน้ารวมตัวอย่าง</a></div>
+        <div class="sidefoot">ตัวอย่างจากคลาสสอน AI<br>ข้อมูลทั้งหมดเป็นข้อมูลสมมติ<br></div>
       </nav>
       <main>
+        <a class="homefab" href="./index.html">← หน้าแรก</a>
         <header class="hero"><span class="demo-tag">DEMO · ข้อมูลสมมติ</span>
-          <span class="live"><span class="dot off" id="dot"></span><span id="livetxt">กำลังโหลด…</span></span>
+          <span class="live"><span class="dot" id="dot"></span><span id="livetxt">ตัวอย่างระบบ · ข้อมูลสมมติ</span></span>
           <h1>${o.title}</h1><p>${o.desc}</p></header>
         ${o.filters ? `<div class="filters glass" id="filters">
           <button class="chip" data-r="m">เดือนนี้</button><button class="chip" data-r="30">30 วัน</button><button class="chip" data-r="y">ปีนี้</button><button class="chip" data-r="all">ทั้งหมด</button>
@@ -112,7 +114,7 @@ const Dash = {
     window.addEventListener("hashchange", () => this.tab(location.hash.slice(1), true));
     this.tab(location.hash.slice(1) || o.tabs[0].id, true);
   },
-  status(live) { $("#dot").className = "dot" + (live ? "" : " off"); $("#livetxt").innerHTML = live ? "ข้อมูลสดจาก Google Sheet · <a href='" + SHEET_URL + "' target='_blank' rel='noopener' style='color:inherit'>เปิดชีตตัวอย่าง</a>" : "ข้อมูลตัวอย่าง (โหลดชีตไม่ได้ ใช้ข้อมูลสำรอง)"; },
+  status(live) { return; /* ซ่อนสถานะข้อมูล */ $("#dot").className = "dot" + (live ? "" : " off"); $("#livetxt").innerHTML = live ? "ข้อมูลสดจาก Google Sheet · <a href='" + SHEET_URL + "' target='_blank' rel='noopener' style='color:inherit'>เปิดชีตตัวอย่าง</a>" : "ข้อมูลตัวอย่าง (โหลดชีตไม่ได้ ใช้ข้อมูลสำรอง)"; },
   tab(id, quiet) {
     if (!this.o.tabs.find(t => t.id === id)) id = this.o.tabs[0].id;
     this.cur = id; if (!quiet) history.replaceState(null, "", "#" + id);

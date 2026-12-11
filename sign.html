@@ -1,53 +1,137 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Dashboard ร้านป้าย (ตัวอย่าง)</title>
+<title>Sign Studio Dashboard (ตัวอย่าง)</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
+<style>
+.hero{background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--ink);border:1px solid var(--line)}.hero:after{display:none}.hero p{opacity:1;color:var(--mute)}
+.hero .live{background:color-mix(in srgb,var(--a1) 8%,transparent)}.hero .demo-tag{background:var(--a1);color:var(--on)}
+.sumline{margin-top:12px!important;color:var(--ink)!important;font-size:14.5px}.sumline b{font-family:Prompt;color:var(--a1)}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 14px;margin-bottom:6px}.fbar select{border:1px solid var(--line);border-radius:10px;padding:5px 8px;font:inherit;background:var(--panel);color:var(--ink)}
+.viewing{font-size:13px;color:var(--mute);margin:0 0 14px 4px}.viewing b{color:var(--ink)}
+.k1{background:#eaf1ff}.k2{background:#e6f6ee}.k3{background:#fff0e4}.k4{background:#fff;outline:2px solid var(--a1)}
+.k1 small{color:#2f5fd0}.k2 small{color:#1a8a5b}.k3 small{color:#d4691a}.k4 small{color:var(--a1);font-weight:600}
+.sub2{font-size:12.5px;color:var(--mute)}
+.prog{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;min-width:90px}.prog i{display:block;height:100%;background:var(--a1)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--mute);font-size:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-bottom:6px}.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+tr.tot td{font-weight:700;background:color-mix(in srgb,var(--a1) 6%,transparent)}.neg{color:var(--bad)}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="data.js"></script><script src="shared.js"></script></head>
+<script src="shared.js"></script></head>
 <body><div id="app"></div>
 <script>
-let ROWS = [];
-function delta(cur, prev) { if (!prev || prevStart() < "2025-12-12") return ""; const p = (cur - prev) / prev * 100; return `<span class="delta ${p >= 0 ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(0)}% เทียบช่วงก่อน</span>`; }
-function prevStart() { const a = parseDate(Dash.range[0]), b = parseDate(Dash.range[1]); const len = Math.round((b - a) / 864e5) + 1; return iso(new Date(a - len * 864e5)); }
-function prevRows() { const a = parseDate(Dash.range[0]), b = parseDate(Dash.range[1]); const len = Math.round((b - a) / 864e5) + 1;
-  const pe = new Date(a - 864e5), ps = new Date(pe - (len - 1) * 864e5); return ROWS.filter(r => { const d = iso(parseDate(r.date)); return d >= iso(ps) && d <= iso(pe); }); }
+/* ---------- ข้อมูลสมมติ (สร้างด้วยสูตร ให้ตัวเลขเหมือนจริงและคงที่ทุกครั้งที่เปิด) ---------- */
+function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(20261211), M = [];
+for (let y = 2021; y <= 2026; y++) for (let m = 0; m < 12; m++) { if (y === 2026 && m > 11) break; const i = M.length;
+  const season = [0.9, 0.85, 1.0, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.15, 1.25, 1.2][m];
+  let rev = (210000 + i * 5600) * season * (0.85 + R() * 0.35), part = (y === 2026 && m === 11) ? 0.42 : 1;
+  rev = Math.round(rev * part / 100) * 100;
+  const gm = 0.33 + R() * 0.11, gross = Math.round(rev * gm / 100) * 100;
+  const exp = Math.round(((98000 + i * 1100) * (0.92 + R() * 0.2)) * (part === 1 ? 1 : 0.75) / 100) * 100;
+  const sup = Math.round(rev * (0.12 + R() * 0.1) / 100) * 100;
+  M.push({y, m, key: y * 12 + m, rev, gross, exp, net: gross - exp, sup});
+}
+const LAST = M.length - 1;
+const CAT = [["วัสดุและอะคริลิก", .31], ["ค่าแรงช่าง/ติดตั้ง", .24], ["ค่าเช่าและสาธารณูปโภค", .13], ["การตลาดและโฆษณา", .09], ["ขนส่งและน้ำมัน", .08], ["เครื่องมือ/ซ่อมบำรุง", .06], ["ค่าธรรมเนียมและภาษี", .05], ["เบ็ดเตล็ด", .04]];
+const JOBS = [
+  ["J2612-01", "ร้านกาแฟ ริมคลอง", "ตัวอักษรนูนหน้าร้าน", 46500, 23000, "กำลังผลิต", "16 ธ.ค.", 60],
+  ["J2612-02", "คลินิกฟันตัวอย่าง", "กล่องไฟ 2 ด้าน", 38000, 19000, "รอติดตั้ง", "14 ธ.ค.", 85],
+  ["J2612-03", "ร้านซ่อมรถ ทรัพย์เจริญ", "ป้ายไวนิล + โครงเหล็ก", 12800, 6400, "รอแบบลูกค้าอนุมัติ", "20 ธ.ค.", 15],
+  ["J2612-04", "โรงแรมเล็ก ริมน้ำ", "ป้ายอะคริลิกหน้าล็อบบี้", 29500, 15000, "กำลังผลิต", "18 ธ.ค.", 55],
+  ["J2612-05", "ร้านขายยา สุขใจ", "ป้ายไฟ LED วิ่ง", 21900, 11000, "รอติดตั้ง", "13 ธ.ค.", 90],
+  ["J2612-06", "ฟิตเนส ไฟว์พลัส", "สติกเกอร์กระจก 12 ตร.ม.", 17400, 0, "รอมัดจำ", "22 ธ.ค.", 5],
+  ["J2612-07", "ร้านอาหาร ครัวบ้านสวน", "ป้ายตัวอักษรสแตนเลส", 52000, 26000, "กำลังผลิต", "19 ธ.ค.", 45],
+  ["J2612-08", "โรงเรียนกวดวิชา ท็อปสกอร์", "ป้ายหน้าอาคาร 3 ป้าย", 64000, 32000, "รอแบบลูกค้าอนุมัติ", "27 ธ.ค.", 20],
+  ["J2612-09", "ร้านสะดวกซื้อ ใกล้บ้าน", "ป้ายไฟกล่อง", 18900, 18900, "รอเก็บเงินงวดสุดท้าย", "10 ธ.ค.", 100],
+  ["J2612-10", "ร้านเสริมสวย เมจิก", "ตัวอักษรนูน + ไฟหลัง", 33800, 17000, "กำลังผลิต", "21 ธ.ค.", 40]
+];
+const SUP = [["ร้านป้ายสยาม", "พับงานอะคริลิก", 42000, 14500], ["เอเจนซี่ ครีเอทีฟวัน", "ตัดเลเซอร์ตัวอักษร", 38400, 12100], ["ร้านป้ายภาคเหนือ", "กล่องไฟ 6 ชุด", 56700, 17800], ["สตูดิโอออกแบบ แพลน", "ตัวอักษรนูนสแตนเลส", 29800, 9300], ["ร้านป้ายใต้", "ป้ายไวนิลพับ", 18200, 5400]];
+const fixCost = 12000, TAX = .10, CO = .05;
+
+/* ---------- state ---------- */
+let from = LAST - 11 - 0, to = LAST, preset = "12";
+const idx = (y, m) => M.findIndex(x => x.y === y && x.m === m);
+function setPreset(p) { preset = p; const cy = M[LAST].y;
+  if (p === "m") from = to = LAST; else if (p === "pm") from = to = LAST - 1;
+  else if (p === "y") { from = idx(cy, 0); to = LAST; } else if (p === "py") { from = idx(cy - 1, 0); to = idx(cy - 1, 11); }
+  else if (p === "12") { from = LAST - 11; to = LAST; } else { from = 0; to = LAST; } }
+setPreset("12");
+const seg = () => M.slice(from, to + 1), tot = k => sum(seg(), x => x[k]);
+const label = i => MTH[M[i].m] + " " + String(M[i].y + 543).slice(2);
+const sgn = n => (n < 0 ? "-" : "") + baht(Math.abs(n));
+function ma24() { return M.map((_, i) => { const a = M.slice(Math.max(0, i - 23), i + 1); return Math.round(sum(a, x => x.net) / a.length); }); }
+
 Dash.init({
-  theme: "lime", logo: "S", brand: "Sign Studio", title: "Dashboard ร้านทำป้าย",
-  desc: "ยอดขาย งาน และช่องทางลูกค้า อัปเดตอัตโนมัติจาก Google Sheet ของร้าน ตัวอย่างนี้ใช้ข้อมูลสมมติทั้งหมด",
-  filters: true,
-  tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "cu", label: "ลูกค้า & ช่องทาง", icon: "users"}, {id: "jb", label: "รายการงาน", icon: "list"}],
+  theme: "wine", logo: "S", brand: "Sign Studio", title: "Sign Studio Dashboard",
+  desc: "รายรับ กำไร รายจ่าย ตั้งแต่ปี 2564 · งานที่กำลังทำ · งานรับจ้างผลิตให้ร้านอื่น",
+  tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "jb", label: "งานปัจจุบัน", icon: "list"}, {id: "sp", label: "งานซัพ", icon: "tag"}, {id: "sh", label: "แบ่งกำไรหุ้นส่วน", icon: "users"}, {id: "ex", label: "รายจ่าย", icon: "wallet"}],
   render(tab, el) {
-    const cur = ROWS.filter(r => Dash.inRange(r.date)), prev = prevRows();
-    const tot = sum(cur, r => r.amount), ptot = sum(prev, r => r.amount);
-    const owed = sum(cur.filter(r => r.payment !== "ชำระครบ"), r => r.amount);
+    const s = seg(), rev = tot("rev"), gp = tot("gross"), ex = tot("exp"), net = gp - ex;
+    const range = from === to ? label(from) : label(from) + " – " + label(to);
+    const pb = (id, t) => `<button class="chip" data-p="${id}" aria-pressed="${preset === id}">${t}</button>`;
+    const opts = sel => M.map((x, i) => `<option value="${i}" ${i === sel ? "selected" : ""}>${label(i)}</option>`).join("");
+    const bar = `<div class="glass fbar">${pb("m", "เดือนนี้")}${pb("pm", "เดือนที่แล้ว")}${pb("y", "ปีนี้")}${pb("py", "ปีที่แล้ว")}${pb("12", "12 เดือนล่าสุด")}${pb("all", "ทั้งหมด")}
+      <span class="sub2" style="margin-left:8px">กำหนดเอง ตั้งแต่</span><select id="sf">${opts(from)}</select><span class="sub2">ถึง</span><select id="st">${opts(to)}</select></div>
+      <p class="viewing">กำลังดู: <b>${range}</b></p>`;
+    const kpi = `<div class="grid"><div class="glass kpi card k1"><small>รายรับ</small><div class="num">${baht(rev)}</div><span class="sub2">${s.length} เดือน · เฉลี่ย ${baht(rev / s.length)}/เดือน</span></div>
+      <div class="glass kpi card k2"><small>กำไรขั้นต้น</small><div class="num">${baht(gp)}</div><span class="sub2">Margin ${rev ? (gp / rev * 100).toFixed(1) : 0}%</span></div>
+      <div class="glass kpi card k3"><small>รายจ่าย</small><div class="num">${baht(ex)}</div><span class="sub2">${rev ? (ex / rev * 100).toFixed(0) : 0}% ของรายรับ</span></div>
+      <div class="glass kpi card k4"><small>กำไรสุทธิ (กำไร − รายจ่าย)</small><div class="num ${net < 0 ? "neg" : ""}">${sgn(net)}</div><span class="sub2">เฉลี่ย ${sgn(net / s.length)}/เดือน</span></div></div>`;
+    const hero = $(".hero p:last-child"); // ประโยคสรุปในหัว
+    document.querySelectorAll(".sumline").forEach(e => e.remove());
+    $(".hero").insertAdjacentHTML("beforeend", `<p class="sumline">${range} รายรับ <b>${baht(rev)}</b> · กำไรขั้นต้น <b>${baht(gp)}</b> · หักรายจ่าย <b>${baht(ex)}</b> · เหลือกำไรสุทธิ <b>${sgn(net)}</b></p>`);
+    let h = bar;
     if (tab === "ov") {
-      const months = {}; cur.forEach(r => { const d = parseDate(r.date), k = d.getFullYear() * 100 + d.getMonth(); months[k] = (months[k] || 0) + r.amount; });
-      const ks = Object.keys(months).sort(), byType = groupSum(cur, "type", r => r.amount);
-      el.innerHTML = `<div class="grid">
-        <div class="glass kpi main card"><small>ยอดขายช่วงที่เลือก</small><div class="num">${baht(tot)}</div>${delta(tot, ptot)}</div>
-        <div class="glass kpi card"><small>จำนวนงาน</small><div class="num">${fmt(cur.length)}</div>${delta(cur.length, prev.length)}</div>
-        <div class="glass kpi card"><small>ยอดเฉลี่ยต่องาน</small><div class="num">${baht(cur.length ? tot / cur.length : 0)}</div></div>
-        <div class="glass kpi card"><small>ยอดค้างชำระ</small><div class="num" style="color:var(--bad)">${baht(owed)}</div></div></div>
-        <div class="grid g12"><div class="glass card"><h3>ยอดขายรายเดือน</h3><canvas id="c1" height="130"></canvas></div>
-        <div class="glass card"><h3>สัดส่วนยอดตามชนิดป้าย</h3><canvas id="c2"></canvas></div></div>`;
-      if (!cur.length) { el.innerHTML += `<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>`; return; }
-      const now = TODAY.getFullYear() * 100 + TODAY.getMonth();
-      Dash.chart($("#c1"), {type: "bar", data: {labels: ks.map(k => MTH[k % 100] + " " + String(Math.floor(k / 100) + 543).slice(2)), datasets: [{data: ks.map(k => months[k]), backgroundColor: ks.map(k => +k === now ? Dash.col(1) : Dash.col(0)), borderRadius: 6}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
-      Dash.chart($("#c2"), {type: "doughnut", data: {labels: Object.keys(byType), datasets: [{data: Object.values(byType), backgroundColor: Object.keys(byType).map((_, i) => ["#111", "#C6F432", "#2e2e2e", "#8E8E9E", "#C49A6C", "#D07F93"][i % 6]), borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
-    }
-    if (tab === "cu") {
-      const ch = {}; cur.forEach(r => { const c = ch[r.channel] = ch[r.channel] || {n: 0, a: 0, nw: 0}; c.n++; c.a += r.amount; if (r.customer_type === "ลูกค้าใหม่") c.nw++; });
-      const nw = cur.filter(r => r.customer_type === "ลูกค้าใหม่").length;
-      el.innerHTML = `<div class="grid g3"><div class="glass kpi card"><small>ลูกค้าใหม่</small><div class="num">${nw}</div></div><div class="glass kpi card"><small>ลูกค้าเก่ากลับมา</small><div class="num">${cur.length - nw}</div></div><div class="glass kpi card"><small>สัดส่วนลูกค้าใหม่</small><div class="num">${cur.length ? Math.round(nw / cur.length * 100) : 0}%</div></div></div>
-      <div class="grid g12"><div class="glass card"><h3>ยอดขายตามช่องทางที่ลูกค้ารู้จักร้าน</h3><canvas id="c3" height="140"></canvas></div>
-      <div class="glass card"><h3>ตารางช่องทาง</h3><div class="scroll"><table><tr><th>ช่องทาง</th><th class="r">งาน</th><th class="r">ยอด</th><th class="r">ใหม่</th></tr>${Object.entries(ch).sort((a, b) => b[1].a - a[1].a).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v.n}</td><td class="r">${baht(v.a)}</td><td class="r">${v.nw}</td></tr>`).join("")}</table></div><p class="note">ดูว่าช่องทางไหนพาเงินเข้าร้านมากสุด แล้วทุ่มโฆษณาตรงนั้น</p></div></div>`;
-      Dash.chart($("#c3"), {type: "bar", data: {labels: Object.keys(ch), datasets: [{data: Object.values(ch).map(v => v.a), backgroundColor: Dash.col(0), borderRadius: 6}]}, options: {indexAxis: "y", plugins: {legend: {display: false}}}});
+      h += kpi + `<div class="glass card"><h3>รายรับ กำไร และรายจ่าย</h3><div class="legend"><span><i style="background:#2f6fe0"></i>รายรับ</span><span><i style="background:#1a9d6a"></i>กำไรขั้นต้น</span><span><i style="background:#e07b2a"></i>รายจ่าย</span><span><i style="background:#111"></i>กำไรสุทธิ</span><span><i style="background:#999;height:2px"></i>เฉลี่ยกำไรสุทธิ 24 เดือน</span></div><canvas id="cm" height="120"></canvas>
+        <p class="note">เส้นเฉลี่ยคิดจากกำไรสุทธิย้อนหลัง 24 เดือน ช่วยดูแนวโน้มโดยไม่ถูกเดือนที่ผิดปกติหลอก</p></div>
+      <div class="grid g12"><div class="glass card"><h3>รายเดือนในช่วงที่เลือก</h3><div class="scroll"><table><tr><th>เดือน</th><th class="r">รายรับ</th><th class="r">กำไรขั้นต้น</th><th class="r">รายจ่าย</th><th class="r">กำไรสุทธิ</th></tr>${s.slice().reverse().map(x => `<tr><td>${MTH[x.m]} ${String(x.y + 543).slice(2)}</td><td class="r">${fmt(x.rev)}</td><td class="r">${fmt(x.gross)}</td><td class="r">${fmt(x.exp)}</td><td class="r ${x.net < 0 ? "neg" : ""}">${fmt(x.net)}</td></tr>`).join("")}<tr class="tot"><td>รวม</td><td class="r">${fmt(rev)}</td><td class="r">${fmt(gp)}</td><td class="r">${fmt(ex)}</td><td class="r">${fmt(net)}</td></tr></table></div></div>
+        <div class="glass card"><h3>รายรับแยกตามประเภทงาน</h3><canvas id="cd"></canvas></div></div>
+      <details class="glass card"><summary>ทำไมตัวเลขสองไฟล์ไม่ตรงกัน</summary><p>ตัวเลขรายเดือนอ้างอิงเดือนที่ลูกค้าโอนปิดยอด ส่วนไฟล์ใบเสนอราคานับตามวันที่เปิดงาน งานที่เปิดปลายเดือนแต่รับเงินเดือนถัดไปจึงทำให้สองไฟล์ต่างกันได้ ตัวอย่างนี้แสดงว่าควรเขียนหมายเหตุกติกาการนับไว้ในหน้า dashboard เสมอ ทีมจะไม่ถกเถียงกัน</p></details>`;
     }
     if (tab === "jb") {
-      el.innerHTML = `<div class="glass card"><h3>งานล่าสุด (${cur.length} งาน)</h3><div class="scroll"><table><tr><th>วันที่</th><th>รหัส</th><th>ลูกค้า</th><th>ชนิดป้าย</th><th class="r">ยอด</th><th>ชำระ</th></tr>
-      ${cur.slice().reverse().slice(0, 150).map(r => { const d = parseDate(r.date); return `<tr><td>${d.getDate()} ${MTH[d.getMonth()]}</td><td>${r.job_id}</td><td>${r.customer}</td><td>${r.type}</td><td class="r">${baht(r.amount)}</td><td><span class="badge ${r.payment === "ชำระครบ" ? "b-ok" : "b-bad"}">${r.payment}</span></td></tr>`; }).join("")}</table></div></div>`;
+      const v = sum(JOBS, j => j[3]), dp = sum(JOBS, j => j[4]);
+      h += `<div class="grid"><div class="glass kpi card k1"><small>งานที่กำลังทำ</small><div class="num">${JOBS.length}</div><span class="sub2">งาน</span></div><div class="glass kpi card k2"><small>มูลค่างานรวม</small><div class="num">${baht(v)}</div></div><div class="glass kpi card k2"><small>รับมัดจำ/เงินแล้ว</small><div class="num">${baht(dp)}</div><span class="sub2">${Math.round(dp / v * 100)}% ของมูลค่า</span></div><div class="glass kpi card k3"><small>ค้างเก็บ</small><div class="num">${baht(v - dp)}</div></div></div>
+      <div class="glass card"><h3>รายการงานปัจจุบัน</h3><div class="scroll" style="max-height:560px"><table><tr><th>รหัส</th><th>ลูกค้า</th><th>งาน</th><th class="r">มูลค่า</th><th class="r">รับแล้ว</th><th>สถานะ</th><th>ความคืบหน้า</th><th>ส่งมอบ</th></tr>${JOBS.map(j => `<tr><td>${j[0]}</td><td>${j[1]}</td><td>${j[2]}</td><td class="r">${fmt(j[3])}</td><td class="r">${fmt(j[4])}</td><td><span class="badge ${j[7] >= 90 ? "b-ok" : j[7] <= 20 ? "b-warn" : ""}">${j[5]}</span></td><td><div class="prog"><i style="width:${j[7]}%"></i></div></td><td>${j[6]}</td></tr>`).join("")}</table></div><p class="note">สถานะและความคืบหน้ามาจากคอลัมน์ในชีตงาน ทีมแก้ที่ชีต หน้านี้เปลี่ยนตาม</p></div>`;
     }
+    if (tab === "sp") {
+      const sv = sum(s, x => x.sup);
+      h += `<div class="grid g3"><div class="glass kpi card k1"><small>รายรับงานซัพ ช่วงที่เลือก</small><div class="num">${baht(sv)}</div></div><div class="glass kpi card k2"><small>สัดส่วนต่อรายรับรวม</small><div class="num">${rev ? (sv / rev * 100).toFixed(0) : 0}%</div></div><div class="glass kpi card"><small>ลูกค้าซัพที่ active</small><div class="num">${SUP.length} ร้าน</div></div></div>
+      <div class="grid g12"><div class="glass card"><h3>รายรับงานซัพรายเดือน</h3><canvas id="cs" height="130"></canvas></div><div class="glass card"><h3>ลูกค้าซัพล่าสุด</h3><table><tr><th>ร้าน</th><th>งาน</th><th class="r">ยอด</th><th class="r">กำไร</th></tr>${SUP.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${fmt(r[2])}</td><td class="r">${fmt(r[3])}</td></tr>`).join("")}</table><p class="note">งานซัพ = รับจ้างผลิตให้ร้านป้ายอื่น แยกดูเพื่อไม่ปนกับงานลูกค้าตรง</p></div></div>`;
+    }
+    if (tab === "sh") {
+      const rows = s.map(x => { const pool = Math.max(0, x.net - fixCost), after = pool * (1 - TAX - CO), a = after / 2; return {x, margin: x.net, afterFix: x.net - fixCost, after, a, b: fixCost + after / 2}; });
+      const A = sum(rows, r => r.a), B = sum(rows, r => r.b);
+      h += `<div class="glass card" style="margin-bottom:14px"><h3>แบ่งกำไรหุ้นส่วน A / B</h3><p class="note" style="margin:0">กติกาตัวอย่าง: หุ้นส่วน B (ฝ่ายผลิต) ได้ Fix cost ${fmt(fixCost)} ทุกเดือน + ส่วนแบ่ง ส่วนหุ้นส่วน A ได้ส่วนแบ่งอย่างเดียว กำไรหลังหัก Fix cost หักภาษี 10% และเข้าบริษัท 5% ก่อนแบ่งครึ่ง</p></div>
+      <div class="grid g3"><div class="glass kpi card k2"><small>Margin (กำไรสุทธิรวม)</small><div class="num">${sgn(net)}</div><span class="sub2">หลังหัก Fix cost ${sgn(net - fixCost * s.length)}</span></div><div class="glass kpi card k1"><small>หุ้นส่วน A ได้</small><div class="num">${baht(A)}</div><span class="sub2">รวมในช่วงที่เลือก</span></div><div class="glass kpi card k3"><small>หุ้นส่วน B ได้</small><div class="num">${baht(B)}</div><span class="sub2">Fix cost + ส่วนแบ่ง</span></div></div>
+      <div class="grid g12"><div class="glass card"><h3>Margin รายเดือน เทียบ Fix cost</h3><canvas id="cx" height="130"></canvas><p class="note">แท่งสีแดง = เดือนที่ Margin ต่ำกว่า Fix cost</p></div>
+      <div class="glass card"><h3>ส่วนแบ่งสุทธิ รายเดือน</h3><div class="scroll"><table><tr><th>เดือน</th><th class="r">A</th><th class="r">B</th></tr>${rows.slice().reverse().map(r => `<tr><td>${MTH[r.x.m]} ${String(r.x.y + 543).slice(2)}</td><td class="r">${fmt(r.a)}</td><td class="r">${fmt(r.b)}</td></tr>`).join("")}<tr class="tot"><td>รวม</td><td class="r">${fmt(A)}</td><td class="r">${fmt(B)}</td></tr></table></div></div></div>`;
+    }
+    if (tab === "ex") {
+      h += `<div class="grid g3"><div class="glass kpi card k3"><small>รายจ่ายรวม</small><div class="num">${baht(ex)}</div></div><div class="glass kpi card"><small>เฉลี่ยต่อเดือน</small><div class="num">${baht(ex / s.length)}</div></div><div class="glass kpi card"><small>หมวดที่ใช้มากสุด</small><div class="num" style="font-size:22px">${CAT[0][0]}</div></div></div>
+      <div class="grid g12"><div class="glass card"><h3>รายจ่ายรายเดือน</h3><canvas id="ce" height="130"></canvas></div><div class="glass card"><h3>แยกตามหมวด</h3><table>${CAT.map(c => `<tr><td>${c[0]}</td><td class="r">${fmt(ex * c[1])}</td><td class="r sub2">${Math.round(c[1] * 100)}%</td></tr>`).join("")}<tr class="tot"><td>รวม</td><td class="r">${fmt(ex)}</td><td></td></tr></table></div></div>`;
+    }
+    el.innerHTML = h;
+    el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { setPreset(b.dataset.p); Dash.render(); });
+    const sf = $("#sf"), st = $("#st");
+    sf.onchange = () => { from = +sf.value; if (from > to) to = from; preset = ""; Dash.render(); };
+    st.onchange = () => { to = +st.value; if (to < from) from = to; preset = ""; Dash.render(); };
+    const lb = s.map(x => label(M.indexOf(x)));
+    if (tab === "ov") {
+      const ma = ma24().slice(from, to + 1);
+      Dash.chart($("#cm"), {type: "line", data: {labels: lb, datasets: [
+        {label: "รายรับ", data: s.map(x => x.rev), borderColor: "#2f6fe0", backgroundColor: "#2f6fe0", tension: .3, pointRadius: 2},
+        {label: "กำไรขั้นต้น", data: s.map(x => x.gross), borderColor: "#1a9d6a", backgroundColor: "#1a9d6a", tension: .3, pointRadius: 2},
+        {label: "รายจ่าย", data: s.map(x => x.exp), borderColor: "#e07b2a", backgroundColor: "#e07b2a", tension: .3, pointRadius: 2},
+        {label: "กำไรสุทธิ", data: s.map(x => x.net), borderColor: "#111", backgroundColor: "#111", tension: .3, pointRadius: 2, borderWidth: 3},
+        {label: "เฉลี่ย 24 เดือน", data: ma, borderColor: "#999", borderDash: [6, 5], pointRadius: 0, borderWidth: 2}]},
+        options: {interaction: {mode: "index", intersect: false}, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => c.dataset.label + ": " + baht(c.parsed.y)}}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
+      const tp = ["ป้ายไฟ LED / กล่องไฟ", "ตัวอักษรนูน", "ป้ายอะคริลิก", "ไวนิลและสติกเกอร์", "อื่นๆ"], fr = [.34, .27, .18, .14, .07];
+      Dash.chart($("#cd"), {type: "doughnut", data: {labels: tp, datasets: [{data: fr.map(f => Math.round(rev * f)), backgroundColor: ["#7A1D34", "#C4566F", "#8E8E9E", "#C49A6C", "#d9d2c8"], borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
+    }
+    if (tab === "sp") Dash.chart($("#cs"), {type: "bar", data: {labels: lb, datasets: [{data: s.map(x => x.sup), backgroundColor: "#7A1D34", borderRadius: 5}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
+    if (tab === "sh") Dash.chart($("#cx"), {type: "bar", data: {labels: lb, datasets: [{type: "bar", data: s.map(x => x.net), backgroundColor: s.map(x => x.net < fixCost ? "#D2452F" : "#1a9d6a"), borderRadius: 5, label: "Margin"}, {type: "line", data: s.map(() => fixCost), borderColor: "#111", borderDash: [6, 5], pointRadius: 0, label: "Fix cost"}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
+    if (tab === "ex") Dash.chart($("#ce"), {type: "bar", data: {labels: lb, datasets: [{data: s.map(x => x.exp), backgroundColor: "#e07b2a", borderRadius: 5}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
   }
 });
-loadSheet("sign_jobs").then(r => { ROWS = r.rows; Dash.status(r.live); Dash.render(); });
 </script></body></html>

@@ -1,36 +1,146 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>ตารางงานคลินิก (ตัวอย่าง)</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-<style>.wk{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.day{padding:12px;min-height:150px}.day h4{margin:0 0 8px;font:600 13.5px Prompt}.day.today{outline:2px solid var(--hl)}
-.slot{border-radius:10px;padding:6px 9px;margin-bottom:6px;font-size:12.5px;border-left:4px solid var(--a1);background:color-mix(in srgb,var(--a1) 8%,transparent)}.slot b{display:block;font-size:12px}
-.slot.wait{border-color:#e0a100}.slot.cancel{border-color:var(--bad);opacity:.55;text-decoration:line-through}
-.nav{display:flex;gap:10px;align-items:center;margin-bottom:12px}
-@media(max-width:860px){.wk{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wk{grid-template-columns:1fr}}</style>
-<script src="data.js"></script><script src="shared.js"></script></head>
-<body><div id="app"></div>
+<title>ปฏิทินคิวว่างคลินิก (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#1f5c4e;--g2:#3a8a76;--ink:#17261f;--mute:#6b7d75;--line:rgba(0,0,0,.08);--ok:#1f9d55;--mid:#d9731a;--full:#d12b2b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "IBM Plex Sans Thai",sans-serif;color:var(--ink);background:radial-gradient(900px 560px at 10% 0,#d9efe6,transparent 60%),radial-gradient(800px 600px at 100% 100%,#bfe0d3,transparent 60%),#eaf4ef;min-height:100vh}
+h1,h2,h3,.n{font-family:Prompt,sans-serif}.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.logo{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font:700 20px Prompt;color:var(--g1)}
+.brand b{font:600 20px Prompt}.brand small{display:block;color:var(--mute);font-size:12.5px}.right{margin-left:auto;text-align:right;font-size:13px;color:var(--mute)}
+.home{background:var(--g1);color:#fff;text-decoration:none;font:600 14px Prompt;padding:9px 16px;border-radius:99px}
+.tabs{display:inline-flex;background:rgba(255,255,255,.7);border-radius:99px;padding:5px;box-shadow:0 8px 24px -14px rgba(0,0,0,.3);margin-bottom:16px;backdrop-filter:blur(10px)}
+.tabs button{border:0;background:transparent;font:600 14.5px Prompt;padding:9px 18px;border-radius:99px;cursor:pointer;color:var(--ink)}.tabs button[aria-selected=true]{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff}
+.hero{background:linear-gradient(120deg,#1b4f43,#3f8f7a);color:#fff;border-radius:26px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 20px 40px -22px #1f5c4e}
+.hero:after{content:"";position:absolute;right:-50px;top:-60px;width:240px;height:240px;border-radius:50%;border:34px solid rgba(255,255,255,.07)}
+.hero small{letter-spacing:.12em;font-size:12px;opacity:.85}.hero h1{margin:4px 0;font-size:30px}.hero p{margin:0;opacity:.85}
+.mn{display:flex;gap:10px;align-items:center;z-index:1}.mn b{font:600 20px Prompt;min-width:150px;text-align:center}.mn button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:38px;height:38px;font-size:16px;cursor:pointer}.mn .td{border-radius:99px;width:auto;padding:0 16px;font:600 14px Prompt}
+.demo{position:absolute;right:16px;top:12px;z-index:2;background:#c6f432;color:#111;font:600 12px Prompt;padding:3px 12px;border-radius:99px}
+.row{display:grid;gap:12px;margin:14px 0}.r4{grid-template-columns:1.1fr 1fr 1fr 1fr}.r5{grid-template-columns:repeat(5,1fr)}
+.k{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:14px 18px;backdrop-filter:blur(10px)}.k small{color:var(--mute);font-size:13px;display:block}.k .n{font-size:30px;font-weight:600;line-height:1.2}.k .n i{font:400 14px "IBM Plex Sans Thai";font-style:normal;color:var(--mute)}
+.k.dark{background:linear-gradient(135deg,#21594b,#3a8a76);color:#fff}.k.dark small,.k.dark .n i{color:rgba(255,255,255,.8)}.k.warm{background:#f3ede5}
+.s .n{font-size:26px}.s b{display:block;font-weight:500;font-size:13.5px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:6px 2px 10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-2px}
+.main{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dow{text-align:center;font-size:12.5px;color:#444;font-weight:600;padding-bottom:2px}.dow.su{color:var(--full)}
+.d{min-height:112px;border-radius:16px;padding:8px 8px 6px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);cursor:pointer;position:relative;transition:transform .15s}.d:hover{transform:translateY(-2px)}
+.d.empty{background:transparent;border:0;cursor:default}.d.past{opacity:.55}.d.sel{outline:3px solid var(--g1);outline-offset:-1px}
+.d .top2{display:flex;justify-content:space-between;align-items:center;gap:4px}.d .dn{font:600 15px Prompt}.today .dn{background:var(--g1);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+.chips{display:flex;gap:3px}.chip{font:600 10px Prompt;color:#fff;padding:2px 7px;border-radius:99px;white-space:nowrap}.c1{background:#8a5cf0}.c2{background:#1b9ae0}.c3{background:#b78a5c}
+.cnt{font:700 22px Prompt;margin-top:6px}.cnt small{font:400 12px "IBM Plex Sans Thai";color:#555;margin-left:3px}.cf{font-size:11px;color:#c15a00;font-weight:600;margin-top:2px}
+.g{background:#e6f7ec}.g .cnt{color:var(--ok)}.o{background:#fff0e3}.o .cnt{color:var(--mid)}.f{background:#ffe9e9}.f .cnt{color:var(--full)}
+.hol{background:#fff;color:#c33}.hol .hn{font-size:11px;font-weight:600;color:#c33;margin-top:8px}.hol .cl{font-size:12px;color:#777;margin-top:6px}
+.bars{height:4px;border-radius:3px;margin-top:6px;background:repeating-linear-gradient(90deg,#9fdcb7 0 4px,transparent 4px 6px)}
+.panel{background:rgba(255,255,255,.8);border-radius:24px;padding:20px;box-shadow:0 20px 40px -26px #1f5c4e;position:sticky;top:12px;backdrop-filter:blur(12px)}
+.panel h2{margin:2px 0 8px;font-size:24px}.panel .wd{color:var(--mute);font-size:14px}
+.note{border:1.5px dashed #c9a37a;background:#faf4ec;color:#7a5530;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0;font-weight:500}.note.sw{border-color:#4fa68c;background:#eaf6f1;color:#1f5c4e}
+.t2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.t2 div{background:#edf4f0;border-radius:14px;padding:10px 12px}.t2 .n{font-size:26px}.t2 small{color:var(--mute);font-size:12.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e5ece8;border-radius:14px;padding:4px;gap:4px;margin:12px 0}.seg button{border:0;background:transparent;border-radius:11px;padding:8px 6px;font:600 13px Prompt;cursor:pointer;color:var(--mute)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1)}.seg.gr button.on{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff}.seg small{display:block;font:400 11px "IBM Plex Sans Thai";opacity:.85}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sl{display:flex;justify-content:space-between;padding:9px 12px;border-radius:12px;background:#eef2f0;font:600 14px Prompt;color:#8b9993}.sl.ok{background:#1f9d55;color:#fff}.sl.no span:first-child{text-decoration:line-through}.sl small{font:500 12px "IBM Plex Sans Thai"}
+.copy{width:100%;border:0;border-radius:14px;padding:14px;margin-top:14px;font:600 15px Prompt;color:#fff;background:linear-gradient(120deg,var(--g1),var(--g2));cursor:pointer}.copy:active{transform:scale(.98)}
+.bed{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}.bed .tl{position:relative;height:22px;background:#d9f2e4;border-radius:6px;margin:6px 0}.bed .tl i{position:absolute;top:0;bottom:0;background:#2c3a4d;border-radius:6px}.bed .ax{display:flex;justify-content:space-between;color:var(--mute);font-size:11.5px}
+.appt{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:#f1f6f3;margin-bottom:6px;font-size:13.5px}.appt b{font-family:Prompt}.ok2{color:var(--ok);font-weight:600}.wt{color:var(--mid);font-weight:600}
+.foot{font-size:12.5px;color:var(--mute);margin-top:22px}
+.box{background:rgba(255,255,255,.75);border-radius:22px;padding:18px 20px;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:13px;color:#445}td.r,th.r{text-align:right}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font:600 12px Prompt;background:#e7efeb}.b1{background:#ffe9e9;color:var(--full)}.b2{background:#fff0e3;color:var(--mid)}.b3{background:#e6f7ec;color:var(--ok)}
+.btn2{border:1px solid var(--g1);background:#fff;color:var(--g1);border-radius:99px;padding:5px 14px;font:600 12.5px Prompt;cursor:pointer}.btn2.done{background:var(--g1);color:#fff}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#17261f;color:#fff;padding:11px 20px;border-radius:99px;font:600 14px Prompt;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}.toast.on{opacity:1}
+@media(max-width:900px){.main{grid-template-columns:1fr}.panel{position:static}.r4,.r5{grid-template-columns:1fr 1fr}.cal{gap:4px}.d{min-height:88px;padding:5px}.cnt{font-size:16px}.chips{display:none}.hero h1{font-size:24px}.demo{position:static;display:inline-block;margin-bottom:8px}}
+</style></head>
+<body><div class="wrap"><div id="app"></div></div><div class="toast" id="toast"></div>
 <script>
-let ROWS = [], off = 0;
-const WN = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์"];
-Dash.init({
-  theme: "wine", logo: "G", brand: "Glow Clinic", title: "ตารางนัดหมายคลินิก",
-  desc: "ปฏิทินนัดรายสัปดาห์ ดึงจาก Google Sheet แก้นัดในชีต หน้านี้เปลี่ยนตามทันที สีบอกสถานะ ยืนยันแล้ว รอยืนยัน ยกเลิก",
-  tabs: [{id: "wk", label: "ตารางสัปดาห์", icon: "cal"}, {id: "st", label: "สรุปนัด", icon: "chart"}],
-  render(tab, el) {
-    if (tab === "wk") {
-      const mon = new Date(TODAY); mon.setDate(TODAY.getDate() - ((TODAY.getDay() + 6) % 7) + off * 7);
-      const days = [...Array(6)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
-      el.innerHTML = `<div class="nav"><button class="btn ghost" id="pv">‹ สัปดาห์ก่อน</button><button class="btn ghost" id="td">สัปดาห์นี้</button><button class="btn ghost" id="nx">สัปดาห์หน้า ›</button><span style="color:var(--mute)">${days[0].getDate()} ${MTH[days[0].getMonth()]} – ${days[5].getDate()} ${MTH[days[5].getMonth()]}</span></div>
-      <div class="wk">${days.map(d => { const list = ROWS.filter(r => iso(parseDate(r.date)) === iso(d)).sort((a, b) => a.time.localeCompare(b.time));
-        return `<div class="glass day ${iso(d) === iso(TODAY) ? "today" : ""}"><h4>${WN[d.getDay()]} ${d.getDate()} ${MTH[d.getMonth()]}</h4>${list.length ? list.map(r => `<div class="slot ${r.status === "รอยืนยัน" ? "wait" : r.status === "ยกเลิก" ? "cancel" : ""}"><b>${r.time} · ${r.service}</b>${r.customer_code} · ${r.staff}</div>`).join("") : `<div class="empty" style="padding:8px">ว่าง</div>`}</div>`; }).join("")}</div>
-      <p class="note">ข้อมูลตัวอย่างมีนัดตั้งแต่ 7 ธ.ค. ถึง 27 ธ.ค. 2569 ใช้ปุ่มเลื่อนสัปดาห์ดู</p>`;
-      $("#pv").onclick = () => { off--; Dash.render(); }; $("#nx").onclick = () => { off++; Dash.render(); }; $("#td").onclick = () => { off = 0; Dash.render(); };
-    } else {
-      const c = groupSum(ROWS, "status"), s = groupSum(ROWS, "staff");
-      el.innerHTML = `<div class="grid g3">${Object.entries(c).map(([k, v]) => `<div class="glass kpi card"><small>${k}</small><div class="num">${v}</div></div>`).join("")}</div>
-      <div class="glass card"><h3>จำนวนนัดแยกตามผู้ให้บริการ</h3><table>${Object.entries(s).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v} นัด</td></tr>`).join("")}</table><p class="note">อัตรายกเลิก ${ROWS.length ? Math.round((c["ยกเลิก"] || 0) / ROWS.length * 100) : 0}% ของนัดทั้งหมด</p></div>`;
-    }
+const $ = s => document.querySelector(s), sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
+const TODAY = new Date(2026, 11, 11), MN = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"], WD = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+const HOL = {"2026-12-05": "วันพ่อแห่งชาติ", "2026-12-07": "ชดเชยวันพ่อ", "2026-12-10": "วันรัฐธรรมนูญ", "2026-12-30": "หยุดเทศกาลปีใหม่", "2026-12-31": "วันสิ้นปี", "2027-01-01": "วันขึ้นปีใหม่", "2027-01-02": "หยุดเทศกาลปีใหม่"};
+const CLOSED = new Set(["2026-12-05", "2026-12-07", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"]);
+const STAFF = [{n: "พลอย", c: "c1"}, {n: "มายด์", c: "c2"}, {n: "แพร (Part-time)", c: "c3", short: "แพร"}];
+const key = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const TIMES = []; for (let m = 600; m <= 1110; m += 30) TIMES.push(m);
+const hhmm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+let gap = 120;
+function shift(d) { const w = d.getDay(), s = []; if ([0, 3, 4, 5, 6].includes(w)) s.push(0); if ([5, 6, 0, 1, 2].includes(w)) s.push(1); if ([4, 5, 6].includes(w) && d.getDate() % 3 !== 0) s.push(2); if (!s.length) s.push(0); return s; }
+const cache = {};
+function day(d) { const k = key(d); if (cache[k]) return cache[k]; const r = rng(d.getFullYear() * 400 + d.getMonth() * 33 + d.getDate() * 7);
+  const roster = shift(d), beds = roster.map(() => []);
+  roster.forEach((_, b) => { const want = Math.floor(r() * 5.2), order = TIMES.slice().sort(() => r() - .5);
+    for (const t of order) { if (beds[b].length >= want) break; if (beds[b].every(x => Math.abs(x - t) >= 120)) beds[b].push(t); } beds[b].sort((a, c) => a - c); });
+  const booked = sum(beds, b => b.length);
+  const conf = Math.floor(booked * r() * 0.5);
+  const free = g => { let n = 0; beds.forEach(b => { const picked = []; TIMES.forEach(t => { if (b.every(x => Math.abs(x - t) >= g) && picked.every(x => Math.abs(x - t) >= g)) picked.push(t); }); n += picked.length; }); return n; };
+  return cache[k] = {k, roster, beds, booked, conf, free, closed: CLOSED.has(k)};
+}
+function slotsFor(dd, g) { return TIMES.map(t => ({t, ok: dd.beds.some(b => b.every(x => Math.abs(x - t) >= g))})); }
+function cleanSlots(dd, g) { /* ช่องที่เสนอได้จริง: เลือกเวลาเรียงจากเช้า เว้นระยะตามกติกา */ const p = [], all = slotsFor(dd, g); all.forEach(s => { if (s.ok) p.push(s.t); }); return p; }
+
+let tab = "cal", cur = new Date(2026, 11, 1), sel = new Date(TODAY), mode = "free", done = {};
+const COURSES = [["C017", "โบทูลินั่ม 3 ครั้ง", 3, 1, "28 ธ.ค.", 6900], ["C042", "เลเซอร์รอยสิว 5 ครั้ง", 5, 4, "15 ธ.ค.", 3500], ["C081", "ทรีตเมนต์หน้าใส 6 ครั้ง", 6, 5, "31 ธ.ค.", 1900], ["C093", "ฉีดวิตามินผิว 4 ครั้ง", 4, 2, "20 ม.ค.", 1500], ["C105", "เลเซอร์รอยสิว 5 ครั้ง", 5, 1, "9 ก.พ.", 3500], ["C118", "ทรีตเมนต์หน้าใส 6 ครั้ง", 6, 6, "-", 1900], ["C127", "ฟิลเลอร์ 2 ครั้ง", 2, 1, "17 ธ.ค.", 9900], ["C140", "ฉีดวิตามินผิว 4 ครั้ง", 4, 3, "4 ม.ค.", 1500]];
+const FU = [["C033", "ไม่มาเกิน 60 วัน หลังเลเซอร์ครั้งที่ 3", "ทัก LINE ชวนจองครั้งถัดไป"], ["C057", "พรุ่งนี้ 14:00 ยังไม่ยืนยัน", "โทรยืนยันนัด"], ["C071", "คอร์สเหลือ 1 ครั้ง หมด 28 ธ.ค.", "เสนอต่อคอร์ส"], ["C089", "ลูกค้าใหม่ ตรวจผิวฟรีเมื่อวาน", "ส่งโปรโมชั่นแรกเข้า"], ["C102", "ยกเลิกนัด 2 ครั้งติด", "ถามเหตุผล เสนอเวลาใหม่"], ["C150", "ครบ 30 วันหลังฉีดฟิลเลอร์", "ถามผลลัพธ์ + นัดเช็ก"]];
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 1800); }
+function copy(txt) { try { navigator.clipboard.writeText(txt); } catch (e) {} toast("คัดลอกแล้ว"); }
+
+function render() {
+  const t7 = [...Array(7)].map((_, i) => { const d = new Date(TODAY); d.setDate(d.getDate() + i); return day(d); }).filter(x => !x.closed);
+  const free7 = sum(t7, x => x.free(gap)), bk7 = sum(t7, x => x.booked), full7 = t7.filter(x => x.free(gap) <= 1).length;
+  const td = day(TODAY), nextFree = (() => { for (let i = 0; i < 30; i++) { const d = new Date(TODAY); d.setDate(d.getDate() + i); const x = day(d); if (!x.closed && x.free(gap) > 0) return d; } })();
+  let h = `<div class="top"><a class="home" href="./index.html">← กลับหน้าแรก</a><div class="logo">G</div><div class="brand"><b>Glow.</b><small>Clinic · ตัวอย่าง คลินิกความงาม</small></div><div class="right">สวัสดีตอนเช้า · วันศุกร์ที่ 11 ธันวาคม 2569</div></div>
+  <div class="tabs">${[["cal", "ปฏิทินคิวว่าง"], ["crs", "คอร์สลูกค้า"], ["fu", "ติดตามลูกค้า"]].map(([i, l]) => `<button data-t="${i}" aria-selected="${tab === i}">${l}</button>`).join("")}</div>`;
+  if (tab === "cal") {
+    h += `<div class="hero"><span class="demo">DEMO · ข้อมูลสมมติ</span><div><small>GLOW CLINIC · คลินิกตัวอย่าง</small><h1>ปฏิทินคิวว่าง</h1><p>กดที่วันเพื่อดูเวลาที่ยังรับลูกค้าได้ แล้วคัดลอกไปส่งลูกค้าได้ทันที</p></div>
+      <div class="mn"><button id="pv">‹</button><b>${MN[cur.getMonth()]} ${cur.getFullYear() + 543}</b><button id="nx">›</button><button class="td" id="tdy">วันนี้</button></div></div>
+    <div class="row r4"><div class="k dark"><small>วันนี้รับได้อีก</small><div class="n">${td.free(gap)} <i>คิว</i></div></div><div class="k"><small>7 วันข้างหน้ารับได้อีก</small><div class="n">${free7} <i>คิว · จองแล้ว ${bk7}</i></div></div><div class="k warm"><small>วันที่คิวเต็มใน 7 วัน</small><div class="n">${full7} <i>วัน</i></div></div><div class="k"><small>วันถัดไปที่ยังรับคิวได้</small><div class="n">${nextFree ? ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."][nextFree.getDay()] + " " + nextFree.getDate() + " ธ.ค." : "-"}</div></div></div>
+    <div class="row r5"><div class="k s"><div class="n" style="color:var(--full)">7</div><b>พรุ่งนี้ยังไม่ยืนยัน</b></div><div class="k s"><div class="n" style="color:#a52a2a">28</div><b>ยกเลิกเดือนนี้</b></div><div class="k s"><div class="n">2</div><b>คอร์สใกล้หมด มีนัด 7 วัน</b></div><div class="k s"><div class="n">9</div><b>ลูกค้าใหม่ มีนัด 7 วัน</b></div><div class="k s"><div class="n">7</div><b>เกิดเดือนนี้ มีนัด</b></div></div>
+    <div class="legend"><span><i style="background:#a6e3be"></i>ว่างมาก</span><span><i style="background:#ffd3a8"></i>ว่างบางช่วง</span><span><i style="background:#ffc4c4"></i>ใกล้เต็ม / เต็ม</span><span><i style="background:#d12b2b"></i>วันหยุดนักขัตฤกษ์</span>${STAFF.map(s => `<span><i class="${s.c}" style="background:${s.c === "c1" ? "#8a5cf0" : s.c === "c2" ? "#1b9ae0" : "#b78a5c"}"></i>${s.n}</span>`).join("")}</div>
+    <div class="main"><div><div class="cal">${["อา","จ","อ","พ","พฤ","ศ","ส"].map((w, i) => `<div class="dow ${i === 0 ? "su" : ""}">${w}</div>`).join("")}${(() => { let o = ""; const f = new Date(cur.getFullYear(), cur.getMonth(), 1), n = new Date(cur.getFullYear(), cur.getMonth() + 1, 0).getDate();
+      for (let i = 0; i < f.getDay(); i++) o += `<div class="d empty"></div>`;
+      for (let i = 1; i <= n; i++) { const d = new Date(cur.getFullYear(), cur.getMonth(), i), x = day(d), past = d < TODAY && key(d) !== key(TODAY), isT = key(d) === key(TODAY), isS = key(d) === key(sel);
+        const hn = HOL[x.k], fr = x.free(gap);
+        if (x.closed) { o += `<div class="d hol ${isS ? "sel" : ""} ${past ? "past" : ""}" data-d="${x.k}"><div class="top2"><span class="dn" style="color:#c33">${i}</span></div><div class="hn">${hn || ""}</div><div class="cl">ร้านหยุด</div></div>`; continue; }
+        const cls = fr >= 6 ? "g" : fr >= 2 ? "o" : "f";
+        o += `<div class="d ${cls} ${isT ? "today" : ""} ${isS ? "sel" : ""} ${past ? "past" : ""}" data-d="${x.k}"><div class="top2"><span class="dn">${i}</span><span class="chips">${x.roster.slice(0, 2).map(r => `<span class="chip ${STAFF[r].c}">${STAFF[r].short || STAFF[r].n}</span>`).join("")}</span></div>${hn ? `<div class="hn" style="font-size:10.5px;color:#c33;font-weight:600">${hn}</div>` : ""}
+          <div class="cnt">${fr <= 0 ? "เต็ม" : "+" + fr}<small>${fr <= 0 ? "จอง " + x.booked + " คิว" : "คิว (จอง " + x.booked + ")"}</small></div><div class="cf">✓ ยืนยัน ${x.conf}/${x.booked}</div><div class="bars"></div></div>`; }
+      return o; })()}</div></div>${panel()}</div>
+    <p class="foot">พนักงาน 1 คนต้องเว้นคิวห่างกัน 2 ชั่วโมง (ลูกค้าขนน้อยเว้น 1.5 ชั่วโมง) · เริ่มคิวได้ 10:00–18:30 · จำนวนเตียงที่ใช้ได้เท่ากับจำนวนพนักงานที่เข้ากะ · ข้อมูลทั้งหมดสมมติเพื่อการสอน</p>`;
   }
-});
-loadSheet("clinic_calendar").then(r => { ROWS = r.rows.map(x => ({...x, time: String(x.time).padStart(5, "0")})); Dash.status(r.live); Dash.render(); });
+  if (tab === "crs") {
+    h += `<div class="hero"><span class="demo">DEMO · ข้อมูลสมมติ</span><div><small>GLOW CLINIC</small><h1>คอร์สลูกค้า</h1><p>ดูว่าใครใช้คอร์สไปกี่ครั้ง ใกล้หมดเมื่อไร เป็นโอกาสขายต่อ</p></div></div>
+    <div class="row r4"><div class="k dark"><small>คอร์สที่ยังใช้อยู่</small><div class="n">${COURSES.filter(c => c[2] > c[3]).length} <i>คอร์ส</i></div></div><div class="k"><small>ใกล้หมดอายุ 14 วัน</small><div class="n">${COURSES.filter(c => /ธ\.ค\./.test(c[4])).length} <i>คอร์ส</i></div></div><div class="k warm"><small>เหลือ 1 ครั้ง (โอกาสต่อคอร์ส)</small><div class="n">${COURSES.filter(c => c[2] - c[3] === 1).length} <i>คน</i></div></div><div class="k"><small>มูลค่าคงเหลือ</small><div class="n">฿${sum(COURSES, c => (c[2] - c[3]) * c[5]).toLocaleString("th-TH")}</div></div></div>
+    <div class="box"><table><tr><th>ลูกค้า</th><th>คอร์ส</th><th>ใช้แล้ว</th><th class="r">เหลือ</th><th>หมดอายุ</th><th>สถานะ</th></tr>${COURSES.map(c => { const left = c[2] - c[3]; return `<tr><td>${c[0]}</td><td>${c[1]}</td><td><div style="height:8px;background:#e1ece7;border-radius:9px;min-width:90px"><div style="height:100%;width:${c[3] / c[2] * 100}%;background:var(--g1);border-radius:9px"></div></div></td><td class="r">${left} ครั้ง</td><td>${c[4]}</td><td><span class="badge ${left === 0 ? "" : /ธ\.ค\./.test(c[4]) ? "b1" : left === 1 ? "b2" : "b3"}">${left === 0 ? "ใช้ครบแล้ว" : /ธ\.ค\./.test(c[4]) ? "ใกล้หมดอายุ" : left === 1 ? "เหลือ 1 ครั้ง" : "ปกติ"}</span></td></tr>`; }).join("")}</table></div>`;
+  }
+  if (tab === "fu") {
+    h += `<div class="hero"><span class="demo">DEMO · ข้อมูลสมมติ</span><div><small>GLOW CLINIC</small><h1>ติดตามลูกค้า</h1><p>รายชื่อที่ควรทักวันนี้ พร้อมข้อความที่คัดลอกส่งได้ทันที ติ๊กเมื่อทักแล้ว</p></div></div>
+    <div class="row r4"><div class="k dark"><small>ต้องทักวันนี้</small><div class="n">${FU.length - Object.keys(done).length} <i>คน</i></div></div><div class="k"><small>ทักแล้ววันนี้</small><div class="n">${Object.keys(done).length} <i>คน</i></div></div></div>
+    <div class="box">${FU.map((f, i) => `<div class="appt"><div><b>${f[0]}</b> · ${f[1]}<div style="color:var(--mute);font-size:12.5px">แนะนำ: ${f[2]}</div></div><div style="display:flex;gap:6px"><button class="btn2" data-cp="${i}">คัดลอกข้อความ</button><button class="btn2 ${done[i] ? "done" : ""}" data-dn="${i}">${done[i] ? "ทักแล้ว ✓" : "ทักแล้ว"}</button></div></div>`).join("")}</div>`;
+  }
+  $("#app").innerHTML = h;
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
+  document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const p = b.dataset.d.split("-"); sel = new Date(+p[0], +p[1] - 1, +p[2]); render(); });
+  if ($("#pv")) { $("#pv").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); render(); }; $("#nx").onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); render(); }; $("#tdy").onclick = () => { cur = new Date(2026, 11, 1); sel = new Date(TODAY); render(); }; }
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { mode = b.dataset.m; render(); });
+  document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { gap = +b.dataset.g; render(); });
+  document.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => copy("สวัสดีค่ะ จาก Glow Clinic นะคะ " + FU[+b.dataset.cp][2] + " ค่ะ"));
+  document.querySelectorAll("[data-dn]").forEach(b => b.onclick = () => { done[b.dataset.dn] ? delete done[b.dataset.dn] : done[b.dataset.dn] = 1; render(); });
+  const cp = $("#cpy"); if (cp) cp.onclick = () => { const dd = day(sel), ok = slotsFor(dd, gap).filter(s => s.ok).map(s => hhmm(s.t)); copy(`คิวว่างวัน${WD[sel.getDay()]}ที่ ${sel.getDate()} ${MN[sel.getMonth()]} ${sel.getFullYear() + 543}\n${ok.join(" · ")}\nจองได้ที่ LINE ค่ะ`); };
+}
+function panel() {
+  const dd = day(sel), sl = slotsFor(dd, gap), freeN = dd.free(gap);
+  const part = dd.roster.includes(2);
+  let h = `<aside class="panel"><div class="wd">วัน${WD[sel.getDay()]}</div><h2>${sel.getDate()} ${MN[sel.getMonth()]} ${sel.getFullYear() + 543}</h2><div>${dd.roster.map(r => `<span class="chip ${STAFF[r].c}" style="font-size:12px;padding:4px 12px">${STAFF[r].short || STAFF[r].n}</span> `).join("")}</div>`;
+  if (dd.closed) return h + `<div class="note" style="margin-top:14px">ร้านหยุด · ${HOL[dd.k] || ""}</div></aside>`;
+  if (part) h += `<div class="note">+ ${STAFF[2].n} เข้างานวันนี้</div>`;
+  if (sel.getDay() % 3 === 0) h += `<div class="note sw">⇄ ปรับกะ / ย้ายวันทำงาน</div>`;
+  h += `<div class="t2"><div><div class="n">${freeN}</div><small>รับได้อีก (คิว)</small></div><div><div class="n">${dd.booked}</div><small>คิวที่จองแล้ว</small></div></div>
+  <div class="seg"><button data-m="free" class="${mode === "free" ? "on" : ""}">เวลาว่าง</button><button data-m="appt" class="${mode === "appt" ? "on" : ""}">ลูกค้าที่นัด (${dd.booked}) · ยืนยัน ${dd.conf}</button></div>`;
+  if (mode === "free") {
+    h += `<div class="seg gr"><button data-g="120" class="${gap === 120 ? "on" : ""}">ลูกค้าทั่วไป<small>เว้น 2 ชม.</small></button><button data-g="90" class="${gap === 90 ? "on" : ""}">ลูกค้าขนน้อย<small>เว้น 1.5 ชม.</small></button></div>
+    <div class="legend" style="margin:0 0 8px"><span><i style="background:#1f9d55"></i>ว่าง</span><span><i style="background:#e3e8e5"></i>เต็ม</span></div>
+    <div class="slots">${sl.map(s => `<div class="sl ${s.ok ? "ok" : "no"}"><span>${hhmm(s.t)}</span><small>${s.ok ? "ว่าง" : "เต็ม"}</small></div>`).join("")}</div>
+    <button class="copy" id="cpy">คัดลอกเวลาว่างไปส่งลูกค้า</button>`;
+  } else {
+    const all = []; dd.beds.forEach((b, bi) => b.forEach(t => all.push([t, bi]))); all.sort((a, c) => a[0] - c[0]);
+    h += all.length ? all.map(([t, bi], i) => `<div class="appt"><div><b>${hhmm(t)}</b> · ลูกค้า C${String(100 + (t % 90) + i * 7)}<div style="color:var(--mute);font-size:12.5px">${["ทรีตเมนต์หน้าใส", "เลเซอร์รอยสิว", "ฉีดวิตามินผิว", "โบทูลินั่ม", "ปรึกษาผิวฟรี"][(t / 30 + i) % 5 | 0]} · ${STAFF[dd.roster[bi]].short || STAFF[dd.roster[bi]].n}</div></div><span class="${i < dd.conf ? "ok2" : "wt"}">${i < dd.conf ? "ยืนยันแล้ว" : "รอยืนยัน"}</span></div>`).join("") : `<div class="note">ยังไม่มีนัดในวันนี้</div>`;
+  }
+  h += `<div class="bed"><b>ตารางเตียง</b>${dd.beds.map((b, bi) => `<div style="margin-top:6px">เตียง ${bi + 1}</div><div class="tl">${b.map(t => `<i style="left:${(t - 600) / 570 * 100}%;width:${Math.min(90, 1110 + 30 - t) / 570 * 100}%"></i>`).join("")}</div>`).join("")}<div class="ax"><span>10:00</span><span>13:00</span><span>16:00</span><span>19:00</span></div></div></aside>`;
+  return h;
+}
+render();
 </script></body></html>
