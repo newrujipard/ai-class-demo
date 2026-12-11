@@ -1,26 +1,26 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEW TR Systems · วางระบบหลังร้านให้ SME ด้วย Google Sheet และ AI</title>
-<meta name="description" content="NEW TR Systems รับวางระบบหลังร้านให้ SME ที่ยังใช้ Excel หรือกระดาษ ให้เจ้าของเห็นตัวเลขทั้งร้านในจอเดียว ระบบตัวอย่างทุกตัวมาจากที่เราใช้จริงในธุรกิจของตัวเอง มีคลาสสำหรับเจ้าของที่อยากทำเอง">
+<title>NEW TR Systems · ระบบงานที่ออกแบบเฉพาะสำหรับธุรกิจของคุณ</title>
+<meta name="description" content="NEW TR Systems ออกแบบและพัฒนาระบบงานเฉพาะสำหรับธุรกิจ SME ให้โปรแกรมปรับตามธุรกิจ ไม่ใช่ให้ธุรกิจปรับตามโปรแกรม พร้อมหลักสูตรสำหรับเจ้าของธุรกิจที่ต้องการสร้างระบบด้วยตนเอง">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--bg:#f6f6f4;--card:#fff;--mute:#5f5f5a;--hl:#C6F432;--line:rgba(0,0,0,.1)}
+:root{--ink:#111;--ink2:#1c1c1c;--ink3:#2c2c2c;--bg:#f6f6f4;--card:#fff;--mute:#5f5f5a;--hl:#C6F432;--onhl:#111;--soft:#ececE8;--line:rgba(0,0,0,.1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:Prompt,sans-serif;margin:0;line-height:1.25}
-nav{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.92);backdrop-filter:blur(10px);color:#fff}
+nav{position:sticky;top:0;z-index:50;background:var(--ink);backdrop-filter:blur(10px);color:#fff}
 nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
 .logo{font:700 18px Prompt;color:#fff;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}.logo i{width:12px;height:12px;border-radius:3px;background:var(--hl);display:inline-block}
 nav .links{display:flex;gap:20px;margin-left:auto}nav .links a{color:#d9d9d3;text-decoration:none;font-size:15px}nav .links a:hover{color:#fff}
-nav .nbtn{background:var(--hl);color:var(--ink);text-decoration:none;font:600 14px Prompt;padding:9px 16px;border-radius:11px;white-space:nowrap}
+nav .nbtn{background:var(--hl);color:var(--onhl);text-decoration:none;font:600 14px Prompt;padding:9px 16px;border-radius:11px;white-space:nowrap}
 .hero{min-height:calc(100vh - 62px);display:flex;align-items:center;background:var(--ink);color:#fff}
 .hero .wrap{padding-top:48px;padding-bottom:56px}
-.eyebrow{display:inline-block;background:var(--hl);color:var(--ink);font:600 13px Prompt;padding:5px 14px;border-radius:99px;margin-bottom:22px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.12);color:#fff;font:600 13px Prompt;padding:5px 14px;border-radius:99px;margin-bottom:22px}
 .hero h1{font-size:clamp(34px,5.6vw,62px);font-weight:700;max-width:900px;letter-spacing:-.5px}
 .hero h1 em{font-style:normal;color:var(--hl)}
 .hero p{font-size:clamp(17px,2vw,20px);max-width:680px;color:#d6d6d0;margin:22px 0 32px}
 .btn{display:inline-block;padding:14px 26px;min-height:48px;border-radius:14px;font:600 16px Prompt;text-decoration:none;transition:transform .15s}
-.btn:active{transform:scale(.97)}.btn.p{background:var(--hl);color:var(--ink)}.btn.g{border:1.5px solid rgba(255,255,255,.4);color:#fff;margin-left:10px}
+.btn:active{transform:scale(.97)}.btn.p{background:var(--hl);color:var(--onhl)}.btn.g{border:1.5px solid rgba(255,255,255,.4);color:#fff;margin-left:10px}
 .fact{margin-top:38px;color:#b9b9b2;font-size:15px;border-left:3px solid var(--hl);padding-left:14px;max-width:600px}
 section,header{scroll-margin-top:64px}section{padding:88px 0}
 h2{font-size:clamp(26px,4vw,40px);margin-bottom:12px}
@@ -29,8 +29,9 @@ h2{font-size:clamp(26px,4vw,40px);margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
 a.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px -22px rgba(0,0,0,.5)}
 .card h3{font-size:19px;margin:10px 0 6px}.card p{margin:0 0 16px;color:var(--mute);font-size:15px;flex:1}
-.tag{font:600 12px Prompt;padding:3px 12px;border-radius:99px;background:#ececE8;align-self:flex-start}.tag.real{background:var(--hl)}
+.tag{font:600 12px Prompt;padding:3px 12px;border-radius:99px;background:var(--soft);align-self:flex-start}.tag.real{background:var(--hl);color:var(--onhl)}
 .go{font:600 15px Prompt}.go:after{content:" →";transition:margin .2s}.card:hover .go:after{margin-left:6px}
+.vals{grid-template-columns:repeat(4,1fr)}.vals .card p{margin:0}@media(max-width:960px){.vals{grid-template-columns:1fr 1fr}}@media(max-width:560px){.vals{grid-template-columns:1fr}}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}.fit .card{padding:26px}.fit ul{margin:10px 0 0;padding-left:20px;color:var(--mute)}.fit li{margin:6px 0}
 .fit .no{background:transparent}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;counter-reset:s}
@@ -38,13 +39,13 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px -22px rgba(0,0,0,
 .step h3{font-size:18px;margin-bottom:6px}.step p{margin:0;color:var(--mute);font-size:15px}.step small{display:block;margin-top:10px;font:600 13px Prompt}
 .dark{background:var(--ink);color:#fff}.dark .sub{color:#c9c9c3}
 .pk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.pk .card{background:#1c1c1c;border-color:#2c2c2c;color:#fff}.pk .card p{color:#bdbdb6}.pk .card.audit{background:var(--hl);color:var(--ink);border-color:transparent}.pk .card.audit p{color:#2d3a07}
+.pk .card{background:var(--ink2);border-color:var(--ink3);color:#fff}.pk .card p{color:#bdbdb6}.pk .card.audit{background:#fff;color:var(--ink);border-color:transparent}.pk .card.audit p{color:var(--mute)}.pk .card.audit .nm{color:var(--hl);opacity:1}
 .pk .nm{font:600 14px Prompt;opacity:.75}.pk .price{font:700 26px Prompt;margin:8px 0 2px;line-height:1.2}.pk .price small{font:500 14px "IBM Plex Sans Thai";opacity:.8}.pk .dur{font-size:14px;opacity:.75;margin-bottom:12px}
-.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.terms div{border:1px solid #2c2c2c;border-radius:16px;padding:18px 20px;font-size:14.5px;color:#cfcfc8}.terms b{display:block;color:#fff;font:600 15px Prompt;margin-bottom:6px}.terms ul{margin:0;padding-left:18px}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.terms div{border:1px solid var(--ink3);border-radius:16px;padding:18px 20px;font-size:14.5px;color:#cfcfc8}.terms b{display:block;color:#fff;font:600 15px Prompt;margin-bottom:6px}.terms ul{margin:0;padding-left:18px}
 .class{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
 .offer{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:28px}.offer .price{font:700 40px Prompt;line-height:1.1}.offer .price small{font:500 16px "IBM Plex Sans Thai";color:var(--mute)}
-.offer ul{padding-left:20px;margin:16px 0}.offer li{margin:6px 0}.pill{display:inline-block;background:var(--hl);font:600 13px Prompt;padding:4px 12px;border-radius:99px;margin-bottom:12px}
-.cta{background:var(--hl);color:var(--ink);text-align:center;padding:80px 0}.cta .btn{background:var(--ink);color:#fff;margin:6px}.cta .btn[aria-disabled]{opacity:.55;cursor:default}
+.offer ul{padding-left:20px;margin:16px 0}.offer li{margin:6px 0}.pill{display:inline-block;background:var(--hl);color:var(--onhl);font:600 13px Prompt;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.cta{background:var(--ink);color:#fff;text-align:center;padding:80px 0}.cta .btn{background:var(--hl);color:var(--onhl);margin:6px}.cta p{color:rgba(255,255,255,.8)}.cta .btn[aria-disabled]{opacity:.55;cursor:default}
 .note{font-size:13.5px;color:var(--mute)}
 footer{padding:28px 0;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:960px){.pk{grid-template-columns:1fr 1fr}.terms,.class,.fit{grid-template-columns:1fr}nav .links{display:none}nav .nbtn{margin-left:auto}}
@@ -52,27 +53,38 @@ footer{padding:28px 0;font-size:13.5px;color:var(--mute);border-top:1px solid va
 @media(prefers-reduced-motion:no-preference){.hero .wrap>*{animation:in .7s both}.hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(4){animation-delay:.24s}@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
 </style></head><body>
 
-<nav><div class="wrap"><a class="logo" href="#top"><i></i>NEW TR Systems</a><div class="links"><a href="#work">ตัวอย่างงาน</a><a href="#how">วิธีทำงาน</a><a href="#price">แพ็กเกจ</a><a href="#class">คลาสเรียน</a></div><a class="nbtn" href="#contact">ขอ Audit</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top"><i></i>NEW TR Systems</a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#work">ผลงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <span class="eyebrow">รับวางระบบหลังร้านให้ SME</span>
-  <h1>เลิกไล่ดูตัวเลขจาก Excel หลายไฟล์<br>ให้เจ้าของเห็น<em>ทั้งร้านในจอเดียว</em></h1>
-  <p>เราวางระบบให้ธุรกิจที่ยังใช้กระดาษหรือ Excel พนักงานกรอกงานในแอปง่ายๆ ข้อมูลเข้า Google Sheet แล้ว dashboard ของเจ้าของอัปเดตเอง ทั้งหมดอยู่ในบัญชี Google ของคุณ</p>
-  <a class="btn p" href="#contact">ขอ Audit ระบบร้าน</a><a class="btn g" href="#work">ดูตัวอย่างงาน</a>
-  <div class="fact">ระบบตัวอย่างทุกตัวในหน้านี้ เราใช้จริงอยู่ในธุรกิจของเราเอง ทั้งร้านป้าย คลินิก แคมป์ฟุตบอล และร้านเสื้อกีฬา ข้อมูลที่โชว์เปลี่ยนเป็นข้อมูลสมมติแล้ว</div>
+  <span class="eyebrow">ระบบงานเฉพาะธุรกิจ สำหรับ SME</span>
+  <h1>ให้โปรแกรมปรับตามธุรกิจของคุณ<br><em>ไม่ใช่ให้ธุรกิจปรับตามโปรแกรม</em></h1>
+  <p>หมดยุคที่ต้องเปลี่ยนวิธีทำงานให้เข้ากับโปรแกรมสำเร็จรูป เราออกแบบระบบให้พอดีกับขั้นตอนงานเดิมของคุณ ทีมงานแทบไม่ต้องปรับตัว และคุณได้เวลาที่เสียไปกับงานซ้ำซ้อนกลับคืนมา</p>
+  <a class="btn p" href="#contact">นัดประเมินระบบ</a><a class="btn g" href="#work">ดูผลงาน</a>
+  <div class="fact">ระบบตัวอย่างทุกระบบในหน้านี้ใช้งานจริงในธุรกิจของเราเอง ได้แก่ ร้านป้าย คลินิก ค่ายฟุตบอล และร้านเสื้อกีฬา ข้อมูลที่แสดงเป็นข้อมูลสมมติ</div>
 </div></header>
 
-<section id="work"><div class="wrap">
-  <h2>ตัวอย่างงาน เปิดกดเล่นได้เลย</h2>
-  <p class="sub">ไม่ต้องล็อกอิน ลองเปลี่ยนแท็บ เลือกช่วงวันที่ ค้นหา หรือกดการ์ดงาน ทุกหน้าใช้ข้อมูลสมมติ</p>
+<section id="value"><div class="wrap">
+  <h2>คุณค่าที่ธุรกิจของคุณจะได้รับ</h2>
+  <p class="sub">เราไม่ได้ขายโปรแกรมสำเร็จรูป แต่สร้างระบบจากวิธีทำงานจริงของคุณ</p>
+  <div class="grid vals">
+    <div class="card"><h3>ได้เวลากลับคืนมา</h3><p>ลดงานบันทึกซ้ำ การสรุปยอดด้วยมือ และการไล่ถามข้อมูลจากหลายคน ให้ทีมมีเวลาทำงานที่สร้างรายได้</p></div>
+    <div class="card"><h3>ระบบที่พอดีกับธุรกิจ</h3><p>ออกแบบตามขั้นตอนงานเดิมของคุณ ทีมงานแทบไม่ต้องเปลี่ยนวิธีทำงาน จึงเริ่มใช้งานได้เร็ว</p></div>
+    <div class="card"><h3>เห็นภาพรวมได้ทุกวัน</h3><p>ผู้บริหารดูยอดขาย งานค้าง และตัวเลขสำคัญได้จากมือถือ โดยไม่ต้องรอรายงานสรุป</p></div>
+    <div class="card"><h3>ข้อมูลเป็นของคุณ</h3><p>ระบบและข้อมูลทั้งหมดอยู่ในบัญชี Google ของธุรกิจคุณ ไม่มีค่าบริการรายเดือน</p></div>
+  </div>
+</div></section>
+
+<section id="work" style="padding-top:0"><div class="wrap">
+  <h2>ผลงานตัวอย่าง</h2>
+  <p class="sub">ทุกระบบเปิดทดลองใช้งานได้โดยไม่ต้องเข้าสู่ระบบ ข้อมูลที่แสดงเป็นข้อมูลสมมติ</p>
   <div class="grid">
-    <a class="card" href="clinic.html"><span class="tag">คลินิก / ความงาม</span><h3>Dashboard คลินิก</h3><p>5 แท็บ: ยอดขาย การจองและประมาณการ การตลาดแยกช่องทาง คอร์สคงเหลือและโอกาสขายต่อ งานของพนักงาน</p><span class="go">เปิดดู</span></a>
-    <a class="card" href="calendar.html"><span class="tag">นัดหมาย</span><h3>ปฏิทินคิวว่างคลินิก</h3><p>ดูคิวว่างทั้งเดือน กดวันเพื่อดูเวลาว่างทีละ 30 นาที คัดลอกไปส่งลูกค้าได้ทันที พร้อมคอร์สและรายชื่อที่ต้องติดตาม</p><span class="go">เปิดดู</span></a>
-    <a class="card" href="ops.html"><span class="tag">ทีมขาย / ทีมงาน</span><h3>บอร์ดติดตามงาน</h3><p>ทุกงานตั้งแต่ลูกค้าขอราคาจนเก็บเงินครบ รายการที่ต้องตามวันนี้ ลูกค้าที่ทักแล้วหาย พร้อมข้อความคัดลอกส่ง LINE</p><span class="go">เปิดดู</span></a>
-    <a class="card" href="sign.html"><span class="tag">ร้านบริการ</span><h3>Dashboard การเงินร้านป้าย</h3><p>รายรับ กำไร รายจ่าย ย้อนหลังหลายปี เส้นเฉลี่ย 24 เดือน งานที่กำลังทำ งานรับจ้างผลิต และรายจ่ายแยกหมวด</p><span class="go">เปิดดู</span></a>
-    <a class="card" href="camp.html"><span class="tag">ค่าย / ทริปกลุ่ม</span><h3>บริหารแคมป์กีฬาเด็ก</h3><p>ผังที่นั่ง การเก็บเงินเป็นงวด ตั๋วเครื่องบิน ต้นทุน และเครื่องคิดจุดคุ้มทุน</p><span class="go">เปิดดู</span></a>
-    <a class="card" href="trip.html"><span class="tag">ทริปครอบครัว / กลุ่ม</span><h3>แผนเที่ยวและหารเงิน</h3><p>แผนรายวันพร้อมปุ่มเปิด Google Maps ตั๋ว ที่พัก รถเช่า และตัวหารเงินระหว่างครอบครัว</p><span class="go">เปิดดู</span></a>
-    <a class="card" href="https://n7sportwear.com/" target="_blank" rel="noopener"><span class="tag real">เว็บจริง · ใช้งานอยู่</span><h3>เว็บออกแบบเสื้อฟุตบอล</h3><p>ลูกค้าออกแบบชุดทีมแบบ 3D เห็นราคาทันที แล้วส่งแบบเข้า LINE ร้าน เป็นเว็บขายของจริง ไม่ใช่ตัวอย่าง</p><span class="go">เปิดเว็บจริง</span></a>
+    <a class="card" href="clinic.html"><span class="tag">คลินิก / ความงาม</span><h3>แดชบอร์ดผู้บริหารคลินิก</h3><p>ยอดขาย การจองและประมาณการรายได้ การตลาดแยกตามช่องทาง คอร์สคงเหลือ และผลงานของพนักงาน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" href="calendar.html"><span class="tag">นัดหมาย</span><h3>ปฏิทินคิวว่างคลินิก</h3><p>แสดงคิวว่างทั้งเดือน เลือกวันเพื่อดูช่วงเวลาว่างทุก 30 นาที และคัดลอกส่งให้ลูกค้าได้ทันที</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" href="ops.html"><span class="tag">ทีมขาย / ทีมปฏิบัติการ</span><h3>บอร์ดติดตามงาน</h3><p>ติดตามทุกงานตั้งแต่ลูกค้าขอราคาจนรับชำระครบ พร้อมรายการที่ต้องติดตามประจำวัน และข้อความสำเร็จรูปสำหรับส่ง LINE</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" href="sign.html"><span class="tag">ร้านบริการ</span><h3>แดชบอร์ดการเงินธุรกิจบริการ</h3><p>รายรับ กำไร และรายจ่ายย้อนหลังหลายปี พร้อมแนวโน้มเฉลี่ย 24 เดือน งานระหว่างดำเนินการ และรายจ่ายแยกหมวด</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" href="camp.html"><span class="tag">ค่าย / ทริปกลุ่ม</span><h3>ระบบบริหารค่ายกีฬา</h3><p>ผังที่นั่ง การรับชำระเป็นงวด ตั๋วเครื่องบิน ต้นทุน และการคำนวณจุดคุ้มทุน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" href="trip.html"><span class="tag">ทริปครอบครัว / กลุ่ม</span><h3>แผนการเดินทางกลุ่ม</h3><p>แผนรายวันพร้อมลิงก์ Google Maps ตั๋ว ที่พัก รถเช่า และการแบ่งค่าใช้จ่ายภายในกลุ่ม</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" href="https://n7sportwear.com/" target="_blank" rel="noopener"><span class="tag real">เว็บจริง · ใช้งานอยู่</span><h3>เว็บออกแบบเสื้อฟุตบอล</h3><p>ลูกค้าออกแบบชุดทีมแบบสามมิติ ทราบราคาทันที และส่งแบบเข้า LINE ของร้าน เว็บไซต์นี้เปิดให้บริการจริง</p><span class="go">เข้าชมเว็บไซต์</span></a>
   </div>
 </div></section>
 
@@ -86,63 +98,63 @@ footer{padding:28px 0;font-size:13.5px;color:var(--mute);border-top:1px solid va
 </div></section>
 
 <section id="how" style="padding-top:0"><div class="wrap">
-  <h2>วิธีทำงาน</h2>
-  <p class="sub">เริ่มจาก Audit ทุกครั้ง เพื่อให้ราคาและขอบเขตชัดก่อนเริ่มสร้าง</p>
+  <h2>ขั้นตอนการทำงาน</h2>
+  <p class="sub">ทุกโปรเจกต์เริ่มจากการประเมินระบบ (Audit) เพื่อกำหนดขอบเขตและราคาให้ชัดเจนก่อนเริ่มพัฒนา</p>
   <div class="steps">
-    <div class="step"><h3>Audit หน้างาน</h3><p>เข้าไปดูการทำงานจริง 1–2 วัน แล้วส่งรายงานปัญหาและแผนระบบ</p><small>ประมาณ 1 สัปดาห์</small></div>
-    <div class="step"><h3>ออกแบบ</h3><p>สรุปว่าใครกรอกอะไร เจ้าของอยากเห็นตัวเลขอะไร และหน้าตาแต่ละจอ</p></div>
-    <div class="step"><h3>สร้างและทดลองใช้</h3><p>สร้างแอปกรอกงานและ dashboard ให้ทีมลองใช้กับงานจริง แล้วปรับจนลงตัว</p></div>
-    <div class="step"><h3>ส่งมอบและสอนใช้</h3><p>ระบบอยู่ในบัญชี Google ของคุณ พร้อมคู่มือ คลิปสอน และเทรนแอดมินในร้าน 1 คน</p></div>
+    <div class="step"><h3>ประเมินหน้างาน</h3><p>เข้าศึกษาขั้นตอนงานจริง 1–2 วัน และส่งรายงานปัญหาพร้อมแผนระบบ</p><small>ประมาณ 1 สัปดาห์</small></div>
+    <div class="step"><h3>ออกแบบระบบ</h3><p>กำหนดผู้บันทึกข้อมูลแต่ละส่วน ตัวเลขที่ผู้บริหารต้องการ และหน้าจอการใช้งาน</p></div>
+    <div class="step"><h3>พัฒนาและทดลองใช้</h3><p>พัฒนาแอปบันทึกงานและแดชบอร์ด ให้ทีมทดลองใช้กับงานจริง และปรับจนเหมาะสม</p></div>
+    <div class="step"><h3>ส่งมอบและอบรม</h3><p>ส่งมอบระบบในบัญชี Google ของคุณ พร้อมคู่มือ คลิปสอนงาน และอบรมผู้ดูแลระบบ 1 คน</p></div>
   </div>
 </div></section>
 
 <section class="dark" id="price"><div class="wrap">
-  <h2>แพ็กเกจและราคา</h2>
-  <p class="sub">ราคาเหมาทั้งโปรเจกต์ จ่ายครั้งเดียว ไม่มีค่ารายเดือน ราคาสุดท้ายสรุปหลัง Audit</p>
+  <h2>แพ็กเกจและอัตราค่าบริการ</h2>
+  <p class="sub">ราคาเหมาตามขอบเขตงาน ชำระครั้งเดียว ไม่มีค่าบริการรายเดือน ราคาสุดท้ายสรุปหลังการประเมินระบบ</p>
   <div class="pk">
-    <div class="card audit"><span class="nm">เริ่มที่นี่</span><h3>Audit</h3><div class="price">5,000–15,000 <small>บาท</small></div><div class="dur">ประมาณ 1 สัปดาห์</div><p>สำรวจหน้างาน 1–2 วัน พร้อมรายงานปัญหาและแผนระบบ หักคืนเต็มจำนวนเมื่อจ้างทำต่อ</p></div>
-    <div class="card"><span class="nm">S · เริ่มต้น</span><h3>1 แผนก</h3><div class="price">25,000–50,000 <small>บาท</small></div><div class="dur">2–3 สัปดาห์</div><p>Google Sheet พร้อม dashboard และเทรนการใช้งาน 1 รอบ</p></div>
-    <div class="card"><span class="nm">M · มาตรฐาน</span><h3>2–4 แผนก</h3><div class="price">70,000–180,000 <small>บาท</small></div><div class="dur">4–6 สัปดาห์</div><p>แอปกรอกงานบนมือถือ แจ้งเตือน LINE และ dashboard สำหรับเจ้าของ</p></div>
-    <div class="card"><span class="nm">L · ทั้งองค์กร</span><h3>ทุกแผนก</h3><div class="price">200,000–450,000 <small>บาท</small></div><div class="dur">8–12 สัปดาห์</div><p>ทุกแผนก หลายสาขา และสิทธิ์ผู้ใช้หลายระดับ</p></div>
+    <div class="card audit"><span class="nm">จุดเริ่มต้น</span><h3>ประเมินระบบ (Audit)</h3><div class="price">5,000–15,000 <small>บาท</small></div><div class="dur">ประมาณ 1 สัปดาห์</div><p>สำรวจหน้างาน 1–2 วัน พร้อมรายงานปัญหาและแผนระบบ หักคืนเต็มจำนวนเมื่อว่าจ้างพัฒนาต่อ</p></div>
+    <div class="card"><span class="nm">S · เริ่มต้น</span><h3>1 แผนก</h3><div class="price">25,000–50,000 <small>บาท</small></div><div class="dur">2–3 สัปดาห์</div><p>ระบบบน Google Sheet พร้อมแดชบอร์ด และอบรมการใช้งาน 1 ครั้ง</p></div>
+    <div class="card"><span class="nm">M · มาตรฐาน</span><h3>2–4 แผนก</h3><div class="price">70,000–180,000 <small>บาท</small></div><div class="dur">4–6 สัปดาห์</div><p>แอปบันทึกงานบนมือถือ การแจ้งเตือนผ่าน LINE และแดชบอร์ดผู้บริหาร</p></div>
+    <div class="card"><span class="nm">L · ทั้งองค์กร</span><h3>ทุกแผนก</h3><div class="price">200,000–450,000 <small>บาท</small></div><div class="dur">8–12 สัปดาห์</div><p>ครอบคลุมทุกแผนกและหลายสาขา พร้อมสิทธิ์ผู้ใช้หลายระดับ</p></div>
   </div>
   <div class="terms">
-    <div><b>รวมในทุกแพ็กเกจ</b><ul><li>คู่มือสั้นและคลิปสอนต่องาน</li><li>เทรนแอดมินฝั่งลูกค้า 1 คน ให้แก้หน้าตั้งค่าเองได้</li><li>รับประกันแก้บั๊ก S 30 วัน · M 60 วัน · L 90 วัน</li></ul></div>
-    <div><b>หลังหมดรับประกัน</b><ul><li>แก้ไขรายครั้ง 1,500–3,000 บาทต่อเรื่อง</li><li>ชั่วโมงเหมา 10 ชม. ใช้ได้ภายใน 6 เดือน</li><li>อัปเกรดใหญ่ เสนอราคาเป็นโปรเจกต์ใหม่</li></ul></div>
+    <div><b>รวมในทุกแพ็กเกจ</b><ul><li>คู่มือการใช้งานและคลิปสอนงาน</li><li>อบรมผู้ดูแลระบบของลูกค้า 1 คน ให้ปรับค่าตั้งต้นได้เอง</li><li>รับประกันแก้บั๊ก S 30 วัน · M 60 วัน · L 90 วัน</li></ul></div>
+    <div><b>หลังหมดรับประกัน</b><ul><li>แก้ไขรายครั้ง 1,500–3,000 บาทต่อเรื่อง</li><li>ชั่วโมงเหมา 10 ชม. ใช้ได้ภายใน 6 เดือน</li><li>การพัฒนาเพิ่มเติมขนาดใหญ่ เสนอราคาเป็นโปรเจกต์ใหม่</li></ul></div>
     <div><b>เงื่อนไขชำระ</b>มัดจำ 50% เมื่อเริ่มงาน, 40% ตอนติดตั้ง และ 10% ตอนเซ็นรับมอบ</div>
   </div>
 </div></section>
 
 <section id="class"><div class="wrap">
-  <h2>อยากทำเอง? มาเรียนกับเรา</h2>
-  <p class="sub">สำหรับเจ้าของที่อยากลงมือเอง เราสอนวิธีเดียวกับที่ใช้ทำระบบในธุรกิจของเรา ถ้าเรียนแล้วอยากให้ทีมเราทำต่อ ก็ทำต่อให้ได้</p>
+  <h2>หลักสูตรสำหรับเจ้าของธุรกิจ</h2>
+  <p class="sub">สำหรับผู้ที่ต้องการสร้างระบบด้วยตนเอง เราถ่ายทอดวิธีเดียวกับที่ใช้พัฒนาระบบในธุรกิจของเรา และพร้อมดูแลต่อหากต้องการให้ทีมพัฒนาให้</p>
   <div class="class">
     <div class="steps" style="grid-template-columns:1fr 1fr">
-      <div class="step"><h3>จัดชีตให้พร้อม</h3><p>วางโครงตารางที่ทีมกรอกง่าย และ AI อ่านง่าย</p></div>
-      <div class="step"><h3>ให้ AI สร้าง dashboard</h3><p>เริ่มจากแม่แบบของเรา บอกสิ่งที่อยากเห็นเป็นภาษาไทย</p></div>
-      <div class="step"><h3>เชื่อมชีตให้อัปเดตเอง</h3><p>ข้อมูลเปลี่ยนในชีต หน้าเว็บเปลี่ยนตาม</p></div>
-      <div class="step"><h3>ขึ้นเว็บฟรี</h3><p>ได้ลิงก์ของตัวเอง เปิดจากมือถือได้ ตกแต่งเป็นของร้านคุณ</p></div>
+      <div class="step"><h3>เตรียมข้อมูลใน Google Sheet</h3><p>จัดโครงสร้างตารางให้ทีมบันทึกง่าย และ AI นำไปใช้ได้</p></div>
+      <div class="step"><h3>สร้างแดชบอร์ดด้วย AI</h3><p>เริ่มจากแม่แบบของเรา และกำหนดสิ่งที่ต้องการเห็นเป็นภาษาไทย</p></div>
+      <div class="step"><h3>เชื่อมข้อมูลอัตโนมัติ</h3><p>เมื่อข้อมูลในชีตเปลี่ยน แดชบอร์ดอัปเดตตามทันที</p></div>
+      <div class="step"><h3>เผยแพร่ออนไลน์</h3><p>ได้ลิงก์ของธุรกิจคุณเอง ใช้งานจากมือถือได้ โดยไม่มีค่าใช้จ่ายรายเดือน</p></div>
     </div>
     <div class="offer">
-      <span class="pill">รุ่นแรก · รับไม่เกิน 10 คน</span>
-      <div class="price">3,900 <small>บาท / คน · onsite 1 วัน</small></div>
+      <span class="pill">รุ่นแรก · จำกัด 10 ท่าน</span>
+      <div class="price">3,900 <small>บาท / ท่าน · เรียนในห้อง 1 วัน</small></div>
       <ul>
-        <li>ลงมือทำกับข้อมูลร้านของคุณเอง ไม่ใช่ไฟล์ตัวอย่าง</li>
-        <li>ได้แม่แบบและชุดคำสั่ง AI ที่เราใช้จริงกลับไป</li>
-        <li>มีกลุ่มถามต่อหลังเรียน</li>
-        <li>จ้าง Audit ภายใน 30 วันหลังเรียน หักค่าคลาสออกจากค่า Audit เต็มจำนวน</li>
+        <li>ฝึกปฏิบัติกับข้อมูลจริงของธุรกิจคุณ</li>
+        <li>รับแม่แบบและชุดคำสั่ง AI ที่เราใช้งานจริง</li>
+        <li>กลุ่มสอบถามหลังจบหลักสูตร</li>
+        <li>ว่าจ้างประเมินระบบภายใน 30 วันหลังเรียน หักค่าหลักสูตรคืนเต็มจำนวน</li>
       </ul>
-      <p class="note">ก่อนเรียน: นำโน้ตบุ๊กมาเอง และสมัครบัญชี Google กับ GitHub ไว้ให้เรียบร้อย วัน เวลา และสถานที่จะประกาศพร้อมเปิดรับสมัคร</p>
-      <a class="btn p" href="#contact" style="width:100%;text-align:center">แจ้งความสนใจคลาส</a>
+      <p class="note">สิ่งที่ต้องเตรียม: โน้ตบุ๊ก บัญชี Google และบัญชี GitHub · วัน เวลา และสถานที่ จะประกาศเมื่อเปิดรับสมัคร</p>
+      <a class="btn p" href="#contact" style="width:100%;text-align:center">ลงชื่อแสดงความสนใจ</a>
     </div>
   </div>
 </div></section>
 
 <section class="cta" id="contact"><div class="wrap">
-  <h2>เล่าให้ฟังว่าร้านคุณเก็บข้อมูลอะไรอยู่บ้าง</h2>
-  <p style="max-width:620px;margin:10px auto 24px">บอกประเภทธุรกิจ จำนวนพนักงาน และตอนนี้จดงานในอะไร เราจะตอบว่าควรเริ่มจาก Audit หรือจากคลาส</p>
+  <h2>เริ่มต้นด้วยการพูดคุย</h2>
+  <p style="max-width:620px;margin:10px auto 24px">แจ้งประเภทธุรกิจ จำนวนพนักงาน และวิธีบันทึกงานในปัจจุบัน เราจะแนะนำว่าควรเริ่มจากการประเมินระบบหรือจากหลักสูตร</p>
   <!-- TODO: ใส่ลิงก์ LINE OA และ Facebook เมื่อเปิดช่องทางแล้ว -->
   <a class="btn" aria-disabled="true">LINE · เปิดเร็วๆ นี้</a><a class="btn" aria-disabled="true">Facebook · เปิดเร็วๆ นี้</a>
 </div></section>
 
-<footer><div class="wrap">NEW TR Systems · ข้อมูลในระบบตัวอย่างทุกหน้าเป็นข้อมูลสมมติ ยกเว้นเว็บออกแบบเสื้อฟุตบอลที่เป็นเว็บจริง</div></footer>
+<footer><div class="wrap">© NEW TR Systems · ข้อมูลในระบบตัวอย่างเป็นข้อมูลสมมติ ยกเว้นเว็บไซต์ออกแบบเสื้อฟุตบอลซึ่งเปิดให้บริการจริง</div></footer>
 </body></html>
