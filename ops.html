@@ -1,34 +1,139 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Operation Board (ตัวอย่าง)</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-<style>.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}.col{padding:12px;min-height:200px}.col h4{margin:0 0 10px;font:600 14px Prompt;display:flex;justify-content:space-between}
-.job{background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}.job b{display:block;margin-bottom:2px}.job small{color:var(--mute);display:block}
-.urg{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 9px;border-radius:99px;margin-top:6px}.u1{background:var(--bad);color:#fff}.u2{background:color-mix(in srgb,var(--a1) 12%,transparent)}.u3{opacity:.6;background:color-mix(in srgb,var(--a1) 8%,transparent)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar input,.bar select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;background:var(--panel);color:var(--ink)}</style>
-<script src="data.js"></script><script src="shared.js"></script></head>
-<body><div id="app"></div>
+<title>บอร์ดติดตามงานร้านป้าย (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f7eef0;--ink:#2a1a20;--mute:#8a7279;--a1:#7A1D34;--a2:#C4566F;--good:#1F9D7A;--bad:#D2452F;--warn:#E0A126;--line:rgba(122,29,52,.1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14.5px/1.5 "IBM Plex Sans Thai",sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(900px 600px at 0 0,#f9dde3,transparent 60%),radial-gradient(900px 700px at 100% 100%,#f1d3db,transparent 60%),radial-gradient(700px 500px at 60% 30%,#fbf3ec,transparent 60%),var(--bg)}
+h1,h2,h3,.n{font-family:Prompt,sans-serif;margin:0}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:20px;min-height:100vh}
+.glass{background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 10px 34px -16px rgba(122,29,52,.38)}
+.side{position:sticky;top:20px;align-self:start;padding:18px 12px;background:rgba(255,255,255,.8);display:flex;flex-direction:column;height:calc(100vh - 40px)}
+.home{display:block;text-align:center;background:var(--a1);color:#fff;text-decoration:none;font:600 14px Prompt;padding:10px;border-radius:12px;margin-bottom:16px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 6px 18px}.logo{width:44px;height:44px;border-radius:50%;background:#2a1a20;color:#fff;display:grid;place-items:center;font:700 16px Prompt;flex:none}.brand b{font:600 17px Prompt;display:block}.brand small{color:var(--mute);font-size:12.5px}
+.tab{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;color:var(--ink);padding:11px 12px;border-radius:14px;font:600 15px Prompt;cursor:pointer;text-align:left;margin-bottom:4px}
+.tab:hover{background:rgba(122,29,52,.07)}.tab[aria-selected=true]{background:linear-gradient(120deg,var(--a1),#a33a57);color:#fff}
+.tab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}.tab .cnt{margin-left:auto;background:var(--bad);color:#fff;font:600 12px Prompt;border-radius:99px;padding:1px 9px}
+.sidefoot{margin-top:auto;font-size:12px;color:var(--mute);padding:0 6px}
+main{min-width:0}
+.hero{background:linear-gradient(125deg,#7A1D34,#93284A 48%,#C4566F);color:#fff;border-radius:24px;padding:18px 22px;position:relative;overflow:hidden;margin-bottom:14px}
+.hero:after{content:"";position:absolute;right:-60px;top:-90px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(255,255,255,.07)}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.hero h1{font-size:22px}.hero p{margin:2px 0 0;opacity:.85;font-size:13.5px}.demo{background:#c6f432;color:#14210a;font:600 12px Prompt;padding:4px 12px;border-radius:99px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}.stats span{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:14px;padding:7px 14px;font-size:14px}.stats b{font:700 17px Prompt;margin-right:5px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;margin-bottom:14px;background:rgba(255,255,255,.8)}
+.bar input[type=search],.bar select,.bar .btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:500 14px "IBM Plex Sans Thai";color:var(--ink)}
+.bar input[type=search]{flex:1;min-width:200px}.bar .btn{cursor:pointer;font-weight:600}.bar label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);white-space:nowrap}.bar input[type=checkbox]{accent-color:var(--a1);width:17px;height:17px}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.col{flex:0 0 232px;background:rgba(255,255,255,.38);border-radius:18px;padding:12px 10px;max-height:calc(100vh - 250px);overflow-y:auto}
+.col.wide{flex-basis:330px}
+.col .ch{display:flex;align-items:center;gap:8px;font:600 15px Prompt;padding:2px 4px}.col .ch i{font-style:normal;background:var(--a1);color:#fff;border-radius:99px;font-size:12px;padding:1px 9px}.col .sum{font-size:13px;color:var(--mute);padding:2px 4px 10px}
+.card{background:#fff;border-radius:16px;padding:10px 12px 10px 14px;margin-bottom:9px;position:relative;cursor:pointer;box-shadow:0 4px 14px -10px rgba(122,29,52,.5);transition:transform .15s}
+.card:hover{transform:translateY(-2px)}.card:before{content:"";position:absolute;left:6px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--line)}
+.card.u1:before{background:var(--bad)}.card.u2:before{background:var(--warn)}
+.card b{font:600 15px Prompt;display:block}.card .d{color:var(--mute);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.full .d{white-space:normal}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.tags span{font-size:12px;background:#f4ecee;border-radius:8px;padding:2px 8px}.tags .w{background:#fdf1d8;color:#a06a00}
+.meta{font-size:12.5px;color:var(--mute)}.next{font-size:13px;color:var(--a1);margin-top:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:9px}.acts button{border:1px solid rgba(122,29,52,.28);background:#fff;border-radius:10px;padding:6px 8px;font:600 13px Prompt;color:var(--a1);cursor:pointer}.acts button:hover{background:#fbf2f4}.acts button:active{transform:scale(.97)}
+.amt{font:600 12.5px Prompt;color:var(--ink);float:right}
+.list{display:grid;gap:10px}.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 4px 14px -10px rgba(122,29,52,.5)}.row .lt{font-size:13px;color:var(--mute)}
+.late{font:600 13px Prompt;border-radius:99px;padding:2px 10px;background:#fde6e2;color:var(--bad)}.late.o{background:#fdf1d8;color:#a06a00}
+.btn2{border:1px solid rgba(122,29,52,.28);background:#fff;border-radius:10px;padding:7px 12px;font:600 13px Prompt;color:var(--a1);cursor:pointer;white-space:nowrap}.btn2.p{background:var(--a1);color:#fff;border-color:transparent}
+.grid{display:grid;gap:14px;margin-bottom:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.k{padding:16px 18px}.k small{color:var(--mute);font-size:13px;display:block}.k .n{font-size:30px}.k em{font-style:normal;font-size:12.5px;color:var(--mute)}.k.dark{background:linear-gradient(125deg,#7A1D34,#C4566F);color:#fff}.k.dark small,.k.dark em{color:rgba(255,255,255,.85)}
+.box{padding:18px 20px}.box h3{font-size:16px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:12.5px;color:var(--mute)}td.r,th.r{text-align:right}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;z-index:95;box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s}.drawer.on{transform:none}
+.drawer h2{font-size:22px;margin:6px 0}.drawer dl{display:grid;grid-template-columns:110px 1fr;gap:8px 10px;font-size:14px}.drawer dt{color:var(--mute)}.drawer .x{float:right;border:0;background:#f4ecee;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+.tl{border-left:2px solid #f0dfe3;margin:14px 0 0 6px;padding-left:14px}.tl div{position:relative;margin-bottom:12px;font-size:13.5px}.tl div:before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--a2)}.tl small{color:var(--mute);display:block}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2a1a20;color:#fff;padding:11px 20px;border-radius:99px;font:600 14px Prompt;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}.toast.on{opacity:1}
+.homefab{display:none}
+@media(max-width:860px){.layout{grid-template-columns:1fr;padding:10px;gap:10px}.side{position:sticky;top:0;z-index:40;height:auto;flex-direction:row;overflow-x:auto;padding:8px;gap:4px;border-radius:16px}.brand,.sidefoot{display:none}.home{margin:0;white-space:nowrap;flex:none;padding:8px 12px}.tab{white-space:nowrap;width:auto;flex:none;margin:0}.g4,.g2{grid-template-columns:1fr 1fr}.col{max-height:none}.homefab{display:inline-block;position:fixed;right:12px;bottom:14px;z-index:90;background:var(--a1);color:#fff;font:600 14px Prompt;text-decoration:none;padding:11px 18px;border-radius:99px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}}
+</style></head>
+<body>
+<a class="homefab" href="./index.html">← หน้าแรก</a>
+<div class="layout">
+<aside class="glass side">
+  <a class="home" href="./index.html">← กลับหน้าแรก</a>
+  <div class="brand"><div class="logo">ST</div><div><b>Sign Studio</b><small>ติดตามงานและลูกค้า</small></div></div>
+  <div id="tabs"></div>
+  <p class="sidefoot">ตัวอย่างจากคลาสสอน AI · ระบบจริงดึงข้อมูลจาก LINE OA, Facebook และชีตสรุปยอด · ข้อมูลในหน้านี้สมมติทั้งหมด</p>
+</aside>
+<main>
+  <header class="hero"><div class="top"><div><h1>บอร์ดติดตามงาน</h1><p>ทุกงานตั้งแต่ลูกค้าทักขอราคา จนเก็บเงินครบ อยู่ในหน้าเดียว</p></div><span class="demo">DEMO · ข้อมูลสมมติ</span></div><div class="stats" id="stats"></div></header>
+  <div id="pane"></div>
+</main>
+</div>
+<aside class="drawer" id="dr"></aside><div class="toast" id="toast"></div>
 <script>
-let ROWS = [], q = "", own = "", hideClosed = false;
-const STAGES = ["ขอราคาซัพพลายเออร์", "ส่งใบเสนอราคาแล้ว", "ลูกค้าอนุมัติ", "กำลังผลิต", "ติดตั้งแล้ว", "คุยแล้วหาย"];
-Dash.init({
-  theme: "forest", logo: "O", brand: "Ops Board", title: "Operation Board ติดตามงานทีม",
-  desc: "ทุกงานอยู่ตรงไหนของขั้นตอน ใครรับผิดชอบ ต้องทำอะไรต่อ ข้อมูลมาจากชีต ทีมอัปเดตสถานะในชีต บอร์ดนี้เรียงให้เอง",
-  tabs: [{id: "bd", label: "บอร์ดงาน", icon: "list"}, {id: "sm", label: "สรุป", icon: "chart"}],
-  render(tab, el) {
-    const owners = [...new Set(ROWS.map(r => r.owner))];
-    const f = ROWS.filter(r => (!own || r.owner === own) && (!q || (r.customer + r.next_step + r.sign_type).includes(q)) && !(hideClosed && ["ติดตั้งแล้ว", "คุยแล้วหาย"].includes(r.stage)));
-    if (tab === "bd") {
-      el.innerHTML = `<div class="bar glass" style="padding:10px"><input id="q" placeholder="ค้นหาลูกค้า / งาน" value="${q}"><select id="ow"><option value="">ทุกคน</option>${owners.map(o => `<option ${o === own ? "selected" : ""}>${o}</option>`).join("")}</select><label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="hc" ${hideClosed ? "checked" : ""}>ซ่อนงานปิดแล้ว</label></div>
-      <div class="board">${STAGES.map(s => { const l = f.filter(r => r.stage === s); return `<div class="glass col"><h4>${s}<span class="badge">${l.length}</span></h4>${l.map(r => `<div class="job"><b>${r.customer}</b><small>${r.sign_type} · ผู้ดูแล ${r.owner}</small><small>ต่อไป: ${r.next_step}</small><span class="urg ${r.urgency === "ด่วน" ? "u1" : r.urgency === "ปกติ" ? "u2" : "u3"}">${r.urgency}</span></div>`).join("") || `<div class="empty">ไม่มีงาน</div>`}</div>`; }).join("")}</div>`;
-      $("#q").onchange = e => { q = e.target.value; Dash.render(); }; $("#ow").onchange = e => { own = e.target.value; Dash.render(); }; $("#hc").onchange = e => { hideClosed = e.target.checked; Dash.render(); };
-    } else {
-      const by = groupSum(ROWS, "owner"), urg = ROWS.filter(r => r.urgency === "ด่วน" && !["ติดตั้งแล้ว", "คุยแล้วหาย"].includes(r.stage));
-      el.innerHTML = `<div class="grid g3"><div class="glass kpi main card"><small>งานทั้งหมด</small><div class="num">${ROWS.length}</div></div><div class="glass kpi card"><small>งานด่วนที่ยังเปิดอยู่</small><div class="num" style="color:var(--bad)">${urg.length}</div></div><div class="glass kpi card"><small>ติดตั้งแล้ว</small><div class="num">${ROWS.filter(r => r.stage === "ติดตั้งแล้ว").length}</div></div></div>
-      <div class="grid g2"><div class="glass card"><h3>งานต่อคน</h3><table>${Object.entries(by).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v} งาน</td></tr>`).join("")}</table></div>
-      <div class="glass card"><h3>งานด่วนที่ต้องรีบ</h3>${urg.map(r => `<div class="job"><b>${r.customer}</b><small>${r.stage} · ${r.owner} · ต่อไป ${r.next_step}</small></div>`).join("") || '<div class="empty">ไม่มี</div>'}</div></div>`;
-    }
+const $ = s => document.querySelector(s), fmt = n => Math.round(n).toLocaleString("th-TH"), sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(77101), pk = a => a[Math.floor(R() * a.length)];
+const STAGES = [["quote", "ขอราคา", "📌"], ["offer", "เสนอราคา"], ["design", "รอแบบ"], ["prod", "กำลังผลิต"], ["install", "รอติดตั้ง"], ["bill", "วางบิล/รอเงิน"], ["done", "ปิดงานแล้ว"]];
+const OWN = ["ต้น", "ฝน", "บีม"], CH = ["LINE OA", "Facebook", "โทรศัพท์", "หน้าร้าน"], CT = ["บริษัท/สำนักงาน", "ร้านค้า/ร้านอาหาร", "บุคคลทั่วไป", "คอนโด/อาคาร", "คลินิก"];
+const TYPES = [["ป้ายตัวอักษรไม่มีไฟ", 18000, 60000], ["ป้ายตัวอักษรไฟ LED", 30000, 120000], ["กล่องไฟ", 6000, 28000], ["ป้ายโครงเหล็กใหญ่", 60000, 220000], ["สติกเกอร์/ฟิล์ม", 1500, 12000], ["ไวนิล", 800, 6000], ["ป้ายอะคริลิก", 2500, 15000], ["ป้ายพ่นสี/ซ่อมป้าย", 3000, 25000]];
+const NAMES = ["ร้านกาแฟบ้านสวน", "คลินิกฟันยิ้มใส", "บริษัท สยามโลจิสติกส์", "ครัวคุณยาย", "ร้านเสริมสวยมิ้นท์", "ไอติมโฮมเมดทองหล่อ", "ฟิตเนส พลังใจ", "หมูกระทะลุงชัย", "บจก. กรีนแพ็ค", "สำนักงานบัญชีพรเพ็ญ", "ร้านดอกไม้ลิลลี่", "คอนโด เดอะพาร์ค 2", "ร้านซ่อมมือถือเอกชัย", "โรงเรียนกวดวิชาเก่งดี", "อู่ช่างแดง", "ร้านขนมปังอบอุ่น", "สปาบัวขาว", "บ้านพักริมน้ำ", "ร้านยาเภสัชใจดี", "ร้านอาหารญี่ปุ่นซากุระ", "ร้านชาไข่มุกจอยเฟ่", "บจก. ไทยเทคโซลูชั่น", "ร้านเฟอร์นิเจอร์ไม้งาม", "ตลาดนัดชุมชนสุขใจ", "คาร์แคร์ล้างสะอาด", "ร้านแว่นตาวิชั่น", "คุณสมชาย (ป้ายบ้าน)", "คุณนิดา (ร้านออนไลน์)", "ร้านก๋วยเตี๋ยวเรือป้าแดง", "สตูดิโอถ่ายภาพแสงดี", "บจก. เอเชียฟู้ดส์", "คลินิกสัตว์รักษ์", "ร้านเบเกอรี่ครีมมี่", "ห้องเช่าศรีสุข", "โรงแรมสบายดี", "ร้านทองเยาวราชสาขา 2", "ร้านนวดเท้าเรือนไทย", "ศูนย์ภาษาอังกฤษสมาร์ท", "ร้านจักรยานปั่นสุข", "หอพักบ้านเพื่อน"];
+const NEXT = {quote: ["ทำใบเสนอราคาให้ลูกค้า", "ขอราคาซัพ แล้วเสนอลูกค้า", "นัดวัดหน้างาน", "ขอรูปหน้างานเพิ่ม"], offer: ["ตามผลใบเสนอราคา", "ส่งราคาแบบรวมติดตั้งเพิ่ม", "รอลูกค้าตัดสินใจ", "เสนอส่วนลดถ้าปิดสัปดาห์นี้"], design: ["รอลูกค้าส่งโลโก้ไฟล์ AI", "แก้แบบรอบ 2", "ส่ง mockup ให้ลูกค้าดู"], prod: ["ตัดอะคริลิก", "พ่นสีโครง", "ประกอบไฟ LED", "รอวัสดุเข้า"], install: ["นัดวันติดตั้ง", "รอขออนุญาตนิติบุคคล", "เตรียมรถเครน"], bill: ["วางบิลงวดสุดท้าย", "ตามเงินมัดจำที่เหลือ", "ส่งใบกำกับภาษี"], done: ["ขอรีวิวลูกค้า"]};
+const DIST = [34, 45, 4, 9, 4, 5, 22];
+const JOBS = []; let id = 1;
+DIST.forEach((n, si) => { for (let k = 0; k < n; k++) { const t = pk(TYPES), amt = Math.round((t[1] + R() * (t[2] - t[1])) / 50) * 50, nm = pk(NAMES); const hrs = Math.floor(R() * (si === 0 ? 30 : 400));
+  JOBS.push({id: "Q" + String(2600 + id++), cust: nm, title: (R() < .5 ? t[0] + " " + nm.replace(/^(ร้าน|บจก\. |บริษัท |คุณ)/, "") : t[0] + " ขนาด " + (Math.round(R() * 40 + 6) * 10) + "x" + (Math.round(R() * 10 + 4) * 10) + " ซม."), type: t[0], ct: pk(CT), ch: pk(CH), own: pk(OWN), amt: si === 0 && R() < .9 ? 0 : amt, stage: STAGES[si][0], hrs, sub: si === 0 && R() < .5, urg: R() < .14 ? 1 : R() < .2 ? 2 : 0, next: pk(NEXT[STAGES[si][0]]), due: si === 0 ? 0 : Math.floor(R() * 9) - 3}); } });
+JOBS.find(j => j.stage === "quote").amt = 1000;
+const LOST = Array.from({length: 20}, (_, k) => ({cust: pk(NAMES), title: pk(TYPES)[0], ch: pk(CH), own: pk(OWN), days: 3 + Math.floor(R() * 40), amt: Math.round((5000 + R() * 60000) / 100) * 100}));
+let view = "board", q = "", fo = "", ft = "", hide = true, sort = "urgent";
+const ago = h => h < 24 ? h + " ชม.ก่อน" : Math.floor(h / 24) + " วันก่อน";
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 1700); }
+const follow = () => JOBS.filter(j => j.stage !== "done" && (j.urg || j.due < 0 || (j.stage === "offer" && j.hrs > 72) || (j.stage === "quote" && j.hrs > 12)));
+const TABS = [["board", "บอร์ดงาน", '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>'], ["today", "ต้องตามวันนี้", '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>'], ["lost", "ทักแล้วหาย", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>'], ["sum", "สรุปภาพรวม", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
+function tabs() { $("#tabs").innerHTML = TABS.map(([i, l, ic]) => `<button class="tab" data-v="${i}" aria-selected="${view === i}"><svg viewBox="0 0 24 24">${ic}</svg>${l}${i === "today" ? `<span class="cnt">${follow().length}</span>` : i === "lost" ? `<span class="cnt">${LOST.length}</span>` : ""}</button>`).join(""); document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; render(); }); }
+function stats() { const open = JOBS.filter(j => j.stage !== "done"); $("#stats").innerHTML = `<span><b>${open.length}</b>งานเปิดอยู่</span><span><b>${open.filter(j => ["quote", "offer"].includes(j.stage)).length}</b>งานรอปิดการขาย</span><span><b>${open.filter(j => ["design", "prod", "install"].includes(j.stage)).length}</b>งานกำลังทำ</span><span><b>${fmt(sum(open.filter(j => !["quote", "offer"].includes(j.stage)), j => j.amt))} บาท</b>มูลค่างานในมือ</span>`; }
+function card(j, full) {
+  const tags = full ? `<div class="tags"><span>${j.type}</span><span>${j.ct}</span>${j.sub ? '<span class="w">ยังไม่ได้ขอราคาซัพ</span>' : ""}<span>${j.ch}</span></div>` : "";
+  return `<div class="card ${full ? "full" : ""} u${j.urg}" data-id="${j.id}">${!full && j.amt ? `<span class="amt">${fmt(j.amt)}</span>` : ""}<b>${j.cust}</b><div class="d">${j.title}</div>${tags}${full ? `<div class="meta">คุยล่าสุด ${ago(j.hrs)} · ดูแลโดย ${j.own}</div><div class="next">ต่อไป: ${j.next}</div><div class="acts"><button data-a="sub" data-id="${j.id}">📨 ขอแล้ว</button><button data-a="mv" data-id="${j.id}">📄 เสนอแล้ว</button><button data-a="x" data-id="${j.id}" title="ปิดงาน">✕</button></div>` : ""}</div>`; }
+function render() {
+  tabs(); stats(); let h = "";
+  if (view === "board") {
+    h += `<div class="glass bar"><input type="search" id="q" placeholder="ค้นหาลูกค้า งาน หรือเลขใบเสนอราคา" value="${q}"><select id="fo"><option value="">ทุกผู้ดูแล</option>${OWN.map(o => `<option ${fo === o ? "selected" : ""}>${o}</option>`).join("")}</select><select id="ft"><option value="">ทุกชนิดป้าย</option>${TYPES.map(t => `<option ${ft === t[0] ? "selected" : ""}>${t[0]}</option>`).join("")}</select><select id="so"><option value="urgent" ${sort === "urgent" ? "selected" : ""}>เรียง: ด่วนก่อน แล้วคุยล่าสุด</option><option value="amt" ${sort === "amt" ? "selected" : ""}>เรียง: มูลค่ามากสุด</option><option value="old" ${sort === "old" ? "selected" : ""}>เรียง: ค้างนานสุด</option></select><label><input type="checkbox" id="hd" ${hide ? "checked" : ""}> ซ่อนงานที่ปิดแล้ว</label></div><div class="board">`;
+    const f = JOBS.filter(j => (!fo || j.own === fo) && (!ft || j.type === ft) && (!q || (j.cust + j.title + j.id).toLowerCase().includes(q.toLowerCase())));
+    const so = (a, b) => sort === "amt" ? b.amt - a.amt : sort === "old" ? b.hrs - a.hrs : (b.urg ? 3 - b.urg : 0) - (a.urg ? 3 - a.urg : 0) || a.hrs - b.hrs;
+    STAGES.forEach(([s, l, ic], si) => { if (s === "done" && hide) return; const a = f.filter(j => j.stage === s).sort(so); h += `<section class="col ${si === 0 ? "wide" : ""}"><div class="ch">${ic || ""}${l} <i>${a.length}</i></div><div class="sum">${fmt(sum(a, j => j.amt))} บาท</div>${a.map(j => card(j, si === 0)).join("") || '<p class="meta" style="padding:4px">ไม่มีงาน</p>'}</section>`; });
+    h += `</div>`;
   }
-});
-loadSheet("ops_jobs").then(r => { ROWS = r.rows; Dash.status(r.live); Dash.render(); });
+  if (view === "today") {
+    const a = follow().sort((x, y) => (x.due - y.due));
+    h += `<div class="glass box" style="margin-bottom:14px"><h3>ต้องตามวันนี้ ${a.length} งาน</h3><p class="meta" style="margin:0">งานด่วน, เลยกำหนด, ลูกค้าขอราคาเกิน 12 ชม. ยังไม่ตอบ, และใบเสนอราคาที่ส่งไปเกิน 3 วันยังเงียบ กด "คัดลอกข้อความ" แล้ววางใน LINE ได้เลย</p></div><div class="list">${a.map(j => `<div class="row"><div><b style="font:600 15px Prompt">${j.cust}</b> <span class="meta">· ${STAGES.find(s => s[0] === j.stage)[1]} · ${j.own}</span><div class="lt">${j.title}</div><div class="next">ต่อไป: ${j.next}</div></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">${j.due < 0 ? `<span class="late">เลย ${-j.due} วัน</span>` : j.urg === 1 ? '<span class="late">ด่วน</span>' : `<span class="late o">คุยล่าสุด ${ago(j.hrs)}</span>`}<button class="btn2" data-cp="${j.id}">คัดลอกข้อความ</button><button class="btn2 p" data-ok="${j.id}">ตามแล้ว</button></div></div>`).join("")}</div>`;
+  }
+  if (view === "lost") {
+    h += `<div class="glass box" style="margin-bottom:14px"><h3>ทักแล้วหาย ${LOST.length} ราย</h3><p class="meta" style="margin:0">ลูกค้าที่เคยขอราคาแล้วเงียบไป มูลค่ารวม ${fmt(sum(LOST, l => l.amt))} บาท ทักอีกครั้งด้วยข้อความสั้นๆ มักได้งานกลับมา</p></div><div class="list">${LOST.sort((a, b) => a.days - b.days).map((l, k) => `<div class="row"><div><b style="font:600 15px Prompt">${l.cust}</b> <span class="meta">· ${l.ch} · ${l.own}</span><div class="lt">${l.title} · ราคาที่เสนอ ${fmt(l.amt)} บาท</div></div><div style="display:flex;gap:6px;align-items:center"><span class="late ${l.days < 14 ? "o" : ""}">เงียบ ${l.days} วัน</span><button class="btn2" data-lc="${k}">คัดลอกข้อความทักใหม่</button></div></div>`).join("")}</div>`;
+  }
+  if (view === "sum") {
+    const open = JOBS.filter(j => j.stage !== "done"), won = JOBS.filter(j => !["quote", "offer"].includes(j.stage)), wr = Math.round(won.length / (won.length + LOST.length + 45) * 100);
+    h += `<div class="grid g4"><div class="glass k dark"><small>มูลค่างานในมือ</small><div class="n">฿${fmt(sum(open.filter(j => !["quote", "offer"].includes(j.stage)), j => j.amt))}</div><em>ออกแบบ ถึง รอเก็บเงิน</em></div><div class="glass k"><small>ใบเสนอราคาที่รอคำตอบ</small><div class="n">฿${fmt(sum(JOBS.filter(j => j.stage === "offer"), j => j.amt))}</div><em>${JOBS.filter(j => j.stage === "offer").length} ใบ</em></div><div class="glass k"><small>อัตราปิดการขาย (90 วัน)</small><div class="n">${wr}%</div><em>ปิดได้ ${won.length} จากที่เสนอ</em></div><div class="glass k"><small>รอเก็บเงิน</small><div class="n">฿${fmt(sum(JOBS.filter(j => j.stage === "bill"), j => j.amt))}</div><em>${JOBS.filter(j => j.stage === "bill").length} งาน</em></div></div>
+    <div class="grid g2"><div class="glass box"><h3>มูลค่างานตามขั้นตอน</h3><div style="height:240px"><canvas id="s1"></canvas></div></div><div class="glass box"><h3>ลูกค้ามาจากช่องทางไหน</h3><div style="height:240px"><canvas id="s2"></canvas></div></div></div>
+    <div class="grid g2"><div class="glass box"><h3>งานตามผู้ดูแล</h3><table><tr><th>ผู้ดูแล</th><th class="r">งานเปิด</th><th class="r">ต้องตาม</th><th class="r">มูลค่า</th></tr>${OWN.map(o => `<tr><td>${o}</td><td class="r">${open.filter(j => j.own === o).length}</td><td class="r">${follow().filter(j => j.own === o).length}</td><td class="r">${fmt(sum(open.filter(j => j.own === o), j => j.amt))}</td></tr>`).join("")}</table></div><div class="glass box"><h3>ชนิดป้ายที่ลูกค้าขอมากสุด</h3><table><tr><th>ชนิด</th><th class="r">งาน</th><th class="r">มูลค่าเฉลี่ย</th></tr>${TYPES.map(t => { const a = JOBS.filter(j => j.type === t[0] && j.amt); return [t[0], JOBS.filter(j => j.type === t[0]).length, a.length ? sum(a, j => j.amt) / a.length : 0]; }).sort((a, b) => b[1] - a[1]).map(r => `<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${fmt(r[2])}</td></tr>`).join("")}</table></div></div>`;
+  }
+  $("#pane").innerHTML = h;
+  const qi = $("#q"); if (qi) { qi.oninput = e => { q = e.target.value; const p = qi.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(p, p); }; $("#fo").onchange = e => { fo = e.target.value; render(); }; $("#ft").onchange = e => { ft = e.target.value; render(); }; $("#so").onchange = e => { sort = e.target.value; render(); }; $("#hd").onchange = e => { hide = e.target.checked; render(); }; }
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = ev => { ev.stopPropagation(); const j = JOBS.find(x => x.id === b.dataset.id); if (b.dataset.a === "sub") { j.sub = false; j.next = "รอราคาซัพ แล้วเสนอลูกค้า"; toast("บันทึกว่าขอราคาซัพแล้ว"); } if (b.dataset.a === "mv") { j.stage = "offer"; j.hrs = 0; j.amt = j.amt || 15000; j.next = "ตามผลใบเสนอราคา"; toast("ย้ายไปช่องเสนอราคาแล้ว"); } if (b.dataset.a === "x") { j.stage = "done"; toast("ปิดงานแล้ว"); } render(); });
+  document.querySelectorAll(".card[data-id]").forEach(c => c.onclick = () => open(c.dataset.id));
+  document.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => { const j = JOBS.find(x => x.id === b.dataset.cp); copy(`สวัสดีครับคุณลูกค้า ${j.cust} เรื่อง${j.title} ไม่ทราบว่าสะดวกให้ทางร้านดำเนินการต่อไหมครับ`); });
+  document.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => { const j = JOBS.find(x => x.id === b.dataset.ok); j.urg = 0; j.due = 3; j.hrs = 0; toast("บันทึกว่าตามแล้ว"); render(); });
+  document.querySelectorAll("[data-lc]").forEach(b => b.onclick = () => { const l = LOST[+b.dataset.lc]; copy(`สวัสดีครับ ${l.cust} เมื่อก่อนเคยสอบถาม${l.title}ไว้ ตอนนี้ยังสนใจอยู่ไหมครับ เดือนนี้ร้านมีคิวว่าง ทำเสร็จไวครับ`); });
+  if (view === "sum") {
+    const st = STAGES.filter(s => s[0] !== "done");
+    new Chart($("#s1"), {type: "bar", data: {labels: st.map(s => s[1]), datasets: [{data: st.map(s => sum(JOBS.filter(j => j.stage === s[0]), j => j.amt)), backgroundColor: ["#e8c3cc", "#d0899a", "#C4566F", "#a33a57", "#8E2440", "#7A1D34"], borderRadius: 8}]}, options: {maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}, x: {grid: {display: false}}}}});
+    new Chart($("#s2"), {type: "doughnut", data: {labels: CH, datasets: [{data: CH.map(c => JOBS.filter(j => j.ch === c).length), backgroundColor: ["#7A1D34", "#C4566F", "#8E8E9E", "#C49A6C"], borderWidth: 0}]}, options: {maintainAspectRatio: false, cutout: "62%", plugins: {legend: {position: "bottom"}}}});
+  }
+}
+function copy(t) { try { navigator.clipboard.writeText(t); } catch (e) {} toast("คัดลอกข้อความแล้ว"); }
+function open(i) { const j = JOBS.find(x => x.id === i), d = $("#dr");
+  d.innerHTML = `<button class="x" id="dx">✕</button><span class="meta">${j.id} · ${STAGES.find(s => s[0] === j.stage)[1]}</span><h2>${j.cust}</h2><p style="margin:0 0 14px">${j.title}</p><dl><dt>ชนิดป้าย</dt><dd>${j.type}</dd><dt>ประเภทลูกค้า</dt><dd>${j.ct}</dd><dt>ช่องทาง</dt><dd>${j.ch}</dd><dt>ผู้ดูแล</dt><dd>${j.own}</dd><dt>มูลค่า</dt><dd>${j.amt ? fmt(j.amt) + " บาท" : "ยังไม่ได้เสนอราคา"}</dd><dt>ต่อไป</dt><dd style="color:var(--a1)">${j.next}</dd></dl>
+  <h3 style="font-size:15px;margin-top:18px">ประวัติการคุย</h3><div class="tl"><div>${j.next}<small>สิ่งที่ต้องทำต่อ</small></div><div>ลูกค้าส่งรูปหน้างานและขนาด<small>${ago(j.hrs)} · ${j.ch}</small></div><div>ลูกค้าทักเข้ามาสอบถาม${j.type}<small>${ago(j.hrs + 30)} · ${j.ch}</small></div></div>
+  <div class="acts" style="grid-template-columns:1fr 1fr"><button id="dn">ย้ายไปขั้นถัดไป →</button><button id="dc">คัดลอกข้อความตามงาน</button></div>`;
+  d.classList.add("on"); $("#dx").onclick = () => d.classList.remove("on");
+  $("#dn").onclick = () => { const k = STAGES.findIndex(s => s[0] === j.stage); if (k < STAGES.length - 1) j.stage = STAGES[k + 1][0]; d.classList.remove("on"); toast("ย้ายไป " + STAGES[k + 1][1]); render(); };
+  $("#dc").onclick = () => copy(`สวัสดีครับ ${j.cust} อัปเดตงาน${j.title}ครับ`); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#dr").classList.remove("on"); });
+render();
 </script></body></html>

@@ -1,49 +1,301 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Dashboard คลินิก (ตัวอย่าง)</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
+<title>Glow Clinic Dashboard (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="data.js"></script><script src="shared.js"></script></head>
-<body><div id="app"></div>
+<style>
+:root{--bg:#eef5f1;--ink:#16251f;--mute:#6a7a73;--g1:#1d5a4b;--g2:#3c8b76;--g3:#86c8b2;--grey:#8e98a0;--gold:#c49a6c;--good:#1F9D7A;--bad:#D2452F;--warn:#d9731a;--line:rgba(0,0,0,.07)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14.5px/1.55 "IBM Plex Sans Thai",sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(900px 600px at 0 0,#d6ece2,transparent 60%),radial-gradient(900px 700px at 100% 100%,#bfe1d3,transparent 60%),radial-gradient(600px 400px at 70% 20%,#f4efe6,transparent 60%),var(--bg)}
+h1,h3,.n{font-family:Prompt,sans-serif;margin:0}.n{font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:236px 1fr;gap:22px;max-width:1320px;margin:0 auto;padding:22px}
+.glass{background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 12px 34px -18px rgba(29,90,75,.45)}
+.side{position:sticky;top:22px;align-self:start;padding:18px 14px;background:rgba(255,255,255,.8);display:flex;flex-direction:column;min-height:calc(100vh - 44px)}
+.home{display:block;text-align:center;background:var(--g1);color:#fff;text-decoration:none;font:600 14px Prompt;padding:10px;border-radius:12px;margin-bottom:16px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 6px 16px}.logo{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--g1);display:grid;place-items:center;font:600 18px Prompt;color:var(--g1);background:#fff;flex:none}
+.brand b{font:600 15px Prompt;display:block}.brand small{color:var(--mute);font-size:12px}
+.tab{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;color:var(--ink);padding:10px 12px;border-radius:12px;font:500 14.5px "IBM Plex Sans Thai";cursor:pointer;text-align:left;margin-bottom:3px}
+.tab:hover{background:rgba(29,90,75,.08)}.tab[aria-selected=true]{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;box-shadow:0 8px 18px -10px var(--g1)}
+.tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
+.sidefoot{margin-top:auto;font-size:12px;color:var(--mute);padding:14px 6px 0}
+.hero{background:linear-gradient(125deg,#1a5244,#2a6e5c 50%,#4f9c86);color:#fff;border-radius:24px;padding:22px 28px 24px;position:relative;overflow:hidden;margin-bottom:14px;box-shadow:0 18px 40px -22px #1d5a4b}
+.hero:after{content:"";position:absolute;right:-70px;top:-80px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(255,255,255,.07)}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1;flex-wrap:wrap}
+.live{display:inline-flex;gap:8px;align-items:center;font-size:12.5px}.dot{width:8px;height:8px;border-radius:50%;background:#5ff0b5;box-shadow:0 0 0 3px rgba(95,240,181,.25)}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:3px 12px;font:600 12px Prompt}
+.demo{background:#c6f432;color:#14210a;border:0}
+.hero .gr{font-size:13px;opacity:.85;margin-top:10px}.hero h1{font-size:34px;margin:2px 0}.hero p{margin:0;opacity:.85}.hero .sum{margin-top:10px;font:500 15.5px Prompt;opacity:1}.hero .sum b{font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:9px 14px;margin-bottom:14px;position:sticky;top:10px;z-index:30;background:rgba(255,255,255,.82)}
+.filters .lb{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 15px;border-radius:99px;font:500 13.5px "IBM Plex Sans Thai";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g1);color:#fff;border-color:transparent;font-weight:600}
+.rng{display:flex;gap:6px;align-items:center}.rng input{border:1px solid var(--line);border-radius:10px;padding:5px 8px;font:inherit;background:#fff}
+.grid{display:grid;gap:14px;margin-bottom:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g21{grid-template-columns:1.6fr 1fr}.g12{grid-template-columns:1fr 1.3fr}
+.card{padding:18px 20px;min-width:0}.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}.hd h3{font-size:16px}.hd span{font-size:11.5px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;white-space:nowrap}
+.k{padding:16px 18px;position:relative}.k .lab{font-size:13px;color:var(--mute)}.k .en{position:absolute;right:16px;top:14px;font-size:10.5px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}.k .n{font-size:32px;line-height:1.25}.k .n i{font:500 14px "IBM Plex Sans Thai";font-style:normal;color:var(--mute);margin-left:4px}.k .s{font-size:12.5px;color:var(--mute)}
+.k.dark{background:linear-gradient(135deg,#1c5747,#3c8b76);color:#fff;border-color:transparent}.k.dark .lab,.k.dark .s,.k.dark .n i{color:rgba(255,255,255,.82)}.k.dark .en{color:#c6f432}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}.k.dark .up,.k.dark .down{color:#c6f432}
+.mini{display:grid;gap:0;grid-template-columns:repeat(4,1fr)}.mini>div{padding:4px 14px;border-left:1px solid var(--line)}.mini>div:first-child{border:0;padding-left:0}.mini small{display:block;color:var(--mute);font-size:12.5px}.mini .n{font-size:28px}.mini em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.c-new{color:var(--g2)}.c-rep{color:var(--g1)}.c-idle{color:var(--warn)}.c-risk{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:11.5px;letter-spacing:.06em;color:var(--mute);font-weight:600;text-transform:uppercase}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}tr.tot td{font-weight:700}
+.scroll{overflow:auto;max-height:420px}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px}.note.f{font-size:13.5px;color:var(--ink)}
+.leg{list-style:none;padding:0;margin:10px 0 0}.leg li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}.leg b{font-family:Prompt}.leg small{color:var(--mute);margin-left:8px}
+.bars .row{margin:6px 0}.bars .row div:first-child{display:flex;justify-content:space-between;font-size:13.5px}.bars .tr{height:6px;background:#e3ece8;border-radius:9px;margin-top:4px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--g1);border-radius:9px}
+.bars .row:nth-child(n+2) .tr i{background:var(--g3)}
+.tod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tod>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.5)}.tod h4{margin:0 0 6px;font:600 13px Prompt;text-align:center;color:var(--mute)}.tod li{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;padding:3px 0}.tod ul{list-style:none;margin:0;padding:0}
+.fu{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.fu .st{font:600 14px Prompt}.fu .st b{margin-left:10px}
+.big{font:600 13px "IBM Plex Sans Thai"}
+canvas{max-width:100%}
+.foot{font-size:12px;color:var(--mute);margin:18px 0 4px;display:flex;justify-content:space-between}
+.homefab{display:none}
+@media(max-width:1000px){.g4,.mini{grid-template-columns:1fr 1fr}.mini>div:nth-child(3){border:0;padding-left:0}.g21,.g12,.g3,.g2{grid-template-columns:1fr}}
+@media(max-width:860px){.layout{grid-template-columns:1fr;padding:12px;gap:12px}.side{position:sticky;top:0;z-index:40;min-height:0;flex-direction:row;overflow-x:auto;padding:8px;gap:4px;border-radius:16px}.brand,.sidefoot{display:none}.home{margin:0;white-space:nowrap;flex:none;padding:8px 12px}.tab{white-space:nowrap;width:auto;flex:none;margin:0}.filters{top:62px}.hero h1{font-size:26px}.homefab{display:inline-block;position:fixed;right:12px;bottom:14px;z-index:90;background:var(--g1);color:#fff;font:600 14px Prompt;text-decoration:none;padding:11px 18px;border-radius:99px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:no-preference){.card,.k{animation:up .5s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}.card:hover,.k:hover{transform:translateY(-2px);transition:transform .2s}}
+</style></head>
+<body>
+<a class="homefab" href="./index.html">← หน้าแรก</a>
+<div class="layout">
+<aside class="glass side">
+  <a class="home" href="./index.html">← กลับหน้าแรก</a>
+  <div class="brand"><div class="logo">G</div><div><b>Glow Clinic</b><small>สาขาตัวอย่าง · Dashboard</small></div></div>
+  <div id="tabs" role="tablist"></div>
+  <p class="sidefoot">ตัวอย่างจากคลาสสอน AI · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ระบบจริงดึงตัวเลขสดจาก Google Sheets ทุกครั้งที่เปิด</p>
+</aside>
+<main>
+  <header class="hero">
+    <div class="hrow"><span class="live"><span class="dot"></span>ข้อมูลตัวอย่าง · อัปเดต <span id="tm"></span></span><span><span class="pill demo">DEMO · ข้อมูลสมมติ</span> <span class="pill">CEO</span></span></div>
+    <div class="gr" id="greet"></div>
+    <h1>Glow Clinic Dashboard</h1>
+    <p>ยอดขาย ลูกค้า การจอง การตลาด และการดำเนินงาน ในหน้าเดียว</p>
+    <div class="sum" id="sum"></div>
+  </header>
+  <div class="glass filters">
+    <span class="lb">ช่วงเวลา</span>
+    <button class="chip" data-p="m">เดือนนี้</button><button class="chip" data-p="pm">เดือนที่แล้ว</button><button class="chip" data-p="y">ปีนี้</button><button class="chip" data-p="all">ทั้งหมด</button>
+    <span class="rng">📅 <input type="date" id="fs"> – <input type="date" id="fe"></span>
+  </div>
+  <div id="pane"></div>
+  <div class="foot"><span>ที่มา · Google Sheet ตัวอย่าง (ข้อมูลสมมติ ไม่ใช่ลูกค้าจริง)</span><span>▢ GLOW ▢</span></div>
+</main>
+</div>
 <script>
-let ROWS = [];
-const WD = ["อา","จ","อ","พ","พฤ","ศ","ส"];
-Dash.init({
-  theme: "navy", logo: "G", brand: "Glow Clinic", title: "Dashboard คลินิกความงาม",
-  desc: "ยอดบริการ ลูกค้าใหม่/มาซ้ำ และช่องทางที่พาคนเข้าคลินิก อัปเดตสดจาก Google Sheet ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ลูกค้าแสดงเป็นรหัสเท่านั้น",
-  filters: true,
-  tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "sv", label: "บริการ & หมอ", icon: "tag"}, {id: "mk", label: "การตลาด", icon: "chart"}],
-  render(tab, el) {
-    const cur = ROWS.filter(r => Dash.inRange(r.date)); if (!cur.length) { el.innerHTML = `<div class="empty glass">ยังไม่มีข้อมูลในช่วงนี้</div>`; return; }
-    const tot = sum(cur, r => r.amount), paid = cur.filter(r => r.amount > 0);
-    const nw = cur.filter(r => r.type === "ใหม่").length;
-    if (tab === "ov") {
-      const wd = Array(7).fill(0); cur.forEach(r => wd[parseDate(r.date).getDay()]++);
-      const mo = {}; cur.forEach(r => { const d = parseDate(r.date), k = d.getFullYear() * 100 + d.getMonth(); mo[k] = (mo[k] || 0) + r.amount; }); const ks = Object.keys(mo).sort();
-      el.innerHTML = `<div class="grid"><div class="glass kpi main card"><small>รายได้</small><div class="num">${baht(tot)}</div></div>
-      <div class="glass kpi card"><small>จำนวนคนไข้/ครั้ง</small><div class="num">${fmt(cur.length)}</div></div>
-      <div class="glass kpi card"><small>ยอดเฉลี่ยต่อบิล (ไม่รวมปรึกษาฟรี)</small><div class="num">${baht(paid.length ? tot / paid.length : 0)}</div></div>
-      <div class="glass kpi card"><small>ลูกค้าใหม่ / มาซ้ำ</small><div class="num">${nw} / ${cur.length - nw}</div></div></div>
-      <div class="grid g12"><div class="glass card"><h3>รายได้รายเดือน</h3><canvas id="c1" height="130"></canvas></div>
-      <div class="glass card"><h3>วันไหนคนแน่นสุด</h3><canvas id="c2"></canvas><p class="note">ใช้จัดเวร หมอ/พนักงาน ให้ตรงกับวันที่คนมาเยอะ</p></div></div>`;
-      Dash.chart($("#c1"), {type: "bar", data: {labels: ks.map(k => MTH[k % 100]), datasets: [{data: ks.map(k => mo[k]), backgroundColor: ks.map(k => +k === 202611 ? Dash.col(1) : Dash.col(0)), borderRadius: 6}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
-      Dash.chart($("#c2"), {type: "bar", data: {labels: WD, datasets: [{data: wd, backgroundColor: Dash.col(2), borderRadius: 6}]}, options: {plugins: {legend: {display: false}}}});
-    }
-    if (tab === "sv") {
-      const sv = {}; cur.forEach(r => { const s = sv[r.service] = sv[r.service] || {n: 0, a: 0}; s.n++; s.a += r.amount; });
-      const st = {}; cur.forEach(r => { const s = st[r.staff] = st[r.staff] || {n: 0, a: 0}; s.n++; s.a += r.amount; });
-      el.innerHTML = `<div class="grid g2"><div class="glass card"><h3>รายได้ตามบริการ</h3><canvas id="c3"></canvas></div>
-      <div class="glass card"><h3>ตารางบริการ</h3><table><tr><th>บริการ</th><th class="r">ครั้ง</th><th class="r">รายได้</th></tr>${Object.entries(sv).sort((a, b) => b[1].a - a[1].a).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v.n}</td><td class="r">${baht(v.a)}</td></tr>`).join("")}</table>
-      <h3 style="margin-top:18px">ตามผู้ให้บริการ</h3><table>${Object.entries(st).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v.n} ครั้ง</td><td class="r">${baht(v.a)}</td></tr>`).join("")}</table></div></div>`;
-      Dash.chart($("#c3"), {type: "doughnut", data: {labels: Object.keys(sv), datasets: [{data: Object.values(sv).map(v => v.a), backgroundColor: Object.keys(sv).map((_, i) => ["#1F2A44", "#FF6B5B", "#34456b", "#8E8E9E", "#C49A6C", "#D07F93"][i]), borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
-    }
-    if (tab === "mk") {
-      const ch = {}; cur.forEach(r => { const c = ch[r.channel] = ch[r.channel] || {n: 0, nw: 0, a: 0}; c.n++; c.a += r.amount; if (r.type === "ใหม่") c.nw++; });
-      el.innerHTML = `<div class="grid g2"><div class="glass card"><h3>คนไข้ใหม่แยกตามช่องทาง</h3><canvas id="c4"></canvas></div>
-      <div class="glass card"><h3>ช่องทางไหนคุ้ม</h3><table><tr><th>ช่องทาง</th><th class="r">คนไข้</th><th class="r">ใหม่</th><th class="r">รายได้</th></tr>${Object.entries(ch).sort((a, b) => b[1].a - a[1].a).map(([k, v]) => `<tr><td>${k}</td><td class="r">${v.n}</td><td class="r">${v.nw}</td><td class="r">${baht(v.a)}</td></tr>`).join("")}</table><p class="note">ตัวอย่างการต่อยอด: ให้ AI สรุปทุกสัปดาห์ว่าช่องทางไหนควรเพิ่มงบ</p></div></div>`;
-      Dash.chart($("#c4"), {type: "bar", data: {labels: Object.keys(ch), datasets: [{data: Object.values(ch).map(v => v.nw), backgroundColor: Dash.col(1), borderRadius: 6}]}, options: {plugins: {legend: {display: false}}}});
-    }
+const $ = s => document.querySelector(s), sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
+const fmt = n => Math.round(n).toLocaleString("th-TH"), baht = n => "฿" + fmt(n), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(20261211), pick = arr => { let x = R(), c = 0; for (const [v, w] of arr) { c += w; if (x < c) return v; } return arr[arr.length - 1][0]; };
+const BASE = new Date(2025, 0, 1), TODAY = new Date(2026, 11, 11), DAY = 864e5;
+const di = d => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - BASE) / DAY), dd = i => new Date(BASE.getTime() + i * DAY);
+const T = di(TODAY), FUT = 28;
+const WDN = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์", "เสาร์"], MS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+const STAFF = ["พลอย", "มายด์", "Part Time"];
+const SERV = [["เลเซอร์ทั้งตัว รวมหน้า", .5, 2400], ["รักแร้", .13, 690], ["เซ็ตแขน+ขา", .1, 1800], ["ทรีตเมนต์หน้าใส", .1, 1500], ["บิกินี่", .09, 1200], ["ทั่วหน้า", .08, 900]];
+const CH = [["TikTok", .4], ["เดินผ่านหน้าร้าน", .17], ["เพื่อนแนะนำ", .15], ["Facebook", .12], ["Instagram", .1], ["Google Maps", .06]];
+const INT = [["โปรเลเซอร์ทั้งตัว", .62], ["รักแร้", .14], ["ทรีตเมนต์หน้าใส", .14], ["ปรึกษาผิว", .1]];
+const CRS = {"5x": [5, 12900], "10x": [10, 22900], "18x": [18, 34900]};
+const PAY = [["โอน/QR", .82], ["เงินสด", .12], ["บัตรเครดิต", .06]];
+const WF = [.75, .9, 1, 1.25, 1.15, 1, .95];
+
+/* ---------- สร้างข้อมูลสมมติ ---------- */
+const CUS = [], VIS = [], BK = {};
+function newCus(i, influ) { const c = {id: "C" + String(CUS.length + 1).padStart(4, "0"), first: i, hour: 0, ch: pick(CH), age: Math.round(19 + R() * 22 + (R() < .2 ? R() * 18 : 0)), g: R() < .9 ? "หญิง" : "ชาย", nat: R() < .8 ? "ไทย" : "ต่างชาติ", int: pick(INT), influ, v: []};
+  if (!influ && R() < .52) { const t = pick([["5x", .6], ["10x", .28], ["18x", .12]]); c.crs = t; c.cs = i + (R() < .55 ? 0 : 1 + Math.floor(R() * 30)); c.price = CRS[t][1]; c.paid = Math.round(c.price * (.25 + R() * .75) / 100) * 100; }
+  CUS.push(c); return c; }
+for (let i = 0; i <= T + FUT; i++) {
+  const d = dd(i), w = d.getDay(), grow = 3.2 + 3.6 * (i / T), season = 1 + .12 * Math.sin(i / 58);
+  const base = Math.max(1, Math.round(grow * WF[w] * season * (.7 + .6 * R())));
+  if (i > T) { const k = i - T, b = Math.max(0, Math.round(base * 1.25 * (1 - k / 31) * (.75 + .5 * R()))); BK[i] = {b, c: 0, init: Math.round(b * (.45 + .2 * R()))}; continue; }
+  const canc = Math.round(base * (.22 + .2 * R()));
+  BK[i] = {b: base + canc, c: canc, init: 0};
+  const recent = CUS.filter(x => x.first < i && x.first > i - 420);
+  for (let k = 0; k < base; k++) {
+    let c, r = R();
+    if (r < .27 || recent.length < 8) c = newCus(i, false); else if (r < .33) c = newCus(i, true); else c = recent[Math.floor(R() * recent.length)];
+    if (c.v.length && c.v[c.v.length - 1] === i) c = newCus(i, false);
+    if (c.first === i) BK[i].init++;
+    const sv = c.v.length === 0 ? pick([[SERV[0][0], .6], [SERV[1][0], .14], [SERV[3][0], .14], [SERV[2][0], .12]]) : pick(SERV.map(s => [s[0], s[1]]));
+    const hour = pick([[10, .06], [11, .08], [12, .08], [13, .1], [14, .12], [15, .14], [16, .13], [17, .14], [18, .1], [19, .05]]);
+    if (c.v.length === 0) c.hour = hour;
+    const price = SERV.find(s => s[0] === sv)[2];
+    c.v.push(i);
+    VIS.push({i, cid: c.id, c, new: c.first === i && !c.influ, influ: c.influ, staff: pick([[STAFF[0], .38], [STAFF[1], .36], [STAFF[2], .26]]), sv, hour, amt: Math.round(price * (.85 + R() * .3) / 10) * 10, pay: pick(PAY)});
   }
-});
-loadSheet("clinic_visits").then(r => { ROWS = r.rows; Dash.status(r.live); Dash.render(); });
+}
+CUS.forEach(c => { if (c.crs) { c.used = Math.min(CRS[c.crs][0], c.v.filter(x => x >= c.cs && x <= T).length); c.left = CRS[c.crs][0] - c.used; } });
+
+/* ---------- ตัวกรองช่วงเวลา ---------- */
+let S, E, preset = "m", tab = (location.hash || "#ov").slice(1), charts = [];
+function setPreset(p) { preset = p; const y = TODAY.getFullYear(), m = TODAY.getMonth();
+  if (p === "m") { S = di(new Date(y, m, 1)); E = di(new Date(y, m + 1, 0)); }
+  if (p === "pm") { S = di(new Date(y, m - 1, 1)); E = di(new Date(y, m, 0)); }
+  if (p === "y") { S = di(new Date(y, 0, 1)); E = di(new Date(y, 11, 31)); }
+  if (p === "all") { S = 0; E = T; } }
+setPreset("m");
+const iso = i => { const d = dd(i); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const fromIso = s => di(new Date(s + "T00:00:00"));
+const short = i => { const d = dd(i); return d.getDate() + "/" + (d.getMonth() + 1); };
+
+const TABS = [["ov", "ภาพรวม", '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'], ["bk", "การจอง", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'], ["mk", "การตลาด", '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/>'], ["cs", "ลูกค้าและคอร์ส", '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.6 3.6 5.2"/>'], ["op", "การดำเนินงาน", '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>']];
+$("#tabs").innerHTML = TABS.map(([id, l, ic]) => `<button class="tab" role="tab" data-t="${id}"><svg viewBox="0 0 24 24">${ic}</svg>${l}</button>`).join("");
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; history.replaceState(null, "", "#" + tab); render(); scrollTo({top: 0}); });
+document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { setPreset(b.dataset.p); render(); });
+$("#fs").onchange = e => { S = fromIso(e.target.value); if (S > E) E = S; preset = ""; render(); };
+$("#fe").onchange = e => { E = fromIso(e.target.value); if (E < S) S = E; preset = ""; render(); };
+const now = new Date(); $("#tm").textContent = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+const hr = now.getHours(); $("#greet").textContent = (hr < 12 ? "สวัสดีตอนเช้า" : hr < 17 ? "สวัสดีตอนบ่าย" : "สวัสดีตอนเย็น") + " · วัน" + ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"][TODAY.getDay()] + "ที่ " + TODAY.getDate() + " ธันวาคม 2569";
+
+/* ---------- ฟังก์ชันคำนวณ ---------- */
+const inR = (i, a, b) => i >= a && i <= b;
+const visIn = (a, b) => VIS.filter(v => inR(v.i, a, b));
+function buckets(a, b) { b = Math.min(b, T); const out = []; if (b - a <= 62) { for (let i = a; i <= b; i++) out.push({a: i, b: i, l: short(i)}); } else { let d = dd(a); d = new Date(d.getFullYear(), d.getMonth(), 1); while (di(d) <= b) { const s = Math.max(a, di(d)), e = Math.min(b, di(new Date(d.getFullYear(), d.getMonth() + 1, 0))); out.push({a: s, b: e, l: MS[d.getMonth()] + " " + String(d.getFullYear() + 543).slice(2)}); d = new Date(d.getFullYear(), d.getMonth() + 1, 1); } } return out; }
+function delta(cur, prev) { if (!prev) return ""; const p = (cur - prev) / prev * 100; return `<span class="${p >= 0 ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(1)}%</span>`; }
+const hd = (t, en) => `<div class="hd"><h3>${t}</h3><span>${en}</span></div>`;
+const K = (lab, en, n, s, cls = "") => `<div class="glass k ${cls}"><div class="lab">${lab}</div><div class="en">${en}</div><div class="n">${n}</div><div class="s">${s}</div></div>`;
+function chart(id, cfg) { const el = document.getElementById(id); if (!el) return; cfg.options = Object.assign({responsive: true, maintainAspectRatio: false, animation: {duration: 500}}, cfg.options || {}); cfg.options.plugins = Object.assign({legend: {display: false}}, cfg.options.plugins || {}); charts.push(new Chart(el, cfg)); }
+Chart.defaults.font.family = "'IBM Plex Sans Thai', sans-serif"; Chart.defaults.color = "#6a7a73"; Chart.defaults.borderColor = "rgba(0,0,0,.05)";
+const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+function render() {
+  charts.forEach(c => c.destroy()); charts = [];
+  document.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-selected", b.dataset.t === tab));
+  document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === preset));
+  $("#fs").value = iso(S); $("#fe").value = iso(E);
+  const Ee = Math.min(E, T), len = E - S + 1, PS = S - len, PE = S - 1, pEe = Math.min(PE, PS + (Ee - S));
+  const V = visIn(S, Ee), PV = visIn(PS, pEe), rev = sum(V, v => v.amt), prev = sum(PV, v => v.amt);
+  const ids = new Set(V.map(v => v.cid)), served = [...ids].map(id => V.find(v => v.cid === id));
+  const nNew = served.filter(v => v.c.first >= S && !v.c.influ).length, nInf = served.filter(v => v.c.influ).length, nOld = ids.size - nNew - nInf;
+  const crsTot = CUS.filter(c => c.crs && c.cs <= Ee), crsNew = crsTot.filter(c => c.cs >= S);
+  const pLabel = preset === "m" ? "เดือนนี้" : preset === "pm" ? "เดือนที่แล้ว" : preset === "y" ? "ปีนี้" : preset === "all" ? "ทั้งหมด" : "ช่วงที่เลือก";
+  $("#sum").innerHTML = `${pLabel} ยอดขาย <b>${baht(rev)}</b> (เทียบช่วงก่อน ${prev ? ((rev - prev) / prev * 100 >= 0 ? "+" : "") + ((rev - prev) / prev * 100).toFixed(1) + "%" : "—"}) ลูกค้า <b>${ids.size}</b> คน คอร์สใหม่ <b>${crsNew.length}</b> ราย`;
+  const active = CUS.filter(c => c.crs && c.cs <= T && c.left > 0), owe = sum(active, c => c.price - c.paid), paid = sum(active, c => c.paid);
+  let h = "";
+
+  if (tab === "ov") {
+    h += `<div class="grid g4">${K("ยอดขาย", "Revenue", baht(rev), "เทียบช่วงก่อน " + (delta(rev, prev) || "—"), "dark")}${K("ลูกค้าที่บริการ", "Customers", ids.size + "<i>คน</i>", `ใหม่ ${nNew} · เก่า ${nOld} · อินฟลู ${nInf}`)}${K("ลูกค้าคอร์สสะสม", "Courses", crsTot.length + "<i>ราย</i>", `ช่วงนี้ใหม่ ${crsNew.length} ราย · ${baht(sum(crsNew, c => c.price))}`)}${K("ยอดค้างชำระ", "Unpaid", baht(owe), `ชำระแล้ว ${baht(paid)} · ${pct(paid, paid + owe)}%`)}</div>`;
+    const lastBy = c => { let l = -1; for (const x of c.v) if (x <= Ee) l = x; return l; };
+    const seen = CUS.filter(c => c.first <= Ee), stNew = seen.filter(c => c.first >= S).length, stRep = seen.filter(c => c.v.filter(x => x <= Ee).length >= 2).length;
+    const gap = seen.map(c => Ee - lastBy(c)), stIdle = gap.filter(g => g >= 14 && g < 60).length, stRisk = gap.filter(g => g >= 60).length;
+    h += `<div class="glass card" style="margin-bottom:14px">${hd("สภาพลูกค้าปัจจุบัน", "Customer status")}<div class="mini"><div><small>ลูกค้าใหม่</small><div class="n c-new">${stNew}</div><em>มาครั้งแรกในช่วงนี้</em></div><div><small>มาซ้ำ</small><div class="n c-rep">${stRep}</div><em>มาแล้ว 2+ ครั้ง</em></div><div><small>นิ่ง</small><div class="n c-idle">${stIdle}</div><em>หายไป 14–59 วัน</em></div><div><small>เสี่ยงหาย</small><div class="n c-risk">${stRisk}</div><em>หายไปเกิน 60 วัน</em></div></div></div>`;
+    h += `<div class="grid g21"><div class="glass card">${hd("ยอดขาย" + (Ee - S <= 62 ? "รายวัน" : "รายเดือน"), "Sales")}<div style="height:260px"><canvas id="c1"></canvas></div></div><div class="glass card">${hd("ประเภทลูกค้า", "Customer mix")}<div style="height:170px"><canvas id="c2"></canvas></div><ul class="leg">${[["ใหม่", nNew, "#1d5a4b"], ["เก่า", nOld, "#86c8b2"], ["อินฟลู", nInf, "#8e98a0"]].map(([l, n, c]) => `<li><span><i style="background:${c}"></i>${l}</span><span><b>${n}</b><small>${pct(n, ids.size)}%</small></span></li>`).join("")}</ul></div></div>`;
+    h += `<div class="grid g3"><div class="glass card">${hd("ใหม่ vs เก่า", "New · Returning")}<div style="height:220px"><canvas id="c3"></canvas></div></div><div class="glass card">${hd("คอร์สที่ขาย", "Course sales")}<div style="height:220px"><canvas id="c4"></canvas></div></div><div class="glass card">${hd("งานของพนักงาน", "By staff")}<div style="height:220px"><canvas id="c5"></canvas></div></div></div>`;
+    const days = new Set(V.map(v => v.i)).size, newRev = sum(V.filter(v => v.new), v => v.amt);
+    h += `<div class="glass card">${hd("ตัวเลขเสริม", "Extra metrics")}<div class="mini"><div><small>จำนวนครั้งที่ให้บริการ</small><div class="n">${V.length}</div><em>วันที่มีลูกค้า ${days}</em></div><div><small>ยอดเฉลี่ยต่อครั้ง</small><div class="n">${baht(V.length ? rev / V.length : 0)}</div><em>&nbsp;</em></div><div><small>สัดส่วนยอดจากลูกค้าใหม่</small><div class="n">${pct(newRev, rev)}%</div><em>${baht(newRev)}</em></div><div><small>ยอดขายต่อวันที่เปิดร้าน</small><div class="n">${baht(days ? rev / days : 0)}</div><em>&nbsp;</em></div></div></div>`;
+  }
+
+  if (tab === "bk") {
+    const bAll = [], fut = [];
+    for (let i = S; i <= E; i++) if (BK[i]) (i <= T ? bAll : fut).push(BK[i]);
+    const booked = sum(bAll, x => x.b), canc = sum(bAll, x => x.c), futB = sum(fut, x => x.b);
+    const b90 = [], v90 = visIn(T - 89, T); for (let i = T - 89; i <= T; i++) b90.push(BK[i]);
+    const cr90 = sum(b90, x => x.c) / sum(b90, x => x.b), avg90 = sum(v90, v => v.amt) / v90.length, est = rev + futB * (1 - cr90) * avg90;
+    h += `<div class="glass card" style="margin-bottom:14px">${hd("การจอง การยกเลิก และประมาณการยอดขาย", "Bookings · Cancels")}<div class="mini"><div><small>จองแล้ว (ถึงวันนี้)</small><div class="n">${booked}</div><em>จองล่วงหน้าอีก ${futB}</em></div><div><small>ยกเลิก</small><div class="n c-risk">${canc}</div><em>เฉลี่ย 90 วันล่าสุด ${(cr90 * 100).toFixed(1)}%</em></div><div><small>อัตราการยกเลิก</small><div class="n">${booked ? (canc / booked * 100).toFixed(1) : 0}%</div><em>${canc} / ${booked}</em></div><div><small>ประมาณการยอดขาย</small><div class="n">${baht(est)}</div><em>ยอดจริงถึงวันนี้ ${baht(rev)} + คาดอีก ${baht(est - rev)}</em></div></div>
+      <div style="height:230px;margin-top:16px"><canvas id="b1"></canvas></div>
+      <p class="note f">ประมาณการ = ยอดจริงถึงวันนี้ + การจองล่วงหน้าที่เหลือ × (1 − อัตรายกเลิก 90 วันล่าสุด) × ยอดเฉลี่ยต่อครั้ง 90 วันล่าสุด (${baht(avg90)})</p></div>`;
+    const mon = T - ((TODAY.getDay() + 6) % 7), wk = [0, 1, 2, 3].map(k => { const a = mon + k * 7, b = a + 6; let bb = 0, ii = 0; for (let i = Math.max(a, T + 1); i <= b; i++) if (BK[i]) { bb += BK[i].b; ii += BK[i].init; } for (let i = a; i <= Math.min(b, T); i++) { bb += BK[i].b - BK[i].c; ii += BK[i].init; } return [short(a) + "–" + short(b) + (k ? "" : " (สัปดาห์นี้)"), bb, ii]; });
+    const byW = [1, 2, 3, 4, 5, 6, 0].map(w => { let b = 0, c = 0; for (let i = S; i <= Math.min(E, T); i++) if (dd(i).getDay() === w) { b += BK[i].b; c += BK[i].c; } return [WDN[w], c, b]; });
+    h += `<div class="grid g21"><div class="glass card">${hd("การจอง 4 สัปดาห์ข้างหน้า", "Next 4 weeks")}<table><tr><th>สัปดาห์</th><th class="r">จองแล้ว</th><th class="r">ลูกค้าใหม่ (Initial)</th></tr>${wk.map(r => `<tr><td><b class="big">${r[0]}</b></td><td class="r">${r[1]}</td><td class="r">${r[2]}</td></tr>`).join("")}</table><div style="height:150px;margin-top:12px"><canvas id="b2"></canvas></div></div>
+      <div class="glass card">${hd("อัตรายกเลิกตามวันในสัปดาห์", "ช่วงที่เลือก")}<table>${byW.map(r => { const p = r[2] ? r[1] / r[2] * 100 : 0; return `<tr><td><b class="big">${r[0]}</b></td><td class="r">${r[1]} / ${r[2]}</td><td class="r ${p >= 30 ? "down" : ""}">${p.toFixed(0)}%</td></tr>`; }).join("")}</table><p class="note">สีแดง = ยกเลิกตั้งแต่ 30% ขึ้นไป ควรโทรยืนยันนัดล่วงหน้าในวันนั้น</p></div></div>`;
+  }
+
+  if (tab === "mk") {
+    const ap = CUS.filter(c => !c.influ && inR(c.first, S, Ee)), n = ap.length || 1;
+    const fem = ap.filter(c => c.g === "หญิง").length, th = ap.filter(c => c.nat === "ไทย").length;
+    const chs = CH.map(([c]) => { const a = ap.filter(x => x.ch === c), b = a.filter(x => x.crs && x.cs <= T); return {c, n: a.length, b: b.length, rev: sum(b, x => x.price), age: a.length ? sum(a, x => x.age) / a.length : 0, fem: pct(a.filter(x => x.g === "หญิง").length, a.length), fr: pct(a.filter(x => x.nat !== "ไทย").length, a.length), dtb: median(b.map(x => x.cs - x.first)), top: (() => { const m = {}; a.forEach(x => m[x.int] = (m[x.int] || 0) + 1); const t = Object.entries(m).sort((x, y) => y[1] - x[1])[0]; return t ? t[0] + " (" + t[1] + ")" : "—"; })()}; }).sort((a, b) => b.n - a.n);
+    const wdc = [0, 0, 0, 0, 0, 0, 0]; ap.forEach(c => wdc[dd(c.first).getDay()]++); const pw = wdc.indexOf(Math.max(...wdc));
+    const hc = {}; ap.forEach(c => hc[c.hour] = (hc[c.hour] || 0) + 1); const ph = +Object.entries(hc).sort((a, b) => b[1] - a[1])[0]?.[0] || 15;
+    const bought = ap.filter(c => c.crs && c.cs <= T);
+    h += `<div class="grid g12"><div class="glass card">${hd("โปรไฟล์ลูกค้า", ap.length + " คน · อายุเฉลี่ย " + Math.round(sum(ap, c => c.age) / n) + " ปี")}
+      <div class="bars"><div class="row"><div><span>หญิง</span><b>${fem} · ${pct(fem, n)}%</b></div><div class="tr"><i style="width:${pct(fem, n)}%"></i></div></div><div class="row"><div><span>ชาย</span><b>${n - fem} · ${100 - pct(fem, n)}%</b></div><div class="tr"><i style="width:${100 - pct(fem, n)}%"></i></div></div></div>
+      <div style="height:140px;margin:12px 0"><canvas id="m1"></canvas></div>
+      <div class="bars"><div class="row"><div><span>ไทย</span><b>${th} · ${pct(th, n)}%</b></div><div class="tr"><i style="width:${pct(th, n)}%"></i></div></div><div class="row"><div><span>ต่างชาติ</span><b>${n - th} · ${100 - pct(th, n)}%</b></div><div class="tr"><i style="width:${100 - pct(th, n)}%"></i></div></div></div>
+      <h3 style="font-size:14px;margin:14px 0 4px">รู้จักจากช่องทาง</h3><div class="bars">${chs.map(c => `<div class="row"><div><span>${c.c}</span><b>${c.n}</b></div><div class="tr"><i style="width:${pct(c.n, chs[0].n)}%"></i></div></div>`).join("")}</div></div>
+      <div class="glass card">${hd("ข้อมูลการตลาด", "Marketing")}<div class="mini" style="margin-bottom:14px"><div><small>ผู้สมัครรวม</small><div class="n">${ap.length}<i style="font-size:13px;font-style:normal"> คน</i></div></div><div><small>วัน Peak</small><div class="n">${WDN[pw]}</div><em>${wdc[pw]} คน · ${pct(wdc[pw], n)}%</em></div><div><small>เวลา Peak</small><div class="n" style="font-size:22px">${ph}:00–${ph + 1}:00</div><em>${hc[ph] || 0} คน</em></div><div><small>ช่องทางอันดับ 1</small><div class="n" style="font-size:22px">${chs[0].c}</div><em>${chs[0].n} คน · ${pct(chs[0].n, n)}%</em></div></div>
+      <h3 style="font-size:14px;margin-bottom:6px">ประสิทธิภาพช่องทาง</h3><table><tr><th>ช่องทาง</th><th class="r">ผู้สมัคร</th><th class="r">ซื้อคอร์ส</th><th class="r">Conv %</th><th class="r">รายได้</th><th class="r">จ่ายเฉลี่ย</th></tr>${chs.map(c => `<tr><td>${c.c}</td><td class="r">${c.n}</td><td class="r">${c.b}</td><td class="r">${pct(c.b, c.n)}%</td><td class="r">${c.b ? baht(c.rev) : "—"}</td><td class="r">${c.b ? baht(c.rev / c.b) : "—"}</td></tr>`).join("")}</table>
+      <div class="grid g2" style="margin:14px 0 0"><div><h3 style="font-size:14px">ลูกค้าตามวันในสัปดาห์</h3><div style="height:150px"><canvas id="m2"></canvas></div></div><div><h3 style="font-size:14px">ช่วงเวลาที่คนเยอะ</h3><div style="height:150px"><canvas id="m3"></canvas></div></div></div></div></div>`;
+    const dtb = median(bought.map(c => c.cs - c.first)), sameDay = bought.filter(c => c.cs === c.first).length;
+    h += `<div class="glass card">${hd("เจาะลึกช่องทางการตลาด", "Channel deep dive")}<div class="mini"><div><small>ลูกค้าใหม่ (ใบสมัคร)</small><div class="n">${ap.length}</div></div><div><small>อัตราซื้อคอร์ส</small><div class="n">${pct(bought.length, n)}%</div><em>${bought.length} / ${ap.length}</em></div><div><small>วันจนซื้อคอร์ส (ค่ากลาง)</small><div class="n">${dtb === null ? "—" : dtb + " วัน"}</div><em>${sameDay} คนซื้อในวันที่มาครั้งแรก</em></div><div><small>สัดส่วนต่างชาติ</small><div class="n">${100 - pct(th, n)}%</div><em>${n - th} คน</em></div></div>
+      <div style="height:230px;margin:16px 0"><canvas id="m4"></canvas></div>
+      <div class="scroll"><table><tr><th>ช่องทาง</th><th class="r">คน</th><th class="r">สัดส่วน</th><th class="r">ซื้อคอร์ส</th><th class="r">อัตราซื้อ</th><th class="r">วันจนซื้อ</th><th class="r">อายุเฉลี่ย</th><th class="r">หญิง</th><th class="r">ต่างชาติ</th><th>สนใจมากสุด</th></tr>${chs.map(c => `<tr><td><b class="big">${c.c}</b></td><td class="r">${c.n}</td><td class="r">${pct(c.n, n)}%</td><td class="r">${c.b}</td><td class="r">${pct(c.b, c.n)}%</td><td class="r">${c.dtb === null ? "—" : c.dtb}</td><td class="r">${c.n ? Math.round(c.age) : "—"}</td><td class="r">${c.fem}%</td><td class="r">${c.fr}%</td><td>${c.top}</td></tr>`).join("")}</table></div>
+      <p class="note">นับเฉพาะคนที่กรอกใบสมัครในช่วงที่เลือก · ซื้อคอร์ส = มีชื่อเดียวกันในตารางคอร์ส · วันจนซื้อ = จากวันกรอกใบสมัครถึงวันเริ่มคอร์ส</p></div>`;
+    window._mk = {ap, chs, wdc, hc};
+  }
+
+  if (tab === "cs") {
+    const lastT = c => c.v.filter(x => x <= T).pop(), gapT = active.map(c => T - lastT(c));
+    const f1 = gapT.filter(g => g >= 14 && g < 21).length, f2 = gapT.filter(g => g >= 21 && g < 31).length, f3 = gapT.filter(g => g >= 31 && g < 60).length, f4 = gapT.filter(g => g >= 60).length;
+    h += `<div class="glass card" style="margin-bottom:14px"><div class="fu"><h3 style="font-size:16px">ลูกค้าที่ต้องโทรตามกลับมาใช้คอร์ส</h3><span class="st">${f1 + f2 + f3 + f4} ราย <b class="up">แจ้งเตือน ${f1}</b><b style="color:var(--warn)">ด่วน ${f2}</b><b class="down">ฉุกเฉิน ${f3}</b><b style="color:var(--grey)">หาย? ${f4}</b></span></div><p class="note">ลูกค้าที่ห่างจากครั้งล่าสุดเกิน 14 วัน และยังมีคอร์สเหลือ · แจ้งเตือน 14–20 วัน · ด่วน 21–30 · ฉุกเฉิน 31–59 · หาย? 60 วันขึ้นไป · รายชื่อโทรตามดูใน Google Sheet</p></div>`;
+    const sv = {}; V.forEach(v => sv[v.sv] = (sv[v.sv] || 0) + 1); const svs = Object.entries(sv).sort((a, b) => b[1] - a[1]);
+    const ct = ["18x", "10x", "5x"].map(t => { const a = crsNew.filter(c => c.crs === t); return [t, a.length, sum(a, c => c.price)]; });
+    h += `<div class="grid g2"><div class="glass card">${hd("บริการยอดนิยม", "Top services")}<div class="bars">${svs.map(([s, n]) => `<div class="row"><div><span>${s}</span><b>${n}</b></div><div class="tr"><i style="width:${pct(n, svs[0][1])}%"></i></div></div>`).join("")}</div></div>
+      <div class="glass card">${hd("ประเภทคอร์ส (ขายในช่วงนี้)", "Course types")}<div style="height:170px"><canvas id="k1"></canvas></div><ul class="leg">${ct.map(([t, n, v], k) => `<li><span><i style="background:${["#1d5a4b", "#86c8b2", "#c49a6c"][k]}"></i>คอร์ส ${t.replace("x", " ครั้ง")}</span><span><b>${n}</b><small>${baht(v)}</small></span></li>`).join("")}</ul></div></div>`;
+    const r12 = active.filter(c => c.left <= 2), left = sum(active, c => c.left), leftVal = sum(active, c => c.left * c.price / CRS[c.crs][0]), done = CUS.filter(c => c.crs && c.cs <= T && c.left === 0).length, used = sum(active, c => c.used);
+    h += `<div class="glass card" style="margin-bottom:14px">${hd("ครั้งที่เหลือในคอร์ส และโอกาสขายคอร์สต่อ", "Upsell")}<div class="mini"><div><small>ลูกค้าเหลือ 1–2 ครั้ง</small><div class="n c-idle">${r12.length}<i style="font-size:13px;font-style:normal"> คน</i></div><em>จังหวะเสนอคอร์สต่อ</em></div><div><small>ครั้งที่เหลือทั้งหมด</small><div class="n">${fmt(left)}</div><em>ครั้ง</em></div><div><small>มูลค่าครั้งที่เหลือ</small><div class="n">${baht(leftVal)}</div><em>ครั้งที่เหลือ × ราคาต่อครั้ง</em></div><div><small>คอร์สที่ใช้ครบแล้ว</small><div class="n">${done}</div><em>ราย · ควรชวนต่อคอร์ส</em></div></div></div>`;
+    const byT = ["5x", "10x", "18x"].map(t => active.filter(c => c.crs === t).length);
+    h += `<div class="grid g21"><div class="glass card">${hd("ภาพรวมคอร์สที่เปิดอยู่", "Active courses")}<div class="mini"><div><small>ลูกค้ามีคอร์สคงเหลือ</small><div class="n">${active.length}</div><em>5 ครั้ง: ${byT[0]} · 10 ครั้ง: ${byT[1]} · 18 ครั้ง: ${byT[2]}</em></div><div><small>ยอดค้างรวม</small><div class="n">${baht(owe)}</div><em>${active.filter(c => c.price > c.paid).length} คน</em></div><div><small>ครั้งที่ใช้แล้ว</small><div class="n">${fmt(used)}</div><em>${pct(used, used + left)}%</em></div><div><small>ครั้งที่เหลือ</small><div class="n">${fmt(left)}</div><em>${pct(left, used + left)}%</em></div></div></div>
+      <div class="glass card">${hd("คอร์สตามครั้งที่เหลือ", "Sessions left")}<div style="height:170px"><canvas id="k2"></canvas></div></div></div>`;
+    window._cs = {ct, active};
+  }
+
+  if (tab === "op") {
+    const ap = CUS.filter(c => !c.influ && inR(c.first, S, Ee)), conv = ap.filter(c => c.crs && c.cs <= T).length;
+    const coh = CUS.filter(c => c.first <= Ee - 30 && c.first > Ee - 150), ret = coh.filter(c => c.v.some(x => x > c.first && x <= c.first + 30)).length;
+    const mon = T - ((TODAY.getDay() + 6) % 7), tw = visIn(mon, T), lw = visIn(mon - 7, T - 7), twR = sum(tw, v => v.amt), lwR = sum(lw, v => v.amt), twN = tw.filter(v => v.new).length, lwN = lw.filter(v => v.new).length;
+    const arrow = (a, b) => { const p = b ? (a - b) / b * 100 : 0; return `<span class="${p >= 0 ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(0)}%</span>`; };
+    h += `<div class="glass card" style="margin-bottom:14px">${hd("ข้อมูลปฏิบัติการ + การเติบโต", "Operations & growth")}<div class="mini"><div><small>ทดลอง → ซื้อคอร์ส</small><div class="n">${pct(conv, ap.length)}%</div><em>${conv}/${ap.length} คน</em></div><div><small>กลับมาซ้ำใน 30 วัน</small><div class="n">${pct(ret, coh.length)}%</div><em>จากตัวอย่าง ${coh.length} คน</em></div><div><small>ยอดขาย สัปดาห์นี้</small><div class="n">${arrow(twR, lwR)}</div><em>${baht(twR)} · vs ${baht(lwR)}</em></div><div><small>ลูกค้าใหม่ สัปดาห์นี้</small><div class="n">${arrow(twN, lwN)}</div><em>${twN} คน · vs ${lwN}</em></div></div></div>`;
+    const tod = [["เช้า", 0, 12], ["บ่าย", 12, 17], ["เย็น", 17, 24]].map(([l, a, b]) => { const m = {}; V.filter(v => v.hour >= a && v.hour < b).forEach(v => m[v.sv] = (m[v.sv] || 0) + 1); return [l, Object.entries(m).sort((x, y) => y[1] - x[1]).slice(0, 3)]; });
+    h += `<div class="grid g12"><div class="glass card">${hd("ยอดขายตามวันในสัปดาห์", "Revenue by weekday")}<div style="height:230px"><canvas id="o1"></canvas></div></div><div class="glass card">${hd("บริการยอดนิยมตามช่วงเวลา", "Top service by time")}<div class="tod">${tod.map(([l, a]) => `<div><h4>${l}</h4><ul>${a.map(([s, n]) => `<li><span>${s}</span><b>${n}</b></li>`).join("") || "<li>—</li>"}</ul></div>`).join("")}</div></div></div>`;
+    const st = STAFF.map(s => { const a = V.filter(v => v.staff === s), wd = [0, 0, 0, 0, 0, 0, 0], hh = {}; a.forEach(v => { wd[dd(v.i).getDay()]++; hh[v.hour] = (hh[v.hour] || 0) + 1; }); const ph = Object.entries(hh).sort((x, y) => y[1] - x[1])[0]; return [s, a.length, a.length ? WDN[wd.indexOf(Math.max(...wd))] : "—", ph ? ph[0] + ":00" : "—", sum(a, v => v.amt)]; });
+    h += `<div class="grid g2"><div class="glass card">${hd("ปริมาณงานพนักงาน", "Staff utilization")}<table><tr><th>พนักงาน</th><th class="r">ครั้งทั้งหมด</th><th>วัน Peak</th><th>เวลา Peak</th><th class="r">รายได้</th></tr>${st.map(r => `<tr><td><b class="big">${r[0]}</b></td><td class="r">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="r">${baht(r[4])}</td></tr>`).join("")}</table></div><div class="glass card">${hd("ลูกค้าสะสม", "Cumulative growth")}<div style="height:200px"><canvas id="o2"></canvas></div></div></div>`;
+    const pays = PAY.map(([p]) => { const a = V.filter(v => v.pay === p); return [p, a.length, sum(a, v => v.amt)]; });
+    h += `<div class="grid g2"><div class="glass card">${hd("สัปดาห์นี้ vs สัปดาห์ก่อน", "Week over week")}<table><tr><th>ตัวชี้วัด</th><th class="r">สัปดาห์นี้</th><th class="r">สัปดาห์ก่อน</th><th class="r">เปลี่ยนแปลง</th></tr><tr><td>ลูกค้าใหม่ (ใบสมัคร)</td><td class="r">${twN}</td><td class="r">${lwN}</td><td class="r">${arrow(twN, lwN)}</td></tr><tr><td>ลูกค้าที่บริการ</td><td class="r">${tw.length}</td><td class="r">${lw.length}</td><td class="r">${arrow(tw.length, lw.length)}</td></tr><tr><td>ยอดขาย</td><td class="r">${baht(twR)}</td><td class="r">${baht(lwR)}</td><td class="r">${arrow(twR, lwR)}</td></tr></table><p class="note">สัปดาห์นี้นับวันจันทร์ถึงวันนี้ เทียบกับวันเดียวกันของสัปดาห์ก่อน</p></div>
+      <div class="glass card">${hd("ช่องทางชำระเงิน", "Payment")}<table><tr><th>ช่องทาง</th><th class="r">ครั้ง</th><th class="r">ยอดเงิน</th><th class="r">สัดส่วน</th></tr>${pays.map(r => `<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${baht(r[2])}</td><td class="r">${pct(r[2], rev)}%</td></tr>`).join("")}<tr class="tot"><td>รวม</td><td class="r">${V.length}</td><td class="r">${baht(rev)}</td><td class="r">100%</td></tr></table></div></div>`;
+  }
+  $("#pane").innerHTML = h;
+  drawCharts(V, Ee);
+}
+
+function drawCharts(V, Ee) {
+  const B = buckets(S, Ee), G1 = "#1d5a4b", G3 = "#86c8b2", GR = "#8e98a0", GO = "#c49a6c";
+  const yk = {ticks: {callback: v => v >= 1000 ? "฿" + v / 1000 + "k" : v}};
+  if (tab === "ov") {
+    const rv = B.map(b => sum(V.filter(v => inR(v.i, b.a, b.b)), v => v.amt)), mx = Math.max(...rv);
+    chart("c1", {type: "bar", data: {labels: B.map(b => b.l), datasets: [{data: rv, backgroundColor: rv.map(x => x === mx ? "#123f34" : "#2b7663"), borderRadius: 5}]}, options: {scales: {y: yk, x: {grid: {display: false}}}, plugins: {tooltip: {callbacks: {label: c => baht(c.parsed.y)}}}}});
+    const ids = {}; V.forEach(v => ids[v.cid] = v); const a = Object.values(ids);
+    chart("c2", {type: "doughnut", data: {labels: ["ใหม่", "เก่า", "อินฟลู"], datasets: [{data: [a.filter(v => v.c.first >= S && !v.c.influ).length, a.filter(v => v.c.first < S && !v.c.influ).length, a.filter(v => v.c.influ).length], backgroundColor: [G1, G3, GR], borderWidth: 0}]}, options: {cutout: "68%"}});
+    const st = k => B.map(b => V.filter(v => inR(v.i, b.a, b.b) && k(v)).length);
+    chart("c3", {type: "bar", data: {labels: B.map(b => b.l), datasets: [{label: "ใหม่", data: st(v => v.new), backgroundColor: G1}, {label: "เก่า", data: st(v => !v.new && !v.influ), backgroundColor: G3}, {label: "อินฟลู", data: st(v => v.influ), backgroundColor: GR}]}, options: {scales: {x: {stacked: true, grid: {display: false}}, y: {stacked: true}}, plugins: {legend: {display: true, position: "bottom", labels: {boxWidth: 9, usePointStyle: true}}}}});
+    const cs = t => B.map(b => CUS.filter(c => c.crs === t && inR(c.cs, b.a, b.b)).length);
+    chart("c4", {type: "bar", data: {labels: B.map(b => b.l), datasets: [["5x", G3], ["10x", G1], ["18x", GO]].map(([t, c]) => ({label: "คอร์ส " + t.replace("x", " ครั้ง"), data: cs(t), backgroundColor: c}))}, options: {scales: {x: {stacked: true, grid: {display: false}}, y: {stacked: true, ticks: {precision: 0}}}, plugins: {legend: {display: true, position: "bottom", labels: {boxWidth: 9, usePointStyle: true}}}}});
+    chart("c5", {type: "line", data: {labels: B.map(b => b.l), datasets: STAFF.map((s, k) => ({label: s, data: B.map(b => V.filter(v => v.staff === s && inR(v.i, b.a, b.b)).length), borderColor: [G1, GO, GR][k], backgroundColor: [G1, GO, GR][k], tension: .35, pointRadius: 2}))}, options: {scales: {x: {grid: {display: false}}, y: {ticks: {precision: 0}}}, plugins: {legend: {display: true, position: "bottom", labels: {boxWidth: 9, usePointStyle: true}}}}});
+  }
+  if (tab === "bk") {
+    const BB = buckets(S, E < T ? E : Math.min(E, T + FUT)); const all = []; for (const b of (E - S <= 62 ? (() => { const o = []; for (let i = S; i <= E; i++) if (BK[i]) o.push({a: i, b: i, l: short(i)}); return o; })() : BB)) all.push(b);
+    const g = k => all.map(b => { let s = 0; for (let i = b.a; i <= b.b; i++) if (BK[i]) s += k(BK[i], i); return s; });
+    chart("b1", {type: "bar", data: {labels: all.map(b => b.l), datasets: [{label: "จอง", data: g((x, i) => i > T ? 0 : x.b - x.c), backgroundColor: G1, borderRadius: 3}, {label: "ยกเลิก", data: g((x, i) => i > T ? 0 : x.c), backgroundColor: "#c96060", borderRadius: 3}, {label: "จองล่วงหน้า", data: g((x, i) => i > T ? x.b : 0), backgroundColor: G3, borderRadius: 3}]}, options: {scales: {x: {stacked: true, grid: {display: false}}, y: {stacked: true}}, plugins: {legend: {display: true, position: "bottom", labels: {boxWidth: 9, usePointStyle: true}}}}});
+    const lab = [], cr = []; for (let k = 11; k >= 0; k--) { const a = T - k * 7 - 6, b = T - k * 7; let bb = 0, cc = 0; for (let i = a; i <= b; i++) { bb += BK[i].b; cc += BK[i].c; } lab.push(short(a)); cr.push(+(cc / bb * 100).toFixed(1)); }
+    chart("b2", {type: "line", data: {labels: lab, datasets: [{data: cr, borderColor: "#c96060", backgroundColor: "rgba(201,96,96,.12)", fill: true, tension: .35, pointRadius: 2}]}, options: {scales: {x: {grid: {display: false}}, y: {ticks: {callback: v => v + "%"}}}, plugins: {tooltip: {callbacks: {label: c => "ยกเลิก " + c.parsed.y + "%"}}}}});
+  }
+  if (tab === "mk" && window._mk) {
+    const {ap, chs, wdc, hc} = window._mk, ages = [["18–24", 18, 24], ["25–34", 25, 34], ["35–44", 35, 44], ["45+", 45, 99]];
+    chart("m1", {type: "bar", data: {labels: ages.map(a => a[0]), datasets: [{data: ages.map(([, a, b]) => ap.filter(c => c.age >= a && c.age <= b).length), backgroundColor: G3, borderRadius: 6}]}, options: {scales: {x: {grid: {display: false}}, y: {ticks: {precision: 0}}}}});
+    const days = Math.max(1, Ee - S + 1) / 7, ord = [1, 2, 3, 4, 5, 6, 0], vw = ord.map(w => V.filter(v => dd(v.i).getDay() === w).length / days);
+    chart("m2", {type: "bar", data: {labels: ord.map(w => WDN[w].slice(0, 2)), datasets: [{data: vw.map(x => +x.toFixed(1)), backgroundColor: vw.map(x => x === Math.max(...vw) ? G1 : G3), borderRadius: 5}]}, options: {scales: {x: {grid: {display: false}}}}});
+    const hrs = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], vh = hrs.map(x => V.filter(v => v.hour === x).length);
+    chart("m3", {type: "line", data: {labels: hrs.map(x => x + ":00"), datasets: [{data: vh, borderColor: G1, backgroundColor: "rgba(29,90,75,.12)", fill: true, tension: .4, pointRadius: 2}]}, options: {scales: {x: {grid: {display: false}}, y: {ticks: {precision: 0}}}}});
+    const top = chs.slice(0, 5).map(c => c.c), cols = [G1, G3, GO, GR, "#4f9c86"];
+    chart("m4", {type: "bar", data: {labels: B.map(b => b.l), datasets: top.map((c, k) => ({label: c, data: B.map(b => ap.filter(x => x.ch === c && inR(x.first, b.a, b.b)).length), backgroundColor: cols[k]}))}, options: {scales: {x: {stacked: true, grid: {display: false}}, y: {stacked: true, ticks: {precision: 0}}}, plugins: {legend: {display: true, position: "bottom", labels: {boxWidth: 9, usePointStyle: true}}}}});
+  }
+  if (tab === "cs" && window._cs) {
+    const {ct, active} = window._cs;
+    chart("k1", {type: "doughnut", data: {labels: ct.map(c => "คอร์ส " + c[0]), datasets: [{data: ct.map(c => c[1]), backgroundColor: [G1, G3, GO], borderWidth: 0}]}, options: {cutout: "68%"}});
+    const lb = ["1", "2", "3–4", "5–9", "10+"], rg = [[1, 1], [2, 2], [3, 4], [5, 9], [10, 99]];
+    chart("k2", {type: "bar", data: {labels: lb.map(x => "เหลือ " + x), datasets: [{data: rg.map(([a, b]) => active.filter(c => c.left >= a && c.left <= b).length), backgroundColor: [GO, GO, G3, G3, G1], borderRadius: 6}]}, options: {scales: {x: {grid: {display: false}}}}});
+  }
+  if (tab === "op") {
+    const ord = [1, 2, 3, 4, 5, 6, 0], rw = ord.map(w => sum(V.filter(v => dd(v.i).getDay() === w), v => v.amt)), mx = Math.max(...rw);
+    chart("o1", {type: "bar", data: {labels: ord.map(w => WDN[w].slice(0, 2) + "."), datasets: [{data: rw, backgroundColor: rw.map(x => x === mx ? "#5fb89c" : GR), borderRadius: 6}]}, options: {scales: {y: yk, x: {grid: {display: false}}}, plugins: {tooltip: {callbacks: {label: c => baht(c.parsed.y)}}}}});
+    const MB = buckets(0, Ee).slice(-18); let base = CUS.filter(c => c.first < MB[0].a).length;
+    chart("o2", {type: "line", data: {labels: MB.map(b => b.l), datasets: [{data: MB.map(b => base += CUS.filter(c => inR(c.first, b.a, b.b)).length), borderColor: G1, backgroundColor: "rgba(29,90,75,.14)", fill: true, tension: .35, pointRadius: 0}]}, options: {scales: {x: {grid: {display: false}}}}});
+  }
+}
+render();
 </script></body></html>

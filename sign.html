@@ -65,7 +65,7 @@ function ma24() { return M.map((_, i) => { const a = M.slice(Math.max(0, i - 23)
 Dash.init({
   theme: "wine", logo: "S", brand: "Sign Studio", title: "Sign Studio Dashboard",
   desc: "รายรับ กำไร รายจ่าย ตั้งแต่ปี 2564 · งานที่กำลังทำ · งานรับจ้างผลิตให้ร้านอื่น",
-  tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "jb", label: "งานปัจจุบัน", icon: "list"}, {id: "sp", label: "งานซัพ", icon: "tag"}, {id: "sh", label: "แบ่งกำไรหุ้นส่วน", icon: "users"}, {id: "ex", label: "รายจ่าย", icon: "wallet"}],
+  tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "jb", label: "งานปัจจุบัน", icon: "list"}, {id: "sp", label: "งานซัพ", icon: "tag"}, {id: "ex", label: "รายจ่าย", icon: "wallet"}],
   render(tab, el) {
     const s = seg(), rev = tot("rev"), gp = tot("gross"), ex = tot("exp"), net = gp - ex;
     const range = from === to ? label(from) : label(from) + " – " + label(to);
@@ -99,14 +99,6 @@ Dash.init({
       h += `<div class="grid g3"><div class="glass kpi card k1"><small>รายรับงานซัพ ช่วงที่เลือก</small><div class="num">${baht(sv)}</div></div><div class="glass kpi card k2"><small>สัดส่วนต่อรายรับรวม</small><div class="num">${rev ? (sv / rev * 100).toFixed(0) : 0}%</div></div><div class="glass kpi card"><small>ลูกค้าซัพที่ active</small><div class="num">${SUP.length} ร้าน</div></div></div>
       <div class="grid g12"><div class="glass card"><h3>รายรับงานซัพรายเดือน</h3><canvas id="cs" height="130"></canvas></div><div class="glass card"><h3>ลูกค้าซัพล่าสุด</h3><table><tr><th>ร้าน</th><th>งาน</th><th class="r">ยอด</th><th class="r">กำไร</th></tr>${SUP.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${fmt(r[2])}</td><td class="r">${fmt(r[3])}</td></tr>`).join("")}</table><p class="note">งานซัพ = รับจ้างผลิตให้ร้านป้ายอื่น แยกดูเพื่อไม่ปนกับงานลูกค้าตรง</p></div></div>`;
     }
-    if (tab === "sh") {
-      const rows = s.map(x => { const pool = Math.max(0, x.net - fixCost), after = pool * (1 - TAX - CO), a = after / 2; return {x, margin: x.net, afterFix: x.net - fixCost, after, a, b: fixCost + after / 2}; });
-      const A = sum(rows, r => r.a), B = sum(rows, r => r.b);
-      h += `<div class="glass card" style="margin-bottom:14px"><h3>แบ่งกำไรหุ้นส่วน A / B</h3><p class="note" style="margin:0">กติกาตัวอย่าง: หุ้นส่วน B (ฝ่ายผลิต) ได้ Fix cost ${fmt(fixCost)} ทุกเดือน + ส่วนแบ่ง ส่วนหุ้นส่วน A ได้ส่วนแบ่งอย่างเดียว กำไรหลังหัก Fix cost หักภาษี 10% และเข้าบริษัท 5% ก่อนแบ่งครึ่ง</p></div>
-      <div class="grid g3"><div class="glass kpi card k2"><small>Margin (กำไรสุทธิรวม)</small><div class="num">${sgn(net)}</div><span class="sub2">หลังหัก Fix cost ${sgn(net - fixCost * s.length)}</span></div><div class="glass kpi card k1"><small>หุ้นส่วน A ได้</small><div class="num">${baht(A)}</div><span class="sub2">รวมในช่วงที่เลือก</span></div><div class="glass kpi card k3"><small>หุ้นส่วน B ได้</small><div class="num">${baht(B)}</div><span class="sub2">Fix cost + ส่วนแบ่ง</span></div></div>
-      <div class="grid g12"><div class="glass card"><h3>Margin รายเดือน เทียบ Fix cost</h3><canvas id="cx" height="130"></canvas><p class="note">แท่งสีแดง = เดือนที่ Margin ต่ำกว่า Fix cost</p></div>
-      <div class="glass card"><h3>ส่วนแบ่งสุทธิ รายเดือน</h3><div class="scroll"><table><tr><th>เดือน</th><th class="r">A</th><th class="r">B</th></tr>${rows.slice().reverse().map(r => `<tr><td>${MTH[r.x.m]} ${String(r.x.y + 543).slice(2)}</td><td class="r">${fmt(r.a)}</td><td class="r">${fmt(r.b)}</td></tr>`).join("")}<tr class="tot"><td>รวม</td><td class="r">${fmt(A)}</td><td class="r">${fmt(B)}</td></tr></table></div></div></div>`;
-    }
     if (tab === "ex") {
       h += `<div class="grid g3"><div class="glass kpi card k3"><small>รายจ่ายรวม</small><div class="num">${baht(ex)}</div></div><div class="glass kpi card"><small>เฉลี่ยต่อเดือน</small><div class="num">${baht(ex / s.length)}</div></div><div class="glass kpi card"><small>หมวดที่ใช้มากสุด</small><div class="num" style="font-size:22px">${CAT[0][0]}</div></div></div>
       <div class="grid g12"><div class="glass card"><h3>รายจ่ายรายเดือน</h3><canvas id="ce" height="130"></canvas></div><div class="glass card"><h3>แยกตามหมวด</h3><table>${CAT.map(c => `<tr><td>${c[0]}</td><td class="r">${fmt(ex * c[1])}</td><td class="r sub2">${Math.round(c[1] * 100)}%</td></tr>`).join("")}<tr class="tot"><td>รวม</td><td class="r">${fmt(ex)}</td><td></td></tr></table></div></div>`;
@@ -130,7 +122,6 @@ Dash.init({
       Dash.chart($("#cd"), {type: "doughnut", data: {labels: tp, datasets: [{data: fr.map(f => Math.round(rev * f)), backgroundColor: ["#7A1D34", "#C4566F", "#8E8E9E", "#C49A6C", "#d9d2c8"], borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
     }
     if (tab === "sp") Dash.chart($("#cs"), {type: "bar", data: {labels: lb, datasets: [{data: s.map(x => x.sup), backgroundColor: "#7A1D34", borderRadius: 5}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
-    if (tab === "sh") Dash.chart($("#cx"), {type: "bar", data: {labels: lb, datasets: [{type: "bar", data: s.map(x => x.net), backgroundColor: s.map(x => x.net < fixCost ? "#D2452F" : "#1a9d6a"), borderRadius: 5, label: "Margin"}, {type: "line", data: s.map(() => fixCost), borderColor: "#111", borderDash: [6, 5], pointRadius: 0, label: "Fix cost"}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
     if (tab === "ex") Dash.chart($("#ce"), {type: "bar", data: {labels: lb, datasets: [{data: s.map(x => x.exp), backgroundColor: "#e07b2a", borderRadius: 5}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
   }
 });
