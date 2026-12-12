@@ -1,46 +1,285 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>บริหารแคมป์กีฬาเด็ก (ตัวอย่าง)</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css?v=5">
-<style>.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.seat{border-radius:14px;padding:10px;font-size:12.5px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent)}
-.seat b{font:600 18px Prompt;display:block}.s-full{background:color-mix(in srgb,var(--good) 22%,var(--panel))}.s-part{background:color-mix(in srgb,#e0a100 24%,var(--panel))}.s-wait{background:color-mix(in srgb,var(--bad) 18%,var(--panel))}.s-free{opacity:.6;border-style:dashed}
-.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:10px 0 0}.leg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}
-input[type=range]{width:100%;accent-color:var(--a1)}</style>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="data.js?v=4"></script><script src="shared.js?v=5"></script></head>
-<body><div id="app"></div>
+<title>ระบบบริหารค่ายฟุตบอลญี่ปุ่น (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#121a2b;--mute:#5b6476;--line:#e2e6ee;--navy:#13294b;--yel:#f2d232;--yelInk:#3d3300;--good:#1d7a46;--bad:#b42318;--warn:#9a6700}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+header{background:var(--navy);color:#fff;padding:18px max(4vw,16px) 0}
+.top{display:flex;gap:14px;align-items:center;max-width:1240px;margin:auto;flex-wrap:wrap}
+.lg{width:52px;height:52px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 18px "IBM Plex Sans Thai";flex:none}
+h1{font-size:clamp(21px,3vw,30px);line-height:1.15;margin:0}.sub{color:#c9d3e6;font-size:14px}
+.home{margin-left:auto;background:var(--yel);color:var(--yelInk);text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:10px;white-space:nowrap}
+.demo{display:inline-block;background:#c6f432;color:#14210a;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:3px}
+nav{display:flex;gap:4px;max-width:1240px;margin:14px auto 0;overflow-x:auto}
+nav a{color:#c9d3e6;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:500;flex:none;cursor:pointer}nav a.on{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:10px 0 4px}
+.grid{display:grid;gap:16px}.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.g2{grid-template-columns:1fr 1fr}
+.seats{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:5px;position:relative;margin:8px 0 30px}
+.seat{aspect-ratio:3/4.4;border-radius:8px 8px 4px 4px;border:2px solid var(--line);position:relative;overflow:hidden;background:var(--card)}
+.seat i{position:absolute;inset:auto 0 0 0;background:var(--yel)}
+.seat.full,.seat.part{border-color:#c9a800}.seat.wait{border-color:var(--mute);border-style:dashed}
+.seat b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--mute);font-weight:500;text-align:center;line-height:1.15;padding:0 1px}
+.seat.full b,.seat.part b{color:var(--yelInk)}
+.be{position:absolute;top:-6px;bottom:-24px;width:0;border-left:2px solid var(--bad)}.be span{position:absolute;bottom:0;left:4px;font-size:12px;color:var(--bad);white-space:nowrap;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.kpi{padding:14px;border-radius:12px;background:#f3f5f9}.kpi small{color:var(--mute);font-size:13px;display:block}.kpi strong{font-size:clamp(20px,2.6vw,26px);line-height:1.2;display:block}.kpi em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}button.yel{background:var(--yel);color:var(--yelInk);border-color:#c9a800;font-weight:600}button.sm{min-height:34px;padding:0 10px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:500;color:var(--mute);font-size:13px;text-align:left;padding:8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}td.r,th.r{text-align:right}
+tr.hl td{background:#fff8d6}tr.tot td{font-weight:700}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;font-weight:600;white-space:nowrap;margin:1px 2px 1px 0}
+.p-full{background:#dcf3e5;color:var(--good)}.p-part{background:#fff3c4;color:var(--warn)}.p-wait{background:#eef0f4;color:var(--mute)}.p-cx{background:#fde4e1;color:var(--bad)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px;width:110px}.bar i{display:block;height:100%;background:var(--yel)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{min-height:36px;border-radius:99px;font-size:14px}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}.filters input,.filters select{max-width:240px}
+.note{font-size:13px;color:var(--mute)}.bad{color:var(--bad);font-weight:600}.in{color:var(--good)}.out{color:var(--bad)}
+.msg{padding:12px 14px;border-radius:10px;background:#fff3c4;margin-bottom:14px;font-size:14px}
+.scroll{overflow-x:auto}
+details.pr{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card)}
+details.pr summary{list-style:none;display:grid;grid-template-columns:34px 1.4fr 70px 1fr 1.3fr 2fr 20px;gap:10px;align-items:center;padding:10px 14px;cursor:pointer}details.pr summary::-webkit-details-marker{display:none}
+.prhead{display:grid;grid-template-columns:34px 1.4fr 70px 1fr 1.3fr 2fr 20px;gap:10px;padding:4px 14px;font-size:13px;color:var(--mute)}
+details.pr small{display:block;color:var(--mute);font-size:12.5px}details[open] .chev{transform:rotate(90deg)}.chev{transition:transform .15s;color:var(--mute)}
+.pbody{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:4px 16px 14px;border-top:1px solid var(--line)}.pbody h4{margin:12px 0 6px;font-size:14px}
+dl{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;margin:0;font-size:14px}dt{color:var(--mute)}dd{margin:0}.flag{color:var(--bad);font-weight:600}
+.ab{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--card)}.ab .bal{font-size:28px;font-weight:700}.ab.a{border-top:5px solid var(--navy)}.ab.b{border-top:5px solid var(--yel)}
+dialog{border:0;border-radius:16px;padding:0;width:min(460px,94vw)}dialog::backdrop{background:#0008}dialog form{padding:20px;display:grid;gap:12px}label{font-size:14px;color:var(--mute);display:grid;gap:4px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dact{display:flex;gap:10px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}.toast.on{opacity:1}
+.homefab{display:none}
+@media(max-width:860px){.hero,.g2,.pbody{grid-template-columns:minmax(0,1fr)}.kpis.k4{grid-template-columns:1fr 1fr}.seats{grid-template-columns:repeat(10,minmax(0,1fr))}.be{display:none}details.pr summary,.prhead{grid-template-columns:28px 1.5fr 50px 1fr 20px}details.pr summary .cell:nth-of-type(2),details.pr summary .tags,.prhead span:nth-child(5),.prhead span:nth-child(6){display:none}.home{display:none}.homefab{display:inline-block;position:fixed;right:12px;bottom:14px;z-index:90;background:var(--navy);color:#fff;font-weight:600;font-size:14px;text-decoration:none;padding:11px 18px;border-radius:99px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}}
+</style></head><body>
+<a class="homefab" href="./index.html">← หน้าแรก</a>
+<header><div class="top"><div class="lg">JF</div><div><h1>Japan Football Camp เม.ย. 2027 <span class="demo">DEMO · ข้อมูลสมมติ</span></h1><div class="sub">20 เม.ย. – 3 พ.ค. 2027 · ค่ายฟุตบอลเยาวชน × เอเจนซีญี่ปุ่น (สมมติ) · รับ 19 ที่</div></div><a class="home" href="./index.html">← กลับหน้าแรก</a></div>
+<nav id="nav"></nav></header>
+<main>
+<section data-v="overview">
+  <div class="grid hero">
+    <div class="card"><h2 id="seatTitle">ที่นั่ง</h2><div class="seats" id="seats"></div>
+      <div class="legend"><span><i style="background:#f2d232"></i>จ่ายครบ</span><span><i style="background:linear-gradient(#fff 50%,#f2d232 50%);border:1px solid #c9a800"></i>จ่ายบางส่วน (ระดับสี = % ที่จ่าย)</span><span><i style="border:1.5px dashed #5b6476"></i>รอมัดจำ</span><span><i style="background:#b42318;width:3px"></i>จุดคุ้มทุน</span></div>
+      <div class="actions"><button class="yel" data-act="pay">+ บันทึกเงินโอน</button><button class="pri" data-act="add">+ เพิ่มผู้สมัคร</button><button data-act="exp">+ ค่าใช้จ่ายที่จ่ายจริง</button><button data-act="line">คัดลอกสรุปส่ง LINE</button></div></div>
+    <div class="card"><div class="kpis" id="kpis"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>ถ้าได้เด็กกี่คน กำไรเท่าไร</h2><div class="scroll"><table id="scen"></table></div><p class="note" id="scenNote"></p></div>
+    <div class="card"><h2>เงินเข้าล่าสุด</h2><div id="recent"></div></div>
+  </div>
+</section>
+<section data-v="students"><div class="card">
+  <div class="filters" id="chips"></div>
+  <div class="filters"><input id="q" placeholder="ค้นหาชื่อหรือชื่อเล่น"><select id="fp"><option value="">ทุกราคา</option><option value="early">Early Bird</option><option value="regular">ราคาปกติ</option><option value="special">ราคาพิเศษ</option></select><button class="yel" data-act="pay">+ บันทึกเงินโอน</button><button class="pri" data-act="add">+ เพิ่มผู้สมัคร</button></div>
+  <div class="scroll"><table id="stuT"></table></div></div></section>
+<section data-v="profiles"><div class="kpis k4" id="prK"></div><div class="card">
+  <div class="filters" id="prChips"></div><div class="filters"><input id="prQ" placeholder="ค้นหาชื่อ ทีม หรือโรงเรียน"><select id="prSort"><option value="c">เรียงตามลำดับสมัคร</option><option value="a">อายุน้อย → มาก</option><option value="d">อายุมาก → น้อย</option></select></div>
+  <div id="prList"></div></div></section>
+<section data-v="flights"><div class="msg">เที่ยวบินทีม (สมมติ): ไป 19 เม.ย. 22:10 กรุงเทพฯ → โตเกียว · กลับ 3 พ.ค. 12:00 · ค่าบริการจองให้ 500 บาท/คน</div><div class="kpis k4" id="fK"></div><div class="card"><div class="filters" id="fChips"></div><div class="scroll"><table id="fT"></table></div></div></section>
+<section data-v="kit"><div class="grid hero"><div class="card"><h2>ชื่อสกรีน เบอร์ และไซส์</h2><p class="note">เบอร์ "แนะนำ" = ให้คนที่สมัครก่อนได้เบอร์ที่เลือกไว้ก่อน</p><div class="scroll"><table id="kT"></table></div></div><div class="card"><h2>สรุปไซส์สำหรับสั่งชุด</h2><div id="kSum"></div><div class="actions"><button class="pri" data-act="kit">คัดลอกรายการสั่งชุด</button></div></div></div></section>
+<section data-v="money"><div class="kpis k4" id="mK"></div><div class="grid g2" id="mAcc"></div><div class="card" style="margin-top:16px"><div class="filters"><span id="mChips" style="display:flex;gap:8px;flex-wrap:wrap"></span><button class="yel" data-act="pay">+ บันทึกเงินโอนเข้า</button><button data-act="exp">+ ค่าใช้จ่ายที่จ่ายจริง</button></div><h2>รายการเงินเข้า-ออกทั้งหมด</h2><div class="scroll"><table id="mT"></table></div><p class="note">ค่าตั๋วเด็กที่ทีมงานจอง: นับเงินเข้าตามยอด "เก็บแล้ว" และนับเงินออกเมื่อสถานะเป็นจองแล้ว (จ่ายจากบัญชี B)</p></div></section>
+<section data-v="costs"><div class="grid hero"><div class="card"><h2>ประมาณการต้นทุน (แก้ตัวเลขได้)</h2>
+  <div class="row2"><label>เรทเงินเยน (บาท/เยน)<input id="cYen" type="number" step="0.001"></label><label>ค่าดำเนินการเอเจนซี (%)<input id="cAg" type="number"></label></div>
+  <div class="row2" style="margin-top:10px"><label>ราคา Early Bird<input id="cEarly" type="number"></label><label>ราคาปกติ<input id="cReg" type="number"></label></div>
+  <div class="row2" style="margin-top:10px"><label>จำนวนที่นั่ง<input id="cSeats" type="number"></label><label>ส่วนแบ่งกำไรหุ้นส่วน A (%)<input id="cSplit" type="number"></label></div>
+  <div class="scroll" style="margin-top:14px"><table id="itemT"></table></div><p class="note">รายการที่ติ๊ก "เอเจนซี" ใช้เป็นฐานคิดค่าดำเนินการ · ยอดเยนแปลงเป็นบาทด้วยเรทด้านบน · แก้ตัวเลขแล้วทุกแท็บคำนวณใหม่ทันที</p></div>
+  <div class="grid" style="align-content:start"><div class="card"><h2>สรุปต้นทุน</h2><div id="costSum"></div></div><div class="card"><h2>ค่าใช้จ่ายที่จ่ายจริง</h2><div id="expList"></div><div class="actions"><button data-act="exp">+ เพิ่มรายการ</button></div></div></div></div></section>
+</main>
+<dialog id="dlg"><form id="frm" method="dialog"><h2 id="dT"></h2><div id="dB" style="display:grid;gap:10px"></div><div class="dact"><button value="cancel" formnovalidate>ยกเลิก</button><button class="pri" value="ok" id="dOk">บันทึก</button></div></form></dialog>
+<div class="toast" id="toast"></div>
 <script>
-let SEATS = [], COSTS = [];
-const cls = {"จ่ายครบ": "s-full", "จ่ายบางส่วน": "s-part", "รอมัดจำ": "s-wait", "ว่าง": "s-free"};
-Dash.init({
-  theme: "sea", logo: "C", brand: "Youth Camp", title: "บริหารแคมป์กีฬาเด็ก ต่างประเทศ",
-  desc: "ผังที่นั่ง การจ่ายเงิน ตั๋วเครื่องบิน และต้นทุนของแคมป์ 19 ที่นั่ง (13 วัน) ตัวอย่างข้อมูลสมมติ ใช้ได้กับค่ายหรือทริปกลุ่มที่เก็บเงินเป็นงวด",
-  tabs: [{id: "ov", label: "ผังที่นั่ง", icon: "seat"}, {id: "fn", label: "การเงิน & กำไร", icon: "wallet"}, {id: "tk", label: "ตั๋วเครื่องบิน", icon: "plane"}],
-  render(tab, el) {
-    const taken = SEATS.filter(s => s.status !== "ว่าง"), rec = sum(SEATS, s => s.paid), exp = sum(taken, s => s.price), cost = sum(COSTS, c => c.amount);
-    if (tab === "ov") {
-      const c = groupSum(SEATS, "status");
-      el.innerHTML = `<div class="grid"><div class="glass kpi main card"><small>ที่นั่งที่ขายแล้ว</small><div class="num">${taken.length} / ${SEATS.length}</div></div>
-      <div class="glass kpi card"><small>จ่ายครบ</small><div class="num">${c["จ่ายครบ"] || 0}</div></div><div class="glass kpi card"><small>จ่ายบางส่วน</small><div class="num">${c["จ่ายบางส่วน"] || 0}</div></div><div class="glass kpi card"><small>รอมัดจำ</small><div class="num" style="color:var(--bad)">${c["รอมัดจำ"] || 0}</div></div></div>
-      <div class="glass card"><h3>ผังที่นั่ง</h3><div class="seats">${SEATS.map(s => `<div class="seat ${cls[s.status]}"><b>#${s.seat}</b>${s.participant || "ที่นั่งว่าง"}<br>${s.status}${s.paid ? " · " + baht(s.paid) : ""}</div>`).join("")}</div>
-      <div class="leg"><span><i style="background:var(--good)"></i>จ่ายครบ</span><span><i style="background:#e0a100"></i>จ่ายบางส่วน</span><span><i style="background:var(--bad)"></i>รอมัดจำ</span><span><i style="border:1px dashed var(--mute)"></i>ว่าง</span></div></div>`;
-    }
-    if (tab === "fn") {
-      const price = SEATS[0] ? SEATS[0].price : 89000;
-      el.innerHTML = `<div class="grid"><div class="glass kpi main card"><small>รับเงินแล้ว</small><div class="num">${baht(rec)}</div></div><div class="glass kpi card"><small>ยอดที่ควรได้จากผู้สมัครแล้ว</small><div class="num">${baht(exp)}</div></div><div class="glass kpi card"><small>ค้างรับ</small><div class="num" style="color:var(--bad)">${baht(exp - rec)}</div></div><div class="glass kpi card"><small>ต้นทุนรวม</small><div class="num">${baht(cost)}</div></div></div>
-      <div class="grid g2"><div class="glass card"><h3>ต้นทุนแต่ละหมวด</h3><canvas id="cc"></canvas></div>
-      <div class="glass card"><h3>เครื่องคิดกำไร: ถ้ามีเด็กกี่คน</h3><div class="num" style="font-size:34px" id="n">19</div><input type="range" id="r" min="5" max="19" value="${taken.length}">
-        <table style="margin-top:10px"><tr><td>รายรับ</td><td class="r" id="t1"></td></tr><tr><td>ต้นทุน</td><td class="r">${baht(cost)}</td></tr><tr><td><b>กำไร / ขาดทุน</b></td><td class="r"><b id="t2"></b></td></tr><tr><td>จุดคุ้มทุน</td><td class="r">${Math.ceil(cost / price)} คน</td></tr></table><p class="note">ราคาต่อคน ${baht(price)} ลากแถบเพื่อดูว่าต้องขายกี่ที่นั่งถึงจะคุ้ม</p></div></div>`;
-      const upd = () => { const n = +$("#r").value; $("#n").textContent = n + " คน"; $("#t1").textContent = baht(n * price); const p = n * price - cost; $("#t2").textContent = (p < 0 ? "-" : "") + baht(Math.abs(p)); $("#t2").style.color = p < 0 ? "var(--bad)" : "var(--good)"; };
-      $("#r").oninput = upd; upd();
-      Dash.chart($("#cc"), {type: "doughnut", data: {labels: COSTS.map(c => c.item), datasets: [{data: COSTS.map(c => c.amount), backgroundColor: COSTS.map((_, i) => ["#22b5c8", "#7fe3ee", "#8E8E9E", "#C49A6C", "#D07F93", "#3b6e78"][i]), borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
-    }
-    if (tab === "tk") {
-      const b = taken.filter(s => s.flight_ticket === "ซื้อแล้ว").length;
-      el.innerHTML = `<div class="grid g3"><div class="glass kpi main card"><small>ซื้อตั๋วแล้ว</small><div class="num">${b} คน</div></div><div class="glass kpi card"><small>ยังไม่ซื้อ</small><div class="num">${taken.length - b} คน</div></div><div class="glass kpi card"><small>กฎของแคมป์</small><div style="margin-top:6px">ซื้อตั๋วหลังจ่ายครบเท่านั้น</div></div></div>
-      <div class="glass card"><h3>รายชื่อผู้เดินทาง</h3><div class="scroll"><table><tr><th>ที่นั่ง</th><th>ผู้เข้าร่วม</th><th>การจ่ายเงิน</th><th>ตั๋วเครื่องบิน</th></tr>${taken.map(s => `<tr><td>#${s.seat}</td><td>${s.participant}</td><td>${s.status}</td><td><span class="badge ${s.flight_ticket === "ซื้อแล้ว" ? "b-ok" : "b-warn"}">${s.flight_ticket}</span></td></tr>`).join("")}</table></div></div>`;
-    }
-  }
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], fmt = n => Math.round(n || 0).toLocaleString("th-TH");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const MTH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+const thDate = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return "-"; const [y, m, dd] = d.split("-").map(Number); return dd + " " + MTH[m - 1] + " " + String(y + 543).slice(2); };
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 1700); }
+async function copy(t) { try { await navigator.clipboard.writeText(t); } catch (e) {} toast("คัดลอกแล้ว"); }
+
+/* ---------- ข้อมูลสมมติทั้งหมด ---------- */
+const C = {yen: 0.235, ag: 10, early: 79000, regular: 89000, special: 72000, seats: 19, split: 60, items: [
+  {g: "var", label: "ที่พักและอาหาร 13 คืน", cur: "JPY", amount: 130000, ag: true}, {g: "var", label: "โค้ชญี่ปุ่นและสนามซ้อม", cur: "JPY", amount: 55000, ag: true},
+  {g: "var", label: "รถรับส่งตลอดทริป", cur: "JPY", amount: 22000, ag: true}, {g: "var", label: "ตั๋วชมเกมลีกอาชีพ", cur: "JPY", amount: 4500, ag: false},
+  {g: "var", label: "ชุดแข่ง 2 ชุด + กระเป๋า", cur: "THB", amount: 1900, ag: false}, {g: "var", label: "ประกันเดินทาง", cur: "THB", amount: 1250, ag: false},
+  {g: "fix", label: "ตั๋วเครื่องบินโค้ชไทย 2 คน", cur: "THB", amount: 46000, ag: false}, {g: "fix", label: "ที่พักและอาหารโค้ชไทย", cur: "JPY", amount: 180000, ag: false},
+  {g: "fix", label: "ค่าการตลาดและโฆษณา", cur: "THB", amount: 15000, ag: false}, {g: "fix", label: "สำรองเบ็ดเตล็ด", cur: "THB", amount: 12000, ag: false}]};
+const NICK = ["ต้นกล้า", "ภูมิ", "ไทม์", "เจได", "ปั้น", "ไอซ์", "ซันนี่", "ข้าวกล้อง", "ณภัทร", "ธีร์", "ออม", "เพชร", "โอ๊ต", "กัปตัน", "พีท", "ฟลุ๊ค", "ภู"];
+const NAME = ["ด.ช. กฤตภาส ใจดี", "ด.ช. ภูมิพัฒน์ แสงทอง", "ด.ช. ธนภัทร มั่นคง", "ด.ช. ปัณณวัฒน์ สุขใจ", "ด.ช. ปุณณวิช ทองดี", "ด.ช. อิทธิพล รุ่งเรือง", "ด.ช. สรวิศ ศรีสุข", "ด.ช. ณัฐกิตติ์ บุญมา", "ด.ช. ณภัทร พูนผล", "ด.ช. ธีรภัทร์ วงศ์ดี", "ด.ญ. ออมสิน ใจงาม", "ด.ช. เพชรกล้า เจริญสุข", "ด.ช. ภัทรพล ศรีวงศ์", "ด.ช. กันตภณ ทองคำ", "ด.ช. พีรวิชญ์ แก้วใส", "ด.ช. ฟ้าใส มีสุข", "ด.ช. ภูริ นาคทอง"];
+const POSN = ["กองหน้า", "กองกลาง", "กองหลัง", "ผู้รักษาประตู", "กองกลาง", "กองหน้า", "กองหลัง", "กองกลาง"];
+const TEAM = ["อะคาเดมีเยาวชน ฝั่งธน", "ทีมโรงเรียนสาธิต (สมมติ)", "สโมสรเยาวชน นนทบุรี", "ฟุตบอลคลับ บางนา", "ทีมโรงเรียนนานาชาติ (สมมติ)", "อะคาเดมี รังสิต"];
+const SZ = ["S", "M", "M", "L", "S", "M", "L", "XL", "M", "S", "S", "M", "L", "M", "XS", "M", "S"];
+const HEALTH = [{}, {foodAvoid: "เนื้อวัว"}, {}, {allergy: "กุ้ง"}, {}, {}, {disease: "หอบหืด (มียาพ่น)"}, {}, {}, {diet: "ไม่ทานเผ็ด"}, {}, {}, {allergy: "ถั่วลิสง"}, {}, {}, {}, {}];
+const ST = ["full", "full", "part", "full", "part", "full", "wait", "part", "full", "full", "wait", "full", "part", "part", "wait", "cx", "full"];
+const PT = ["early", "early", "early", "special", "early", "early", "regular", "early", "early", "special", "regular", "early", "regular", "early", "regular", "early", "regular"];
+const S = {stu: [], pay: [], exp: [], tr: [{date: "2026-12-05", from: "a", amount: 40000, note: "สำรองจ่ายค่าตั๋วเด็ก"}]};
+NAME.forEach((n, i) => {
+  const price = C[PT[i]], st = ST[i], id = "s" + i;
+  const dob = (2012 + (i % 4)) + "-" + String((i * 5) % 12 + 1).padStart(2, "0") + "-" + String((i * 7) % 27 + 1).padStart(2, "0");
+  const mode = i % 4 === 3 ? "self" : i === 14 ? "x" : "team", fst = mode === "team" ? (i % 3 === 0 ? "todo" : i % 3 === 1 ? "booked" : "paid") : mode === "self" ? (i % 2 ? "sent" : "booked") : "todo";
+  S.stu.push({id, name: n, nick: NICK[i], ptype: PT[i], price, status: st === "cx" ? "cancelled" : "active", created: i, phone: "08x-xxx-" + String(1000 + i * 37).slice(-4),
+    profile: i === 15 || i === 11 ? null : {dob, position: POSN[i % POSN.length], team: TEAM[i % TEAM.length], years: (3 + i % 5) + " ปี", freq: (2 + i % 3) + " ครั้ง/สัปดาห์", dream: ["นักเตะทีมชาติ", "เล่นลีกญี่ปุ่น", "โค้ชฟุตบอล"][i % 3], trial: i % 3 === 0 ? "ประสงค์คัดตัว" : "ไม่ประสงค์", height: 140 + i * 2, weight: 35 + i, blood: ["A", "B", "O", "AB"][i % 4], passExp: i === 4 ? "2027-06-30" : i === 9 ? "" : "2029-0" + (1 + i % 8) + "-15", parent: "ผู้ปกครองของ" + NICK[i], line: "@parent" + (i + 1), ...HEALTH[i]},
+    flight: {mode, status: fst, pnr: fst !== "todo" && mode === "team" ? ("K" + (7 + i) + "X" + String.fromCharCode(65 + i) + "Q") : "", fare: mode === "team" ? (i % 5 === 0 ? 0 : 18900 + (i % 3) * 600) : 0, fee: mode === "team" ? 500 : 0, paid: mode === "team" && fst === "paid" ? 19400 + (i % 3) * 600 : 0},
+    kit: i === 11 ? {} : {screen: ["KLA", "POOM", "TIME", "JEDI", "PUN", "ICE", "SUNNY", "KAOKLONG", "NAPAT", "TEE", "AOM", "PETCH", "OAT", "CAPTAIN", "PETE", "FLUKE", "PHU"][i], n1: String([10, 7, 9, 10, 8, 11, 4, 6, 7, 5, 13, 9, 3, 1, 17, 14, 19][i]), n2: String([11, 17, 19, 20, 18, 22, 14, 16, 21, 15, 23, 29, 2, 12, 27, 24, 9][i]), number: i < 6 ? String([10, 7, 9, 20, 8, 11][i]) : "", shirt: SZ[i], pants: SZ[i]}});
+  const paid = st === "full" ? price : st === "part" ? [30000, 40000, 20000, 45000][i % 4] : 0;
+  if (paid) { const dep = Math.min(paid, 20000); S.pay.push({id: "p" + i + "a", sid: id, date: "2026-1" + (i % 2) + "-" + String(3 + i).padStart(2, "0"), amount: dep, kind: "มัดจำ", acct: "a"}); if (paid > dep) S.pay.push({id: "p" + i + "b", sid: id, date: "2026-12-" + String(1 + (i % 10)).padStart(2, "0"), amount: paid - dep, kind: st === "full" ? "จ่ายส่วนที่เหลือ" : "งวด 2", acct: i % 5 === 0 ? "b" : "a"}); }
 });
-Promise.all([loadSheet("camp_seats"), loadSheet("camp_costs")]).then(([a, b]) => { SEATS = a.rows; COSTS = b.rows; Dash.status(a.live && b.live); Dash.render(); });
+S.exp.push({id: "e1", date: "2026-11-20", item: "มัดจำที่พักญี่ปุ่น", cat: "ที่พัก", amount: 120000, paidBy: "a"}, {id: "e2", date: "2026-12-02", item: "ค่าโฆษณาเพจ", cat: "การตลาด", amount: 8000, paidBy: "b"}, {id: "e3", date: "2026-12-08", item: "สั่งผลิตชุดแข่ง (มัดจำ)", cat: "ชุด", amount: 15000, paidBy: "a"});
+
+/* ---------- คำนวณ ---------- */
+const th = i => i.cur === "JPY" ? i.amount * C.yen : +i.amount;
+function calc() {
+  const varItems = C.items.filter(i => i.g === "var"), agBase = varItems.filter(i => i.ag).reduce((a, i) => a + th(i), 0);
+  const ag = agBase * C.ag / 100, v = varItems.reduce((a, i) => a + th(i), 0) + ag, f = C.items.filter(i => i.g === "fix").reduce((a, i) => a + th(i), 0);
+  const rows = S.stu.map(s => { const paid = S.pay.filter(p => p.sid === s.id).reduce((a, p) => a + p.amount, 0), cx = s.status === "cancelled"; const st = cx ? "cx" : paid >= s.price ? "full" : paid > 0 ? "part" : "wait"; return {...s, paid, rem: cx ? 0 : Math.max(0, s.price - paid), st}; });
+  const live = rows.filter(r => r.st !== "cx"), n = live.length, rev = live.reduce((a, r) => a + r.price, 0), recv = rows.reduce((a, r) => a + r.paid, 0), owe = live.reduce((a, r) => a + r.rem, 0);
+  const avg = n ? rev / n : C.early, teamN = live.filter(r => r.flight.mode === "team").length, fph = n ? teamN * 500 / n : 500, feeRev = teamN * 500;
+  const prof = k => k * avg - k * v - f + k * fph, per = avg - v + fph, be = per > 0 ? Math.ceil(f / per) : Infinity;
+  const spent = S.exp.reduce((a, e) => a + e.amount, 0);
+  return {v, f, ag, rows, live, n, rev, recv, owe, avg, fph, feeRev, prof, be, spent};
+}
+
+/* ---------- แท็บ ---------- */
+const VIEWS = [["overview", "ภาพรวม"], ["students", "ผู้สมัครและการจ่าย"], ["profiles", "ประวัติผู้สมัคร"], ["flights", "ตั๋วเครื่องบิน"], ["kit", "ชุดและเบอร์"], ["money", "การเงิน"], ["costs", "ต้นทุนและค่าใช้จ่าย"]];
+let view = (location.hash || "#overview").slice(1); if (!VIEWS.some(v => v[0] === view)) view = "overview";
+$("#nav").innerHTML = VIEWS.map(([k, l]) => `<a data-nv="${k}">${l}</a>`).join("");
+$$("[data-nv]").forEach(a => a.onclick = () => { view = a.dataset.nv; history.replaceState(null, "", "#" + view); render(); scrollTo({top: 0}); });
+
+function renderOverview(K) {
+  const seats = +C.seats || 19, live = K.live;
+  $("#seatTitle").textContent = `สมัครแล้ว ${live.length} จาก ${seats} ที่`;
+  let h = ""; for (let i = 0; i < seats; i++) { const r = live[i]; if (!r) { h += `<div class="seat"><b>${i + 1}</b></div>`; continue; } const pct = r.price ? Math.min(100, r.paid / r.price * 100) : 0; h += `<div class="seat ${r.st}" title="${esc(r.name)}"><i style="height:${pct}%"></i><b>${esc(r.nick)}</b></div>`; }
+  if (isFinite(K.be) && K.be <= seats) h += `<div class="be" style="left:calc(${K.be}/${seats}*100% - 1px)"><span>คุ้มทุน ${K.be} คน</span></div>`;
+  $("#seats").innerHTML = h;
+  const left = isFinite(K.be) ? Math.max(0, K.be - live.length) : null, pn = K.prof(live.length);
+  $("#kpis").innerHTML = [["รับเงินแล้ว", fmt(K.recv) + " ฿", `จากยอดขาย ${fmt(K.rev)} ฿`], ["ยังค้างรับ", fmt(K.owe) + " ฿", `${live.filter(r => r.st !== "full").length} คนยังจ่ายไม่ครบ`],
+    ["จุดคุ้มทุน", isFinite(K.be) ? K.be + " คน" : "ไม่คุ้มทุน", left === null ? "ราคาต่ำกว่าต้นทุนต่อคน" : left ? `ขาดอีก ${left} คน` : "ผ่านจุดคุ้มทุนแล้ว"],
+    ["กำไรถ้าปิดรับที่ " + live.length + " คน", `<span style="color:${pn < 0 ? "var(--bad)" : "var(--good)"}">${fmt(pn)} ฿</span>`, `รวมกำไรค่าจองตั๋ว ${fmt(K.feeRev)} ฿ · ต้นทุน ${fmt(K.v)} ฿/คน + คงที่ ${fmt(K.f)} ฿`]]
+    .map(([a, b, c]) => `<div class="kpi"><small>${a}</small><strong class="num">${b}</strong><em>${c}</em></div>`).join("");
+  const sp = +C.split || 0, ns = [...new Set([live.length, 8, 10, 12, 15, 17, seats].filter(x => x > 0 && x <= seats))].sort((a, b) => a - b);
+  $("#scen").innerHTML = `<tr><th>จำนวนเด็ก</th><th class="r">กำไรสุทธิ</th><th class="r">%</th><th class="r">หุ้นส่วน A ${sp}%</th><th class="r">หุ้นส่วน B ${100 - sp}%</th></tr>` + ns.map(k => { const p = K.prof(k), r = k * K.avg; return `<tr class="${k === live.length ? "hl" : ""}"><td>${k} คน${k === live.length ? " (ตอนนี้)" : ""}</td><td class="r num" style="color:${p < 0 ? "var(--bad)" : "inherit"}">${fmt(p)}</td><td class="r num">${r ? (p / r * 100).toFixed(1) : 0}%</td><td class="r num">${p > 0 ? fmt(p * sp / 100) : "-"}</td><td class="r num">${p > 0 ? fmt(p * (100 - sp) / 100) : "-"}</td></tr>`; }).join("");
+  $("#scenNote").textContent = `คิดที่ราคาเฉลี่ยของคนที่สมัครแล้ว ${fmt(K.avg)} บาท · บวกค่าจองตั๋วเฉลี่ย ${fmt(K.fph)} บาท/คน · เยน ${C.yen} · ค่าเอเจนซี ${C.ag}%`;
+  const rec = [...S.pay].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  $("#recent").innerHTML = rec.length ? `<table>${rec.map(p => { const s = S.stu.find(x => x.id === p.sid); return `<tr><td class="num">${thDate(p.date)}</td><td>${esc(s ? s.nick + " · " + s.name : "-")}<div class="note">${esc(p.kind)}</div></td><td class="r num">${fmt(p.amount)}</td></tr>`; }).join("")}</table>` : `<p class="note">ยังไม่มีเงินเข้า</p>`;
+}
+const STL = {full: ["จ่ายครบ", "p-full"], part: ["จ่ายบางส่วน", "p-part"], wait: ["รอมัดจำ", "p-wait"], cx: ["ยกเลิก", "p-cx"]};
+let filt = "all", openId = null;
+function renderStudents(K) {
+  const cnt = k => k === "all" ? K.rows.length : K.rows.filter(r => r.st === k).length;
+  $("#chips").innerHTML = [["all", "ทั้งหมด"], ["wait", "รอมัดจำ"], ["part", "จ่ายบางส่วน"], ["full", "จ่ายครบ"], ["cx", "ยกเลิก"]].map(([k, l]) => `<button class="chip ${filt === k ? "on" : ""}" data-f="${k}">${l} ${cnt(k)}</button>`).join("");
+  const q = $("#q").value.trim().toLowerCase(), fp = $("#fp").value;
+  const rows = K.rows.filter(r => (filt === "all" || r.st === filt) && (!fp || r.ptype === fp) && (!q || (r.name + " " + r.nick).toLowerCase().includes(q)));
+  let h = `<thead><tr><th>#</th><th>ชื่อ</th><th>สถานะ</th><th class="r">ราคา</th><th class="r">จ่ายแล้ว</th><th class="r">คงเหลือ</th><th></th></tr></thead>`;
+  if (!rows.length) h += `<tr><td colspan="7" class="note">ไม่มีรายชื่อตรงกับตัวกรอง</td></tr>`;
+  rows.forEach((r, i) => { const [l, c] = STL[r.st], pct = r.price ? Math.min(100, r.paid / r.price * 100) : 0;
+    h += `<tr><td>${i + 1}</td><td><b>${esc(r.name)}</b> <span class="note">(${esc(r.nick)})</span><div class="note">${esc(r.phone)} · ${({early: "Early Bird", regular: "ราคาปกติ", special: "ราคาพิเศษ"})[r.ptype]}</div></td><td><span class="pill ${c}">${l}</span><div class="bar"><i style="width:${pct}%"></i></div></td><td class="r num">${fmt(r.price)}</td><td class="r num">${fmt(r.paid)}</td><td class="r num">${fmt(r.rem)}</td><td class="r" style="white-space:nowrap">${r.st !== "cx" ? `<button class="sm yel" data-pay="${r.id}">รับเงิน</button> ` : ""}<button class="sm" data-open="${r.id}">ประวัติ</button></td></tr>`;
+    if (openId === r.id) { const ps = S.pay.filter(p => p.sid === r.id).sort((a, b) => a.date.localeCompare(b.date)); h += `<tr><td colspan="7"><div class="note">${ps.length ? ps.map(p => `${thDate(p.date)} · ${esc(p.kind)} · <b class="num">${fmt(p.amount)} ฿</b> · เข้าบัญชี ${p.acct.toUpperCase()}`).join("<br>") : "ยังไม่มีการจ่าย"}</div></td></tr>`; } });
+  $("#stuT").innerHTML = h;
+}
+const none = v => !v || /^(ไม่มี|-)$/.test(String(v).trim());
+const ageAt = (dob, at) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(dob || "")) return null; const [a, b, c] = dob.split("-").map(Number), [x, y, z] = at.split("-").map(Number); return x - a - ((y < b || (y === b && z < c)) ? 1 : 0); };
+let prPos = "all";
+function renderProfiles() {
+  const L = S.stu.filter(s => s.status !== "cancelled").map((s, i) => ({s, i: i + 1, p: s.profile || {}, age: ageAt((s.profile || {}).dob, "2027-04-20")}));
+  const ages = L.map(r => r.age).filter(a => a !== null), avg = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : "-";
+  const care = L.filter(r => !none(r.p.disease) || !none(r.p.foodAvoid) || !none(r.p.allergy) || !none(r.p.diet)).length, noForm = L.filter(r => !r.s.profile).length;
+  const trial = L.filter(r => r.p.trial === "ประสงค์คัดตัว").length, passBad = L.filter(r => r.s.profile && !(r.p.passExp >= "2027-10-20")).length;
+  $("#prK").innerHTML = [["อายุตอนไปแคมป์", ages.length ? `${Math.min(...ages)}–${Math.max(...ages)} ปี` : "-", `เฉลี่ย ${avg} ปี`], ["อยากคัดตัวเข้าโรงเรียนกีฬา", trial + " คน", `จาก ${L.length} คน`], ["เรื่องสุขภาพ/อาหาร", care + " คน", "ต้องแจ้งทีมญี่ปุ่น"], ["พาสปอร์ตต้องตาม", passBad + " คน", noForm ? `ยังไม่กรอกใบสมัคร ${noForm} คน` : "ต้องหมดอายุหลังเดินทาง 6 เดือน"]].map(([a, b, c]) => `<div class="kpi"><small>${a}</small><strong class="num">${b}</strong><em>${c}</em></div>`).join("");
+  const POS = ["กองหน้า", "กองกลาง", "กองหลัง", "ผู้รักษาประตู"];
+  $("#prChips").innerHTML = `<button class="chip ${prPos === "all" ? "on" : ""}" data-pp="all">ทั้งหมด ${L.length}</button>` + POS.map(p => `<button class="chip ${prPos === p ? "on" : ""}" data-pp="${p}">${p} ${L.filter(r => r.p.position === p).length}</button>`).join("");
+  const q = $("#prQ").value.trim().toLowerCase(), so = $("#prSort").value;
+  let rows = L.filter(r => (prPos === "all" || r.p.position === prPos) && (!q || [r.s.name, r.s.nick, r.p.team].join(" ").toLowerCase().includes(q)));
+  if (so !== "c") rows.sort((a, b) => ((a.p.dob || "9") < (b.p.dob || "9") ? 1 : -1) * (so === "a" ? 1 : -1));
+  const dl = pairs => `<dl>${pairs.filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "").map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const tag = (t, c) => `<span class="pill ${c}">${t}</span>`;
+  const open = new Set($$("#prList details[open]").map(d => d.dataset.id));
+  $("#prList").innerHTML = rows.length ? `<div class="prhead"><span>#</span><span>ชื่อ</span><span>อายุ</span><span>ตำแหน่ง</span><span>ทีม / โรงเรียน</span><span>ต้องดูแล</span><span></span></div>` + rows.map(r => { const p = r.p, s = r.s;
+    const health = [["โรคประจำตัว", p.disease], ["ไม่ทาน", p.foodAvoid], ["แพ้อาหาร", p.allergy], ["อาหารอื่นๆ", p.diet]].filter(([, v]) => !none(v));
+    const passOk = p.passExp >= "2027-10-20";
+    const tags = !s.profile ? tag("ยังไม่กรอกใบสมัคร", "p-wait") : [...health.map(([k, v]) => tag(esc(k + ": " + v), "p-part")), ...(passOk ? [] : [tag(p.passExp ? "พาสปอร์ตใกล้หมด" : "ยังไม่มีพาสปอร์ต", "p-cx")])].join("") || tag("เรียบร้อย", "p-full");
+    const sum = `<summary><span>${r.i}</span><span><b>${esc(s.nick)}</b><small>${esc(s.name)}</small></span><span>${r.age !== null ? `<b>${r.age}</b> <small style="display:inline">ปี</small>` : "-"}</span><span class="cell">${esc(p.position || "-")}</span><span class="cell">${esc(p.team || "-")}</span><span class="tags">${tags}</span><span class="chev">›</span></summary>`;
+    const body = !s.profile ? `<p class="note" style="padding:4px 16px 14px">ยังไม่กรอกใบสมัคร ส่งลิงก์ใบสมัครให้ผู้ปกครอง</p>` : `<div class="pbody"><div><h4>ฟุตบอล</h4>${dl([["ตำแหน่ง", esc(p.position)], ["ทีม / โรงเรียน", esc(p.team)], ["เล่นมา", esc(p.years)], ["ซ้อม", esc(p.freq)], ["ความฝัน", esc(p.dream)], ["คัดตัว", esc(p.trial)]])}</div>
+      <div><h4>ร่างกายและสุขภาพ</h4>${dl([["วันเกิด", thDate(p.dob)], ["สูง / หนัก", `${p.height} ซม. · ${p.weight} กก. · BMI ${(p.weight / ((p.height / 100) ** 2)).toFixed(1)}`], ["กรุ๊ปเลือด", p.blood], ...(health.length ? health.map(([k, v]) => [k, `<span class="flag">${esc(v)}</span>`]) : [["สุขภาพ/อาหาร", "ไม่มีข้อจำกัด"]])])}<h4>เอกสารเดินทาง</h4>${dl([["พาสปอร์ตหมดอายุ", p.passExp ? (passOk ? thDate(p.passExp) : `<span class="flag">${thDate(p.passExp)} · ไม่ถึง 6 เดือนหลังเดินทาง</span>`) : `<span class="flag">ยังไม่มีข้อมูล · ต้องตาม</span>`]])}</div>
+      <div><h4>ผู้ปกครอง</h4>${dl([["ชื่อ", esc(p.parent)], ["โทร", esc(s.phone)], ["LINE", esc(p.line)]])}</div></div>`;
+    return `<details class="pr" data-id="${s.id}" ${open.has(s.id) ? "open" : ""}>${sum}${body}</details>`; }).join("") : `<p class="note">ไม่มีรายชื่อตรงกับตัวกรอง</p>`;
+}
+const FMODE = {team: "ทีมงานจองให้", self: "จองเอง", x: "ยังไม่ระบุ"};
+const FST = {team: {todo: ["ยังไม่จอง", "p-wait"], booked: ["จองแล้ว รอเก็บเงิน", "p-part"], paid: ["จองแล้ว รับเงินแล้ว", "p-full"]}, self: {booked: ["จองแล้ว", "p-part"], sent: ["ได้หลักฐานแล้ว", "p-full"]}, x: {todo: ["ยังไม่ระบุ", "p-cx"]}};
+let fFilt = "all";
+function renderFlights() {
+  const L = S.stu.filter(s => s.status !== "cancelled").map(s => ({s, f: s.flight, due: s.flight.mode === "team" ? (+s.flight.fare ? s.flight.fare + s.flight.fee : 0) : 0}));
+  const team = L.filter(r => r.f.mode === "team"), self = L.filter(r => r.f.mode === "self"), unk = L.filter(r => r.f.mode === "x");
+  const owe = team.reduce((a, r) => a + Math.max(0, r.due - r.f.paid), 0), noFare = team.filter(r => !r.f.fare).length;
+  $("#fK").innerHTML = [["ทีมงานจองให้", team.length + " คน", `จองแล้ว ${team.filter(r => r.f.status !== "todo").length} · ยังไม่จอง ${team.filter(r => r.f.status === "todo").length}`], ["จองเอง", self.length + " คน", `ได้หลักฐานแล้ว ${self.filter(r => r.f.status === "sent").length}`], ["ยังไม่ระบุ", unk.length + " คน", "ยังไม่กรอกใบสมัคร"], ["ค่าตั๋วค้างเก็บ", fmt(owe) + " ฿", noFare ? `${noFare} คนยังไม่ใส่ราคาตั๋ว` : "ครบทุกคน"]].map(([a, b, c]) => `<div class="kpi"><small>${a}</small><strong class="num">${b}</strong><em>${c}</em></div>`).join("");
+  const ch = [["all", "ทั้งหมด", L.length], ["team", "ทีมงานจองให้", team.length], ["todo", "ยังไม่จอง", team.filter(r => r.f.status === "todo").length], ["self", "จองเอง", self.length], ["x", "ยังไม่ระบุ", unk.length]];
+  $("#fChips").innerHTML = ch.map(([k, l, n]) => `<button class="chip ${fFilt === k ? "on" : ""}" data-ff="${k}">${l} ${n}</button>`).join("");
+  const rows = L.filter(r => fFilt === "all" || (fFilt === "todo" ? r.f.mode === "team" && r.f.status === "todo" : r.f.mode === fFilt));
+  let h = `<thead><tr><th>ชื่อ</th><th>วิธีจอง</th><th>สถานะ</th><th>รหัสจอง</th><th class="r">ค่าตั๋ว+บริการ</th><th class="r">เก็บแล้ว</th></tr></thead>`;
+  for (const r of rows) { const opts = Object.entries(FST[r.f.mode]).map(([k, [l]]) => `<option value="${k}" ${k === r.f.status ? "selected" : ""}>${l}</option>`).join("");
+    h += `<tr><td><b>${esc(r.s.nick)}</b><div class="note">${esc(r.s.name)}</div></td><td>${FMODE[r.f.mode]}</td><td>${r.f.mode === "x" ? `<span class="pill p-cx">ยังไม่ระบุ</span>` : `<select data-fst="${r.s.id}" style="min-height:36px;padding:4px 8px;font-size:14px">${opts}</select>`}</td><td class="num">${esc(r.f.pnr || "-")}</td><td class="r num">${r.f.mode === "team" ? (r.f.fare ? fmt(r.due) : `<span class="note">รอราคา</span>`) : "-"}</td><td class="r num">${r.f.mode === "team" ? `<span class="${r.due && r.f.paid < r.due ? "bad" : ""}">${fmt(r.f.paid)}</span>` : "-"}</td></tr>`; }
+  $("#fT").innerHTML = h;
+}
+const SIZES = ["XS", "S", "M", "L", "XL", "2XL"];
+function kitRows() { const used = new Set(), out = [], L = S.stu.filter(s => s.status !== "cancelled"); L.forEach(s => { if (s.kit.number) used.add(s.kit.number); });
+  for (const s of L) { const k = s.kit, ch = [k.n1, k.n2].filter(Boolean); let num = k.number || "", sug = false; if (!num) { num = ch.find(n => !used.has(n)) || ""; if (num) { used.add(num); sug = true; } } out.push({s, k, ch, num, sug}); } return out; }
+function renderKit() { const R = kitRows();
+  let h = `<thead><tr><th>ชื่อ</th><th>ชื่อสกรีน</th><th>เบอร์ที่เลือก</th><th>เบอร์ที่ได้</th><th>เสื้อ</th><th>กางเกง</th></tr></thead>`;
+  for (const r of R) h += `<tr><td><b>${esc(r.s.nick)}</b><div class="note">${esc(r.s.name)}</div></td><td>${esc(r.k.screen || "-")}</td><td class="num">${r.ch.length ? esc(r.ch.join(" · ")) : "-"}</td><td class="num">${r.num ? `<b>#${esc(r.num)}</b>${r.sug ? ` <span class="note">แนะนำ</span>` : ""}` : (r.ch.length ? `<span class="bad">ชนทุกเบอร์</span>` : `<span class="note">ยังไม่กรอกใบสมัคร</span>`)}</td><td>${esc(r.k.shirt || "-")}</td><td>${esc(r.k.pants || "-")}</td></tr>`;
+  $("#kT").innerHTML = h;
+  const tally = f => { const c = {}; R.forEach(r => { const v = r.k[f]; if (v) c[v] = (c[v] || 0) + 1; }); return Object.entries(c).sort((a, b) => SIZES.indexOf(a[0]) - SIZES.indexOf(b[0])); };
+  const tb = (t, f) => `<h3>${t}</h3><table>${tally(f).map(([z, n]) => `<tr><td>${z}</td><td class="r num">${n} ตัว</td></tr>`).join("")}</table>`;
+  const miss = R.filter(r => !r.k.shirt).length;
+  $("#kSum").innerHTML = tb("เสื้อ", "shirt") + tb("กางเกง", "pants") + (miss ? `<p class="note">ยังไม่มีไซส์ ${miss} คน</p>` : "") + (R.some(r => r.sug) ? `<p class="note">มีเบอร์ที่ยังเป็น "แนะนำ" ยังไม่ได้ยืนยัน</p>` : "");
+}
+const ACC = {a: "บัญชี A", b: "บัญชี B"}; let mFilt = "all";
+function ledger() { const L = [], sn = id => (S.stu.find(x => x.id === id) || {}).nick || "-";
+  for (const p of S.pay) L.push({date: p.date, item: `ค่าสมัคร ${sn(p.sid)} · ${p.kind}`, acct: p.acct, inn: p.amount, out: 0, grp: "fee"});
+  for (const s of S.stu) { const f = s.flight; if (f.mode !== "team" || s.status === "cancelled") continue; if (f.paid) L.push({date: "2026-12-06", item: `ค่าตั๋ว+ค่าจอง ${s.nick}`, acct: "b", inn: f.paid, out: 0, grp: "tk"}); if (f.fare && f.status !== "todo") L.push({date: "2026-12-04", item: `จ่ายค่าตั๋วสายการบิน ${s.nick}`, acct: "b", inn: 0, out: f.fare, grp: "tk"}); }
+  for (const t of S.tr) { const to = t.from === "a" ? "b" : "a"; L.push({date: t.date, item: `โอนจาก${ACC[t.from]}ไป${ACC[to]}`, acct: t.from, inn: 0, out: t.amount, grp: "tr"}); L.push({date: t.date, item: `รับโอนจาก${ACC[t.from]}`, acct: to, inn: t.amount, out: 0, grp: "tr"}); }
+  for (const e of S.exp) L.push({date: e.date, item: e.item, acct: e.paidBy, inn: 0, out: e.amount, grp: "exp"});
+  return L.sort((a, b) => b.date.localeCompare(a.date)); }
+function renderMoney(K) { const L = ledger(), sum = (a, k, g) => L.filter(x => x.acct === a && (!g || g(x))).reduce((t, x) => t + x[k], 0);
+  const box = (a, title, sub, rows) => { const bal = sum(a, "inn") - sum(a, "out"); return `<div class="ab ${a}"><h2>${title}</h2><div class="note">${sub}</div><small class="note">คงเหลือในบัญชี (ของแคมป์)</small><div class="bal num">${fmt(bal)} ฿</div><table>${rows.map(([l, v, c]) => `<tr><td>${l}</td><td class="r num ${c}">${v}</td></tr>`).join("")}</table></div>`; };
+  $("#mAcc").innerHTML = box("a", "บัญชี A", "รับค่าสมัครแคมป์", [["รับค่าสมัคร", "+" + fmt(sum("a", "inn", x => x.grp === "fee")), "in"], ["จ่ายค่าใช้จ่ายแคมป์", "−" + fmt(sum("a", "out", x => x.grp === "exp")), "out"], ["โอนไปบัญชี B", "−" + fmt(sum("a", "out", x => x.grp === "tr")), "out"]])
+    + box("b", "บัญชี B", "รับค่าตั๋วเด็ก + ค่าจอง 500 บาท", [["รับค่าตั๋ว+ค่าจองจากผู้ปกครอง", "+" + fmt(sum("b", "inn", x => x.grp === "tk")), "in"], ["จ่ายค่าตั๋วให้สายการบิน", "−" + fmt(sum("b", "out", x => x.grp === "tk")), "out"], ["ค่าสมัครที่โอนเข้าบัญชีนี้", "+" + fmt(sum("b", "inn", x => x.grp === "fee")), "in"], ["รับโอนจากบัญชี A", "+" + fmt(sum("b", "inn", x => x.grp === "tr")), "in"], ["จ่ายค่าใช้จ่ายแคมป์", "−" + fmt(sum("b", "out", x => x.grp === "exp")), "out"]]);
+  const tkOwe = S.stu.filter(s => s.status !== "cancelled" && s.flight.mode === "team" && s.flight.fare).reduce((a, s) => a + Math.max(0, s.flight.fare + s.flight.fee - s.flight.paid), 0);
+  const cash = L.reduce((t, x) => t + x.inn - x.out, 0);
+  $("#mK").innerHTML = [["เงินแคมป์รวม 2 บัญชี", fmt(cash) + " ฿", "หลังหักค่าใช้จ่ายที่จ่ายไปแล้ว"], ["ค่าใช้จ่ายแคมป์จ่ายแล้ว", fmt(K.spent) + " ฿", "จากงบ " + fmt(K.f + K.v * K.n) + " ฿"], ["ค่าสมัครค้างรับ", fmt(K.owe) + " ฿", "เข้าบัญชี A"], ["ค่าตั๋วค้างรับ", fmt(tkOwe) + " ฿", "เข้าบัญชี B"]].map(([a, b, c]) => `<div class="kpi"><small>${a}</small><strong class="num">${b}</strong><em>${c}</em></div>`).join("");
+  $("#mChips").innerHTML = [["all", "ทั้งหมด"], ["a", "บัญชี A"], ["b", "บัญชี B"]].map(([k, l]) => `<button class="chip ${mFilt === k ? "on" : ""}" data-mf="${k}">${l}</button>`).join("");
+  const rows = L.filter(x => mFilt === "all" || x.acct === mFilt);
+  $("#mT").innerHTML = `<thead><tr><th>วันที่</th><th>รายการ</th><th>บัญชี</th><th class="r">เข้า</th><th class="r">ออก</th></tr></thead>` + rows.map(x => `<tr><td class="num">${thDate(x.date)}</td><td>${esc(x.item)}</td><td>${ACC[x.acct]}</td><td class="r num in">${x.inn ? "+" + fmt(x.inn) : ""}</td><td class="r num out">${x.out ? "−" + fmt(x.out) : ""}</td></tr>`).join(""); }
+function renderCosts(K) {
+  const bind = (id, k) => { const e = $(id); if (document.activeElement !== e) e.value = C[k]; e.oninput = () => { C[k] = +e.value || 0; render(); }; };
+  bind("#cYen", "yen"); bind("#cAg", "ag"); bind("#cEarly", "early"); bind("#cReg", "regular"); bind("#cSeats", "seats"); bind("#cSplit", "split");
+  const sec = (g, t) => `<tr><th colspan="4" style="color:var(--ink);font-weight:600;padding-top:14px">${t}</th></tr>` + C.items.map((it, i) => it.g !== g ? "" : `<tr><td>${esc(it.label)}</td><td style="width:70px">${it.cur}</td><td style="width:130px"><input type="number" data-it="${i}" value="${it.amount}" style="min-height:36px;padding:4px 8px"></td><td style="width:70px;text-align:center">${g === "var" ? `<input type="checkbox" data-ag="${i}" ${it.ag ? "checked" : ""} style="width:18px;min-height:18px">` : ""}</td></tr>`).join("");
+  if (!$("#itemT").contains(document.activeElement)) $("#itemT").innerHTML = `<tr><th>รายการ</th><th>สกุล</th><th>จำนวน</th><th>เอเจนซี</th></tr>` + sec("var", "ต้นทุนต่อเด็ก 1 คน") + sec("fix", "ต้นทุนคงที่ (ไม่ขึ้นกับจำนวนเด็ก)");
+  $$("[data-it]").forEach(e => e.oninput = () => { C.items[+e.dataset.it].amount = +e.value || 0; render(); });
+  $$("[data-ag]").forEach(e => e.onchange = () => { C.items[+e.dataset.ag].ag = e.checked; render(); });
+  const lines = [...C.items.filter(i => i.g === "var").map(i => [i.label, th(i)]), [`ค่าเอเจนซี ${C.ag}%`, K.ag]];
+  $("#costSum").innerHTML = `<table><tr><th>ต่อเด็ก 1 คน</th><th class="r">บาท</th></tr>${lines.map(([l, v]) => `<tr><td>${esc(l)}</td><td class="r num">${fmt(v)}</td></tr>`).join("")}<tr class="tot"><td>รวมต่อคน</td><td class="r num">${fmt(K.v)}</td></tr><tr class="tot"><td>ต้นทุนคงที่รวม</td><td class="r num">${fmt(K.f)}</td></tr><tr><td>กำไรต่อหัวที่ราคาเฉลี่ย</td><td class="r num">${fmt(K.avg - K.v + K.fph)}</td></tr><tr><td>จุดคุ้มทุน</td><td class="r num">${isFinite(K.be) ? K.be + " คน" : "-"}</td></tr></table>`;
+  const bud = K.f + K.v * K.n;
+  $("#expList").innerHTML = `<p class="note">จ่ายจริงแล้ว <b class="num">${fmt(K.spent)} ฿</b> จากงบประมาณ ${fmt(bud)} ฿ (ที่ ${K.n} คน)</p><table>${[...S.exp].sort((a, b) => b.date.localeCompare(a.date)).map(e => `<tr><td class="num">${thDate(e.date)}</td><td>${esc(e.item)}<div class="note">${esc(e.cat)} · ${ACC[e.paidBy]}</div></td><td class="r num">${fmt(e.amount)}</td></tr>`).join("")}</table>`;
+}
+
+/* ---------- ฟอร์ม (ทำงานในหน้านี้เท่านั้น รีเฟรชแล้วกลับเป็นข้อมูลเดิม) ---------- */
+let onOk = null;
+function openDlg(t, body, fn) { $("#dT").textContent = t; $("#dB").innerHTML = body; onOk = fn; $("#dlg").showModal(); }
+$("#dlg").addEventListener("close", () => { if ($("#dlg").returnValue === "ok" && onOk) { onOk(new FormData($("#frm"))); render(); } onOk = null; });
+const today = "2026-12-12", stuOpts = sel => S.stu.filter(s => s.status !== "cancelled").map(s => `<option value="${s.id}" ${s.id === sel ? "selected" : ""}>${esc(s.nick)} · ${esc(s.name)}</option>`).join("");
+function payDlg(sid) { openDlg("บันทึกเงินโอน", `<label>ผู้สมัคร<select name="sid">${stuOpts(sid)}</select></label><div class="row2"><label>วันที่<input name="date" type="date" value="${today}"></label><label>จำนวนเงิน<input name="amount" type="number" required></label></div><div class="row2"><label>ประเภท<select name="kind"><option>มัดจำ</option><option>งวด 2</option><option>จ่ายส่วนที่เหลือ</option></select></label><label>เข้าบัญชี<select name="acct"><option value="a">บัญชี A</option><option value="b">บัญชี B</option></select></label></div>`, d => { if (!+d.get("amount")) return; S.pay.push({id: "p" + Date.now(), sid: d.get("sid"), date: d.get("date"), amount: +d.get("amount"), kind: d.get("kind"), acct: d.get("acct")}); toast("บันทึกเงินโอนแล้ว"); }); }
+function addDlg() { openDlg("เพิ่มผู้สมัคร", `<label>ชื่อ-นามสกุล<input name="name" required></label><div class="row2"><label>ชื่อเล่น<input name="nick" required></label><label>ราคา<select name="ptype"><option value="early">Early Bird</option><option value="regular">ราคาปกติ</option><option value="special">ราคาพิเศษ</option></select></label></div>`, d => { if (!d.get("nick")) return; const id = "s" + Date.now(); S.stu.push({id, name: d.get("name"), nick: d.get("nick"), ptype: d.get("ptype"), price: C[d.get("ptype")], status: "active", created: S.stu.length, phone: "-", profile: null, flight: {mode: "x", status: "todo", pnr: "", fare: 0, fee: 0, paid: 0}, kit: {}}); toast("เพิ่มผู้สมัครแล้ว"); }); }
+function expDlg() { openDlg("ค่าใช้จ่ายที่จ่ายจริง", `<label>รายการ<input name="item" required></label><div class="row2"><label>วันที่<input name="date" type="date" value="${today}"></label><label>จำนวนเงิน<input name="amount" type="number" required></label></div><div class="row2"><label>หมวด<select name="cat"><option>ที่พัก</option><option>ชุด</option><option>การตลาด</option><option>อื่นๆ</option></select></label><label>จ่ายจาก<select name="paidBy"><option value="a">บัญชี A</option><option value="b">บัญชี B</option></select></label></div>`, d => { if (!+d.get("amount")) return; S.exp.push({id: "e" + Date.now(), item: d.get("item"), date: d.get("date"), amount: +d.get("amount"), cat: d.get("cat"), paidBy: d.get("paidBy")}); toast("บันทึกค่าใช้จ่ายแล้ว"); }); }
+document.addEventListener("click", e => { const t = e.target.closest("button"); if (!t) return; const K = calc();
+  if (t.dataset.act === "pay") payDlg(); if (t.dataset.act === "add") addDlg(); if (t.dataset.act === "exp") expDlg();
+  if (t.dataset.act === "line") copy(`สรุปค่าย Japan Football Camp (ตัวอย่าง)\nสมัครแล้ว ${K.n}/${C.seats} ที่ · คุ้มทุน ${K.be} คน\nรับเงินแล้ว ${fmt(K.recv)} บาท · ค้างรับ ${fmt(K.owe)} บาท\nยังจ่ายไม่ครบ: ${K.live.filter(r => r.st !== "full").map(r => r.nick).join(", ")}`);
+  if (t.dataset.act === "kit") copy(["รายการชุด (ตัวอย่าง)", ...kitRows().map((r, i) => `${i + 1}. ${r.k.screen || r.s.nick} #${r.num || "-"} เสื้อ ${r.k.shirt || "-"} กางเกง ${r.k.pants || "-"}`)].join("\n"));
+  if (t.dataset.pay) payDlg(t.dataset.pay); if (t.dataset.open) { openId = openId === t.dataset.open ? null : t.dataset.open; render(); }
+  if (t.dataset.f) { filt = t.dataset.f; render(); } if (t.dataset.pp) { prPos = t.dataset.pp; render(); } if (t.dataset.ff) { fFilt = t.dataset.ff; render(); } if (t.dataset.mf) { mFilt = t.dataset.mf; render(); } });
+document.addEventListener("change", e => { if (e.target.dataset.fst) { const s = S.stu.find(x => x.id === e.target.dataset.fst); s.flight.status = e.target.value; if (e.target.value === "paid" && s.flight.fare) s.flight.paid = s.flight.fare + s.flight.fee; toast("อัปเดตสถานะตั๋วแล้ว"); render(); } });
+["#q", "#prQ"].forEach(id => $(id).addEventListener("input", () => render())); ["#fp", "#prSort"].forEach(id => $(id).addEventListener("change", () => render()));
+
+function render() { const K = calc();
+  $$("[data-nv]").forEach(a => a.classList.toggle("on", a.dataset.nv === view)); $$("section[data-v]").forEach(s => s.hidden = s.dataset.v !== view);
+  renderOverview(K); renderStudents(K); renderProfiles(); renderFlights(); renderKit(); renderMoney(K); if (view === "costs") renderCosts(K); }
+render();
 </script></body></html>
