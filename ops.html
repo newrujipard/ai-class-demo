@@ -58,6 +58,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;text-
   <a class="home" href="./index.html">← กลับหน้าแรก</a>
   <div class="brand"><div class="logo">ST</div><div><b>Sign Studio</b><small>ติดตามงานและลูกค้า</small></div></div>
   <div id="tabs"></div>
+  <a class="tab" href="docs.html" style="text-decoration:none"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>เอกสาร</a>
   <p class="sidefoot">ตัวอย่างงานจาก NEW TR Systems · ระบบจริงดึงข้อมูลจาก LINE OA, Facebook และชีตสรุปยอด · ข้อมูลในหน้านี้สมมติทั้งหมด</p>
 </aside>
 <main>
@@ -130,7 +131,7 @@ function copy(t) { try { navigator.clipboard.writeText(t); } catch (e) {} toast(
 function open(i) { const j = JOBS.find(x => x.id === i), d = $("#dr");
   d.innerHTML = `<button class="x" id="dx">✕</button><span class="meta">${j.id} · ${STAGES.find(s => s[0] === j.stage)[1]}</span><h2>${j.cust}</h2><p style="margin:0 0 14px">${j.title}</p><dl><dt>ชนิดป้าย</dt><dd>${j.type}</dd><dt>ประเภทลูกค้า</dt><dd>${j.ct}</dd><dt>ช่องทาง</dt><dd>${j.ch}</dd><dt>ผู้ดูแล</dt><dd>${j.own}</dd><dt>มูลค่า</dt><dd>${j.amt ? fmt(j.amt) + " บาท" : "ยังไม่ได้เสนอราคา"}</dd><dt>ต่อไป</dt><dd style="color:var(--a1)">${j.next}</dd></dl>
   <h3 style="font-size:15px;margin-top:18px">ประวัติการคุย</h3><div class="tl"><div>${j.next}<small>สิ่งที่ต้องทำต่อ</small></div><div>ลูกค้าส่งรูปหน้างานและขนาด<small>${ago(j.hrs)} · ${j.ch}</small></div><div>ลูกค้าทักเข้ามาสอบถาม${j.type}<small>${ago(j.hrs + 30)} · ${j.ch}</small></div></div>
-  <div class="acts" style="grid-template-columns:1fr 1fr"><button id="dn">ย้ายไปขั้นถัดไป →</button><button id="dc">คัดลอกข้อความตามงาน</button></div>`;
+  <div class="acts" style="grid-template-columns:1fr 1fr"><button id="dn">ย้ายไปขั้นถัดไป →</button><button id="dc">คัดลอกข้อความตามงาน</button></div><div class="acts" style="grid-template-columns:1fr"><button onclick="location.href='docs.html#QT'">ออกใบเสนอราคา / เอกสารของงานนี้ →</button></div>`;
   d.classList.add("on"); $("#dx").onclick = () => d.classList.remove("on");
   $("#dn").onclick = () => { const k = STAGES.findIndex(s => s[0] === j.stage); if (k < STAGES.length - 1) j.stage = STAGES[k + 1][0]; d.classList.remove("on"); toast("ย้ายไป " + STAGES[k + 1][1]); render(); };
   $("#dc").onclick = () => copy(`สวัสดีครับ ${j.cust} อัปเดตงาน${j.title}ครับ`); }

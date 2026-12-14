@@ -1,0 +1,189 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ระบบออกเอกสาร (ตัวอย่าง)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7eef0;--ink:#2a1a20;--mute:#8a7279;--a1:#7A1D34;--a2:#C4566F;--good:#1F9D7A;--bad:#D2452F;--warn:#C98A12;--line:rgba(122,29,52,.12)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14.5px/1.5 "IBM Plex Sans Thai",sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 0 0,#f9dde3,transparent 60%),radial-gradient(900px 700px at 100% 100%,#f1d3db,transparent 60%),var(--bg);min-height:100vh}
+h1,h2,h3{font-family:Prompt,sans-serif;margin:0}
+.layout{display:grid;grid-template-columns:236px 1fr;gap:20px;padding:20px;min-height:100vh}
+.side{position:sticky;top:20px;align-self:start;background:rgba(255,255,255,.85);border-radius:20px;padding:16px 12px;box-shadow:0 10px 34px -16px rgba(122,29,52,.38);max-height:calc(100vh - 40px);overflow:auto}
+.home{display:block;text-align:center;background:var(--a1);color:#fff;text-decoration:none;font:600 14px Prompt;padding:10px;border-radius:12px;margin-bottom:8px}
+.back{display:block;text-align:center;border:1px solid var(--line);color:var(--a1);text-decoration:none;font:600 13.5px Prompt;padding:8px;border-radius:12px;margin-bottom:14px;background:#fff}
+.grp{font-size:12px;color:var(--mute);letter-spacing:.04em;margin:12px 8px 4px}
+.mi{display:flex;justify-content:space-between;width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:10px;font:500 14.5px "IBM Plex Sans Thai";color:var(--ink);cursor:pointer}
+.mi:hover{background:rgba(122,29,52,.07)}.mi.on{background:linear-gradient(120deg,var(--a1),#a33a57);color:#fff}.mi i{font-style:normal;font-size:12px;opacity:.75}
+main{min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.head h1{font-size:24px}.head p{margin:2px 0 0;color:var(--mute)}
+.demo{background:#c6f432;color:#14210a;font:600 12px Prompt;padding:3px 12px;border-radius:99px;margin-left:8px;vertical-align:4px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--a1);border-radius:11px;padding:9px 16px;font:600 14px Prompt;cursor:pointer;white-space:nowrap}.btn.p{background:var(--a1);color:#fff;border-color:transparent}.btn.sm{padding:5px 10px;font-size:13px}
+.card{background:rgba(255,255,255,.88);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px -18px rgba(122,29,52,.45)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;font:500 13.5px "IBM Plex Sans Thai";cursor:pointer}.chip.on{background:var(--a1);color:#fff;border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12.5px;color:var(--mute);font-weight:500}td.r,th.r{text-align:right}.num{font-variant-numeric:tabular-nums}
+.st{display:inline-block;padding:2px 10px;border-radius:99px;font:600 12px Prompt}.s-draft{background:#eee6e8;color:#7d6870}.s-sent{background:#fdf1d8;color:#9a6700}.s-paid{background:#dcf3e5;color:#1d7a46}.s-cx{background:#fde4e1;color:var(--bad)}
+.dd{position:relative;display:inline-block}.dd .menu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border-radius:12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.3);padding:6px;z-index:20;min-width:190px}.dd .menu button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:8px;font:500 14px "IBM Plex Sans Thai";cursor:pointer}.dd .menu button:hover{background:#f7eef0}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.kp div{background:rgba(255,255,255,.88);border-radius:16px;padding:12px 16px}.kp small{color:var(--mute);display:block}.kp b{font:600 22px Prompt}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.form{display:grid;gap:10px}.form label{display:grid;gap:3px;font-size:13px;color:var(--mute)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+input,select,textarea{font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+.items td{padding:4px}.items input{padding:6px 8px}
+.paperwrap{position:sticky;top:20px;background:#d8cfd2;border-radius:16px;padding:16px;overflow:auto;max-height:calc(100vh - 40px)}
+.paper{background:#fff;width:100%;aspect-ratio:210/297;padding:6% 7%;font-size:11px;line-height:1.45;color:#222;box-shadow:0 8px 24px -10px rgba(0,0,0,.4);display:flex;flex-direction:column}
+.paper .ph{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--a1);padding-bottom:8px}.paper .lg{width:42px;height:42px;border-radius:50%;background:var(--a1);color:#fff;display:grid;place-items:center;font:700 14px Prompt;flex:none}
+.paper h2{font-size:17px;color:var(--a1);text-align:right}.paper .co{display:flex;gap:10px}.paper small{color:#666}
+.paper .meta{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin:10px 0}.paper .box{border:1px solid #ddd;border-radius:6px;padding:6px 8px}
+.paper table{font-size:10.5px}.paper th{background:#f4ecee;color:#333;font-weight:600;padding:5px}.paper td{padding:5px;border-bottom:1px solid #eee}
+.paper .tot{margin-left:auto;width:55%;margin-top:6px}.paper .tot div{display:flex;justify-content:space-between;padding:2px 0}.paper .tot .g{font-weight:700;font-size:12px;border-top:1px solid #333;margin-top:3px;padding-top:4px}
+.paper .words{background:#f4ecee;padding:5px 8px;border-radius:4px;margin-top:6px;font-weight:600}
+.paper .sig{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:center;padding-top:20px}.paper .sig div{border-top:1px solid #999;padding-top:4px}
+.paper .note{margin-top:8px;color:#555}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2a1a20;color:#fff;padding:11px 20px;border-radius:99px;font:600 14px Prompt;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}.toast.on{opacity:1}
+.homefab{display:none}
+@media(max-width:1000px){.ed{grid-template-columns:1fr}.paperwrap{position:static;max-height:none}.kp{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.layout{grid-template-columns:1fr;padding:10px}.side{position:static;max-height:none}.homefab{display:inline-block;position:fixed;right:12px;bottom:14px;z-index:90;background:var(--a1);color:#fff;font:600 14px Prompt;text-decoration:none;padding:11px 18px;border-radius:99px}}
+@media print{body{background:#fff}.layout>*:not(main),.head,.form,.toast,.homefab,#list{display:none!important}.layout{display:block;padding:0}.ed{display:block}.paperwrap{background:none;padding:0;position:static;max-height:none}.paper{box-shadow:none;width:100%;aspect-ratio:auto;min-height:100vh}}
+</style></head><body>
+<a class="homefab" href="./index.html">← หน้าแรก</a>
+<div class="layout">
+<aside class="side">
+  <a class="home" href="./index.html">← กลับหน้าแรก</a>
+  <a class="back" href="./ops.html">← กลับบอร์ดงาน</a>
+  <div id="menu"></div>
+  <p style="font-size:12px;color:var(--mute);margin:14px 8px 0">ตัวอย่างงานจาก NEW TR Systems · บริษัท ลูกค้า และตัวเลขทั้งหมดสมมติ</p>
+</aside>
+<main>
+  <div class="head"><div><h1 id="title">ใบเสนอราคา</h1><p id="sub"></p></div><div id="headBtn"></div></div>
+  <div id="list"></div>
+  <div id="editor" hidden></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const fmt = n => (Math.round((n || 0) * 100) / 100).toLocaleString("th-TH", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const MTH = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+const thD = d => { const [y, m, dd] = d.split("-").map(Number); return dd + " " + MTH[m - 1] + " " + (y + 543); };
+const addDays = (d, n) => { const x = new Date(d + "T00:00:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 1800); }
+function bahtText(n) { n = Math.round(n * 100) / 100; const D = ["", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า"], P = ["", "สิบ", "ร้อย", "พัน", "หมื่น", "แสน"];
+  const rd = s => { let o = ""; const L = s.length; for (let i = 0; i < L; i++) { const d = +s[i], p = L - i - 1; if (!d) continue; if (p === 0 && d === 1 && L > 1) o += "เอ็ด"; else if (p === 1 && d === 2) o += "ยี่"; else if (!(p === 1 && d === 1)) o += D[d]; o += P[p]; } return o; };
+  const words = s => { s = s.replace(/^0+/, "") || "0"; if (s === "0") return "ศูนย์"; let o = ""; while (s.length > 6) { o += rd(s.slice(0, s.length - 6)) + "ล้าน"; s = s.slice(s.length - 6); s = s.replace(/^0+/, "") || ""; if (!s) return o; } return o + rd(s); };
+  const [b, st] = n.toFixed(2).split("."); return words(b) + "บาท" + (+st ? words(st) + "สตางค์" : "ถ้วน"); }
+
+/* ---------- ข้อมูลสมมติ ---------- */
+const CO = {name: "บริษัท ไซน์สตูดิโอ จำกัด (ตัวอย่าง)", addr: "99/9 ถนนตัวอย่าง แขวงสมมติ เขตทดลอง กรุงเทพฯ 10000", tax: "0-0000-00000-00-0 (สำนักงานใหญ่)", tel: "02-000-0000"};
+const BOOK = [
+  {id: "c1", kind: "ลูกค้า", name: "บริษัท กรีนแพ็ค จำกัด", addr: "12 ถนนสมมติ แขวงตัวอย่าง กรุงเทพฯ", tax: "0-0000-00000-01-1", branch: "สำนักงานใหญ่", contact: "คุณมาลี 08x-xxx-1201", credit: 30, juristic: true},
+  {id: "c2", kind: "ลูกค้า", name: "ร้านกาแฟบ้านสวน", addr: "45 ซอยสมมติ นนทบุรี", tax: "", branch: "", contact: "คุณต้น 08x-xxx-4410", credit: 0, juristic: false},
+  {id: "c3", kind: "ลูกค้า", name: "คลินิกฟันยิ้มใส", addr: "88 อาคารตัวอย่าง ชั้น 2 กรุงเทพฯ", tax: "0-0000-00000-03-3", branch: "สาขา 00001", contact: "คุณแพร 08x-xxx-3310", credit: 15, juristic: true},
+  {id: "c4", kind: "ลูกค้า", name: "บจก. ไทยเทคโซลูชั่น", addr: "200 อาคารสมมติ ชั้น 9 กรุงเทพฯ", tax: "0-0000-00000-04-4", branch: "สำนักงานใหญ่", contact: "ฝ่ายจัดซื้อ 02-000-0004", credit: 30, juristic: true},
+  {id: "v1", kind: "ผู้จำหน่าย", name: "ร้านอะคริลิกตัดเลเซอร์ (สมมติ)", addr: "5 ถนนตัวอย่าง สมุทรปราการ", tax: "0-0000-00000-11-1", branch: "สำนักงานใหญ่", contact: "08x-xxx-5501", credit: 30, juristic: true},
+  {id: "v2", kind: "ผู้จำหน่าย", name: "ช่างติดตั้ง ทีมสมชาย (บุคคล)", addr: "นนทบุรี", tax: "x-xxxx-xxxxx-xx-x", branch: "", contact: "08x-xxx-7702", credit: 0, juristic: false}];
+const PRODUCTS = [["ป้ายตัวอักษรอะคริลิก ไม่มีไฟ", "ตร.ม.", 9500], ["ป้ายตัวอักษรไฟ LED", "ตร.ม.", 18500], ["กล่องไฟ หน้าอะคริลิก", "ตร.ม.", 7800], ["สติกเกอร์ตัดคอม ติดกระจก", "ตร.ม.", 650], ["ไวนิลพิมพ์อิงค์เจ็ท พร้อมตาไก่", "ตร.ม.", 280], ["ค่าติดตั้งในเมือง", "งาน", 3500], ["ค่าออกแบบ", "งาน", 1500]];
+const TYPES = {QT: ["ใบเสนอราคา", "Quotation"], IV: ["ใบวางบิล / ใบแจ้งหนี้", "Invoice"], RC: ["ใบกำกับภาษี / ใบเสร็จรับเงิน", "Tax Invoice / Receipt"], PO: ["ใบสั่งซื้อ", "Purchase Order"]};
+const PFX = {QT: "QT", IV: "IV", RC: "RE", PO: "PO"};
+let seq = {QT: 46, IV: 31, RC: 27, PO: 18};
+const mk = (type, no, date, pid, title, items, status, o = {}) => ({id: type + no, type, no: PFX[type] + "2612-" + String(no).padStart(3, "0"), date, pid, title, items, status, vat: true, wht: 0, deposit: 0, note: "", warranty: "รับประกันชิ้นงาน 1 ปี (ไม่รวมความเสียหายจากภัยธรรมชาติ)", ...o});
+const DOCS = [
+  mk("QT", 45, "2026-12-12", "c1", "ป้ายชื่อบริษัทหน้าอาคาร", [["ป้ายตัวอักษรอะคริลิก ไม่มีไฟ ขนาด 350x45 ซม.", 1.6, "ตร.ม.", 9500], ["ค่าติดตั้งในเมือง", 1, "งาน", 3500]], "sent"),
+  mk("QT", 44, "2026-12-10", "c2", "กล่องไฟหน้าร้าน + สติกเกอร์กระจก", [["กล่องไฟ หน้าอะคริลิก 120x60 ซม.", 0.72, "ตร.ม.", 7800], ["สติกเกอร์ตัดคอม ติดกระจก", 2.5, "ตร.ม.", 650], ["ค่าออกแบบ", 1, "งาน", 1500]], "paid", {vat: false}),
+  mk("QT", 43, "2026-12-08", "c3", "ป้ายไฟ LED หน้าคลินิก", [["ป้ายตัวอักษรไฟ LED", 2.2, "ตร.ม.", 18500], ["ค่าติดตั้งในเมือง", 1, "งาน", 3500]], "draft"),
+  mk("QT", 42, "2026-12-03", "c4", "ป้ายห้องประชุม 6 ห้อง", [["ป้ายอะคริลิกห้องประชุม 30x10 ซม.", 6, "ชิ้น", 850]], "cx"),
+  mk("IV", 30, "2026-12-11", "c1", "ป้ายชื่อบริษัทหน้าอาคาร · งวดมัดจำ 50%", [["ค่ามัดจำงานป้ายตามใบเสนอราคา QT2612-045 (50%)", 1, "งวด", 9350]], "sent", {wht: 3, ref: "QT2612-045"}),
+  mk("IV", 29, "2026-12-05", "c4", "ป้ายบอกทางในอาคาร", [["ป้ายบอกทางอะคริลิก", 12, "ชิ้น", 1200]], "paid", {wht: 3}),
+  mk("RC", 26, "2026-12-11", "c2", "กล่องไฟหน้าร้าน + สติกเกอร์กระจก", [["กล่องไฟ หน้าอะคริลิก 120x60 ซม.", 0.72, "ตร.ม.", 7800], ["สติกเกอร์ตัดคอม ติดกระจก", 2.5, "ตร.ม.", 650], ["ค่าออกแบบ", 1, "งาน", 1500]], "paid", {vat: false, ref: "QT2612-044"}),
+  mk("RC", 25, "2026-12-06", "c4", "ป้ายบอกทางในอาคาร", [["ป้ายบอกทางอะคริลิก", 12, "ชิ้น", 1200]], "paid", {wht: 3, ref: "IV2612-029"}),
+  mk("PO", 17, "2026-12-09", "v1", "ตัดอะคริลิก งานกรีนแพ็ค", [["ตัดเลเซอร์อะคริลิก 5 มม. ตามแบบ", 1, "งาน", 6400]], "sent", {payable: true, paidAmt: 0}),
+  mk("PO", 16, "2026-12-04", "v2", "ค่าแรงติดตั้ง งานไทยเทค", [["ค่าแรงติดตั้งป้าย 12 จุด", 1, "งาน", 4000]], "paid", {vat: false, wht: 3, payable: true, paidAmt: 4000})];
+const PURCH = [["2026-12-09", "ร้านอะคริลิกตัดเลเซอร์ (สมมติ)", "TX-88123", 5981.31, 418.69], ["2026-12-02", "ร้านวัสดุตัวอย่าง จำกัด", "INV-2231", 3500, 245]];
+const WHT_IN = [["2026-12-07", "บจก. ไทยเทคโซลูชั่น", 13440, 403.2]];
+
+/* ---------- คำนวณ ---------- */
+function totals(d) { const sub = d.items.reduce((a, i) => a + (+i[1] || 0) * (+i[3] || 0), 0); const vat = d.vat ? sub * .07 : 0, grand = sub + vat, wht = sub * (d.wht || 0) / 100, dep = +d.deposit || 0; return {sub, vat, grand, wht, net: grand - wht - dep, dep}; }
+const party = id => BOOK.find(b => b.id === id) || {name: "-"};
+
+/* ---------- เมนู ---------- */
+const MENU = [["เอกสารขาย", [["QT", "ใบเสนอราคา"], ["IV", "ใบวางบิล / ใบแจ้งหนี้"], ["RC", "ใบกำกับภาษี / ใบเสร็จ"]]], ["เอกสารซื้อ", [["PO", "ใบสั่งซื้อ"], ["WT", "หัก ณ ที่จ่าย (50 ทวิ)"], ["AP", "เจ้าหนี้ค้างจ่าย"]]], ["ส่งบัญชี", [["PI", "ใบกำกับซื้อ"], ["WI", "50 ทวิ ที่ถูกหัก"], ["AC", "สรุปส่งบัญชี"]]], ["ข้อมูล", [["BK", "สมุดรายชื่อ"], ["PR", "สินค้ามาตรฐาน"]]]];
+let VIEW = "QT", filt = "all", editing = null;
+function menu() { $("#menu").innerHTML = MENU.map(([g, its]) => `<div class="grp">${g}</div>` + its.map(([k, l]) => { const n = DOCS.filter(d => d.type === k).length; return `<button class="mi ${VIEW === k ? "on" : ""}" data-m="${k}">${l}${n ? `<i>${n}</i>` : ""}</button>`; }).join("")).join(""); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { VIEW = b.dataset.m; filt = "all"; editing = null; render(); scrollTo({top: 0}); } });
+
+const STN = {draft: ["ร่าง", "s-draft"], sent: ["ส่งแล้ว", "s-sent"], paid: ["ชำระแล้ว", "s-paid"], cx: ["ยกเลิก", "s-cx"]};
+const NEXT = {QT: [["IV", "ใบวางบิล / ใบแจ้งหนี้"], ["RC", "ใบกำกับภาษี / ใบเสร็จ"], ["PO", "ใบสั่งซื้อ (ช่าง/ซัพ)"]], IV: [["RC", "ใบกำกับภาษี / ใบเสร็จ"]], RC: [], PO: []};
+function render() { menu(); $("#editor").hidden = !editing; $("#list").hidden = !!editing; if (editing) return renderEditor();
+  const L = $("#list"); let h = "", hb = "";
+  if (TYPES[VIEW]) { const T = TYPES[VIEW]; $("#title").innerHTML = T[0] + '<span class="demo">DEMO · ข้อมูลสมมติ</span>'; $("#sub").textContent = "ออกเอกสารจากข้อมูลงานบนบอร์ด เลขที่รันให้อัตโนมัติ พิมพ์หรือบันทึกเป็น PDF ได้ทันที"; hb = `<button class="btn p" data-new="${VIEW}">＋ สร้างใหม่</button>`;
+    const all = DOCS.filter(d => d.type === VIEW), rows = all.filter(d => filt === "all" || d.status === filt);
+    const sum = st => all.filter(d => st === "all" || d.status === st).reduce((a, d) => a + totals(d).grand, 0);
+    h += `<div class="kp"><div><small>ทั้งหมด</small><b>${all.length}</b> ใบ</div><div><small>ส่งแล้ว รอชำระ</small><b>${fmt(sum("sent")).split(".")[0]}</b> ฿</div><div><small>ชำระแล้ว</small><b>${fmt(sum("paid")).split(".")[0]}</b> ฿</div><div><small>ร่าง</small><b>${all.filter(d => d.status === "draft").length}</b> ใบ</div></div>`;
+    h += `<div class="card"><div class="chips">${[["all", "ทุกสถานะ"], ["draft", "ร่าง"], ["sent", "ส่งแล้ว"], ["paid", "ชำระแล้ว"], ["cx", "ยกเลิก"]].map(([k, l]) => `<button class="chip ${filt === k ? "on" : ""}" data-f="${k}">${l}</button>`).join("")}</div>
+      <table><tr><th>เลขที่</th><th>วันที่</th><th>${VIEW === "PO" ? "ผู้จำหน่าย" : "ลูกค้า"} / ชื่องาน</th><th class="r">ยอดรวม</th><th>สถานะ</th><th></th></tr>${rows.map(d => { const t = totals(d), nx = NEXT[d.type];
+      return `<tr><td class="num"><b>${d.no}</b>${d.ref ? `<div style="font-size:12px;color:var(--mute)">อ้างอิง ${d.ref}</div>` : ""}</td><td>${thD(d.date)}</td><td>${esc(party(d.pid).name)}<div style="font-size:12.5px;color:var(--mute)">${esc(d.title)}</div></td><td class="r num">${fmt(t.grand)}</td><td><span class="st ${STN[d.status][1]}">${STN[d.status][0]}</span></td><td class="r" style="white-space:nowrap"><button class="btn sm" data-open="${d.id}">เปิด</button> ${nx.length ? `<span class="dd"><button class="btn sm" data-dd="${d.id}">สร้างเอกสารต่อ ▾</button></span>` : ""}</td></tr>`; }).join("") || `<tr><td colspan="6" style="color:var(--mute)">ไม่มีเอกสาร</td></tr>`}</table></div>`;
+  }
+  if (VIEW === "WT") { $("#title").textContent = "หนังสือรับรองหัก ณ ที่จ่าย (50 ทวิ)"; $("#sub").textContent = "ออกให้อัตโนมัติเมื่อจ่ายเงินซัพหรือช่างที่ต้องหัก ณ ที่จ่าย";
+    const w = DOCS.filter(d => d.type === "PO" && d.wht && d.paidAmt); h = `<div class="card"><table><tr><th>เลขที่</th><th>วันที่จ่าย</th><th>ผู้ถูกหัก</th><th>ประเภทเงินได้</th><th class="r">เงินได้</th><th class="r">ภาษีที่หัก</th><th></th></tr>${w.map((d, i) => { const t = totals(d); return `<tr><td>WT2612-${String(i + 5).padStart(3, "0")}</td><td>${thD(d.date)}</td><td>${esc(party(d.pid).name)}</td><td>ค่าจ้างทำของ 3%</td><td class="r num">${fmt(t.sub)}</td><td class="r num">${fmt(t.wht)}</td><td class="r"><button class="btn sm" data-open="${d.id}">ดูใบสั่งซื้อ</button></td></tr>`; }).join("")}</table></div>`; }
+  if (VIEW === "AP") { $("#title").textContent = "เจ้าหนี้ค้างจ่าย"; $("#sub").textContent = 'ใบสั่งซื้อที่ยังจ่ายซัพ/ช่างไม่ครบ กด "จ่ายเงิน" เพื่อบันทึกการจ่าย ถ้ามีหัก ณ ที่จ่าย ระบบออก 50 ทวิ ให้';
+    const ap = DOCS.filter(d => d.payable); h = `<div class="card"><table><tr><th>ใบสั่งซื้อ</th><th>ผู้จำหน่าย / งาน</th><th class="r">ยอดตามใบสั่งซื้อ</th><th class="r">จ่ายแล้ว</th><th class="r">คงค้าง</th><th></th></tr>${ap.map(d => { const t = totals(d), due = t.grand - t.wht; return `<tr><td>${d.no}</td><td>${esc(party(d.pid).name)}<div style="font-size:12.5px;color:var(--mute)">${esc(d.title)}</div></td><td class="r num">${fmt(due)}</td><td class="r num">${fmt(d.paidAmt)}</td><td class="r num" style="color:${due - d.paidAmt > 0 ? "var(--bad)" : "inherit"}">${fmt(due - d.paidAmt)}</td><td class="r">${due - d.paidAmt > 0 ? `<button class="btn sm p" data-payap="${d.id}">จ่ายเงิน</button>` : `<span class="st s-paid">จ่ายครบ</span>`}</td></tr>`; }).join("")}</table></div>`; }
+  if (VIEW === "PI") { $("#title").textContent = "ใบกำกับภาษีซื้อ"; $("#sub").textContent = "เก็บใบกำกับจากซัพพร้อมรูปแนบ ใช้ยื่นภาษีซื้อและส่งสำนักงานบัญชี"; hb = `<button class="btn p" onclick="toast('ในระบบจริง แนบรูปใบกำกับเก็บไว้ใน Google Drive')">＋ แนบรูปใบกำกับ</button>`;
+    h = `<div class="card"><table><tr><th>วันที่ในใบกำกับ</th><th>ผู้ขาย</th><th>เลขที่ใบกำกับ</th><th class="r">ก่อน VAT</th><th class="r">VAT</th><th>ไฟล์</th></tr>${PURCH.map(p => `<tr><td>${thD(p[0])}</td><td>${esc(p[1])}</td><td>${p[2]}</td><td class="r num">${fmt(p[3])}</td><td class="r num">${fmt(p[4])}</td><td>📎 รูปใบกำกับ</td></tr>`).join("")}</table></div>`; }
+  if (VIEW === "WI") { $("#title").textContent = "50 ทวิ ที่ถูกหัก"; $("#sub").textContent = "หนังสือรับรองที่ลูกค้าหักภาษีเรา ใช้เครดิตภาษีตอนยื่นภาษีประจำปี";
+    h = `<div class="card"><table><tr><th>วันที่</th><th>ผู้หักภาษี (ลูกค้า)</th><th class="r">เงินได้</th><th class="r">ภาษีที่ถูกหัก</th><th>ไฟล์</th></tr>${WHT_IN.map(p => `<tr><td>${thD(p[0])}</td><td>${esc(p[1])}</td><td class="r num">${fmt(p[2])}</td><td class="r num">${fmt(p[3])}</td><td>📎 ใบ 50 ทวิ</td></tr>`).join("")}</table></div>`; }
+  if (VIEW === "AC") { $("#title").textContent = "สรุปส่งบัญชี"; $("#sub").textContent = "รวมใบกำกับขาย ใบกำกับซื้อ และหัก ณ ที่จ่ายทั้งสองฝั่ง ของเดือนที่เลือก ดาวน์โหลดส่งสำนักงานบัญชีได้";
+    const sales = DOCS.filter(d => d.type === "RC" && d.vat), sv = sales.reduce((a, d) => a + totals(d).vat, 0), pv = PURCH.reduce((a, p) => a + p[4], 0);
+    h = `<div class="kp"><div><small>ภาษีขาย</small><b>${fmt(sv).split(".")[0]}</b> ฿</div><div><small>ภาษีซื้อ</small><b>${fmt(pv).split(".")[0]}</b> ฿</div><div><small>ภาษีที่ต้องชำระ (ภ.พ.30)</small><b>${fmt(sv - pv).split(".")[0]}</b> ฿</div><div><small>หัก ณ ที่จ่ายที่ต้องนำส่ง</small><b>${fmt(DOCS.filter(d => d.type === "PO" && d.paidAmt).reduce((a, d) => a + totals(d).wht, 0)).split(".")[0]}</b> ฿</div></div>
+      <div class="card"><div class="chips"><select style="width:auto"><option>ธันวาคม 2569</option><option>พฤศจิกายน 2569</option></select><button class="btn p" id="xls">ดาวน์โหลด Excel</button><button class="btn" onclick="toast('ในระบบจริง รวมไฟล์เอกสารทั้งเดือนเป็น ZIP')">ดาวน์โหลดเอกสารทั้งหมด (ZIP)</button></div>
+      <table><tr><th>ประเภท</th><th>เลขที่</th><th>วันที่</th><th>คู่ค้า</th><th class="r">ก่อน VAT</th><th class="r">VAT</th></tr>${sales.map(d => { const t = totals(d); return `<tr><td>ใบกำกับขาย</td><td>${d.no}</td><td>${thD(d.date)}</td><td>${esc(party(d.pid).name)}</td><td class="r num">${fmt(t.sub)}</td><td class="r num">${fmt(t.vat)}</td></tr>`; }).join("")}${PURCH.map(p => `<tr><td>ใบกำกับซื้อ</td><td>${p[2]}</td><td>${thD(p[0])}</td><td>${esc(p[1])}</td><td class="r num">${fmt(p[3])}</td><td class="r num">${fmt(p[4])}</td></tr>`).join("")}</table></div>`; }
+  if (VIEW === "BK") { $("#title").textContent = "สมุดรายชื่อ"; $("#sub").textContent = "ลูกค้าและผู้จำหน่าย พิมพ์ชื่อในเอกสารแล้วระบบเติมที่อยู่ เลขผู้เสียภาษี และเครดิตให้";
+    h = `<div class="card"><table><tr><th>ชื่อ</th><th>ประเภท</th><th>เลขผู้เสียภาษี</th><th>ติดต่อ</th><th class="r">เครดิต</th></tr>${BOOK.map(b => `<tr><td><b>${esc(b.name)}</b><div style="font-size:12.5px;color:var(--mute)">${esc(b.addr)}</div></td><td>${b.kind}</td><td class="num">${esc(b.tax || "-")}${b.branch ? `<div style="font-size:12px;color:var(--mute)">${b.branch}</div>` : ""}</td><td>${esc(b.contact)}</td><td class="r">${b.credit ? b.credit + " วัน" : "เงินสด"}</td></tr>`).join("")}</table></div>`; }
+  if (VIEW === "PR") { $("#title").textContent = "สินค้ามาตรฐาน"; $("#sub").textContent = "รายการและราคาตั้งต้นที่ใช้บ่อย เลือกใส่ในเอกสารได้ทันที เพิ่ม แก้ ลบได้จากหน้าเว็บ";
+    h = `<div class="card"><table><tr><th>ชื่อสินค้า</th><th>หน่วย</th><th class="r">ราคาต่อหน่วย</th></tr>${PRODUCTS.map(p => `<tr><td>${esc(p[0])}</td><td>${p[1]}</td><td class="r num">${fmt(p[2])}</td></tr>`).join("")}</table></div>`; }
+  $("#headBtn").innerHTML = hb; L.innerHTML = h;
+  $$("[data-f]").forEach(b => b.onclick = () => { filt = b.dataset.f; render(); });
+  $$("[data-open]").forEach(b => b.onclick = () => { editing = JSON.parse(JSON.stringify(DOCS.find(d => d.id === b.dataset.open))); editing._isNew = false; render(); scrollTo({top: 0}); });
+  $$("[data-new]").forEach(b => b.onclick = () => { const t = b.dataset.new; seq[t]++; editing = {id: "n" + Date.now(), type: t, no: PFX[t] + "2612-" + String(seq[t]).padStart(3, "0"), date: "2026-12-14", pid: t === "PO" ? "v1" : "c1", title: "", items: [["", 1, "งาน", 0]], status: "draft", vat: true, wht: 0, deposit: 0, note: "", warranty: "รับประกันชิ้นงาน 1 ปี", _isNew: true}; render(); });
+  $$("[data-dd]").forEach(b => b.onclick = ev => { ev.stopPropagation(); $$(".menu").forEach(m => m.remove()); const d = DOCS.find(x => x.id === b.dataset.dd); const m = document.createElement("div"); m.className = "menu"; m.innerHTML = NEXT[d.type].map(([k, l]) => `<button data-conv="${k}">${l}</button>`).join(""); b.parentElement.appendChild(m);
+    m.querySelectorAll("[data-conv]").forEach(c => c.onclick = () => { const t = c.dataset.conv; seq[t]++; editing = {...JSON.parse(JSON.stringify(d)), id: "n" + Date.now(), type: t, no: PFX[t] + "2612-" + String(seq[t]).padStart(3, "0"), date: "2026-12-14", status: "draft", ref: d.no, _isNew: true}; if (t === "PO") { editing.pid = "v1"; editing.title = "งานจาก " + d.no; } VIEW = t; render(); toast("ดึงข้อมูลจาก " + d.no + " มาให้แล้ว"); }); });
+  $$("[data-payap]").forEach(b => b.onclick = () => { const d = DOCS.find(x => x.id === b.dataset.payap), t = totals(d); d.paidAmt = t.grand - t.wht; d.status = "paid"; toast(d.wht ? "บันทึกการจ่าย และออก 50 ทวิ ให้แล้ว" : "บันทึกการจ่ายแล้ว"); render(); });
+  const x = $("#xls"); if (x) x.onclick = () => { const rows = [["ประเภท", "เลขที่", "วันที่", "คู่ค้า", "ก่อน VAT", "VAT"], ...DOCS.filter(d => d.type === "RC" && d.vat).map(d => { const t = totals(d); return ["ใบกำกับขาย", d.no, d.date, party(d.pid).name, t.sub.toFixed(2), t.vat.toFixed(2)]; }), ...PURCH.map(p => ["ใบกำกับซื้อ", p[2], p[0], p[1], p[3], p[4]])];
+    const blob = new Blob(["﻿" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n")], {type: "text/csv"}); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "สรุปส่งบัญชี-ธค69-ตัวอย่าง.csv"; a.click(); toast("ดาวน์โหลดไฟล์ตัวอย่างแล้ว"); };
+}
+document.addEventListener("click", e => { if (!e.target.closest(".dd")) $$(".menu").forEach(m => m.remove()); });
+
+function paper(d) { const T = TYPES[d.type], p = party(d.pid), t = totals(d), isQT = d.type === "QT", due = addDays(d.date, isQT ? 30 : (p.credit || 0));
+  return `<div class="paper"><div class="ph"><div class="co"><div class="lg">SS</div><div><b style="font-size:12.5px">${CO.name}</b><br><small>${CO.addr}<br>เลขประจำตัวผู้เสียภาษี ${CO.tax} · โทร ${CO.tel}</small></div></div><div><h2>${T[0]}</h2><div style="text-align:right;color:#666">${T[1]}<br>ต้นฉบับ</div></div></div>
+  <div class="meta"><div class="box"><small>${d.type === "PO" ? "ผู้จำหน่าย" : "ลูกค้า"}</small><br><b>${esc(p.name)}</b><br>${esc(p.addr)}${p.tax ? `<br>เลขผู้เสียภาษี ${esc(p.tax)} ${esc(p.branch)}` : ""}<br><small>ติดต่อ ${esc(p.contact)}</small></div>
+  <div class="box">เลขที่ <b>${d.no}</b><br>วันที่ ${thD(d.date)}<br>${isQT ? "ยืนราคาถึง" : "ครบกำหนด"} ${thD(due)}${d.ref ? `<br>อ้างอิง ${d.ref}` : ""}<br>ชื่องาน ${esc(d.title || "-")}</div></div>
+  <table><tr><th style="width:6%">#</th><th>รายละเอียด</th><th style="width:11%;text-align:right">จำนวน</th><th style="width:9%">หน่วย</th><th style="width:16%;text-align:right">ราคา/หน่วย</th><th style="width:17%;text-align:right">จำนวนเงิน</th></tr>${d.items.map((i, k) => `<tr><td>${k + 1}</td><td>${esc(i[0])}</td><td style="text-align:right">${(+i[1]).toLocaleString("th-TH")}</td><td>${esc(i[2])}</td><td style="text-align:right">${fmt(i[3])}</td><td style="text-align:right">${fmt(i[1] * i[3])}</td></tr>`).join("")}</table>
+  <div class="tot"><div><span>รวมเป็นเงิน</span><span>${fmt(t.sub)}</span></div>${d.vat ? `<div><span>ภาษีมูลค่าเพิ่ม 7%</span><span>${fmt(t.vat)}</span></div>` : ""}<div class="g"><span>จำนวนเงินทั้งสิ้น</span><span>${fmt(t.grand)}</span></div>${d.wht ? `<div><span>หัก ณ ที่จ่าย ${d.wht}%</span><span>-${fmt(t.wht)}</span></div>` : ""}${t.dep ? `<div><span>หักมัดจำ</span><span>-${fmt(t.dep)}</span></div>` : ""}${d.wht || t.dep ? `<div class="g"><span>ยอดชำระ</span><span>${fmt(t.net)}</span></div>` : ""}</div>
+  <div class="words">(${bahtText(t.grand)})</div>
+  <div class="note"><b>หมายเหตุ</b> ${esc(d.note || (isQT ? "มัดจำ 50% เมื่อยืนยันงาน ส่วนที่เหลือชำระเมื่อติดตั้งเสร็จ" : "โอนเข้าบัญชี ธนาคารตัวอย่าง เลขที่ xxx-x-xxxxx-x"))}${isQT && d.warranty ? "<br>" + esc(d.warranty) : ""}</div>
+  <div class="sig"><div>${d.type === "PO" ? "ผู้รับใบสั่งซื้อ" : "ผู้รับเอกสาร / อนุมัติ"}<br><small>วันที่ ........................</small></div><div><span style="font-family:cursive;font-size:16px;color:var(--a1)">S. Studio</span><br>ผู้มีอำนาจลงนาม<br><small>${thD(d.date)}</small></div></div></div>`; }
+
+function renderEditor() { const d = editing, T = TYPES[d.type];
+  $("#title").innerHTML = (d._isNew ? "สร้าง" : "") + T[0] + ' <span class="demo">DEMO</span>'; $("#sub").textContent = d.no; $("#headBtn").innerHTML = "";
+  $("#editor").innerHTML = `<div class="ed"><div class="card form">
+    <div class="chips"><button class="btn sm" id="eBack">← กลับ</button>${Object.entries(STN).map(([k, [l]]) => `<button class="chip ${d.status === k ? "on" : ""}" data-est="${k}">${l}</button>`).join("")}</div>
+    <label>${d.type === "PO" ? "ผู้จำหน่าย" : "ลูกค้า"} (เลือกจากสมุดรายชื่อ)<select id="eP">${BOOK.filter(b => d.type === "PO" ? b.kind === "ผู้จำหน่าย" : b.kind === "ลูกค้า").map(b => `<option value="${b.id}" ${b.id === d.pid ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></label>
+    <div class="row2"><label>ชื่องาน<input id="eT" value="${esc(d.title)}"></label><label>วันที่<input id="eD" type="date" value="${d.date}"></label></div>
+    <table class="items"><tr><th>รายการ</th><th style="width:70px">จำนวน</th><th style="width:70px">หน่วย</th><th style="width:100px">ราคา/หน่วย</th><th style="width:30px"></th></tr>${d.items.map((i, k) => `<tr><td><input data-i="${k}" data-c="0" value="${esc(i[0])}" list="prods"></td><td><input data-i="${k}" data-c="1" type="number" value="${i[1]}"></td><td><input data-i="${k}" data-c="2" value="${esc(i[2])}"></td><td><input data-i="${k}" data-c="3" type="number" value="${i[3]}"></td><td><button class="btn sm" data-del="${k}">✕</button></td></tr>`).join("")}</table>
+    <datalist id="prods">${PRODUCTS.map(p => `<option value="${esc(p[0])}">`).join("")}</datalist>
+    <div><button class="btn sm" id="eAdd">＋ เพิ่มรายการ</button> <span style="font-size:12.5px;color:var(--mute)">พิมพ์ชื่อสินค้ามาตรฐาน ระบบเติมหน่วยและราคาให้</span></div>
+    <div class="row3"><label>VAT<select id="eV"><option value="1" ${d.vat ? "selected" : ""}>คิด VAT 7%</option><option value="0" ${!d.vat ? "selected" : ""}>ไม่คิด VAT</option></select></label><label>หัก ณ ที่จ่าย<select id="eW">${[0, 1, 2, 3, 5].map(w => `<option value="${w}" ${+d.wht === w ? "selected" : ""}>${w ? w + "%" : "ไม่หัก"}</option>`).join("")}</select></label><label>มัดจำที่รับแล้ว<input id="eDep" type="number" value="${d.deposit || 0}"></label></div>
+    <label>หมายเหตุบนเอกสาร<textarea id="eN" rows="2">${esc(d.note)}</textarea></label>
+    <div class="chips"><button class="btn" onclick="window.print()">พิมพ์ / PDF</button><button class="btn" onclick="toast('ในระบบจริง บันทึกกระดาษเป็นรูปส่ง LINE ได้')">บันทึกเป็นรูป</button><button class="btn p" id="eSave">บันทึกแล้วปิด</button></div>
+  </div><div class="paperwrap" id="pv">${paper(d)}</div></div>`;
+  const re = () => { $("#pv").innerHTML = paper(d); };
+  $("#eBack").onclick = () => { editing = null; render(); };
+  $$("[data-est]").forEach(b => b.onclick = () => { d.status = b.dataset.est; renderEditor(); });
+  $("#eP").onchange = e => { d.pid = e.target.value; re(); }; $("#eT").oninput = e => { d.title = e.target.value; re(); }; $("#eD").onchange = e => { d.date = e.target.value; re(); };
+  $("#eV").onchange = e => { d.vat = e.target.value === "1"; re(); }; $("#eW").onchange = e => { d.wht = +e.target.value; re(); }; $("#eDep").oninput = e => { d.deposit = +e.target.value; re(); }; $("#eN").oninput = e => { d.note = e.target.value; re(); };
+  $$("[data-i]").forEach(inp => inp.oninput = () => { const k = +inp.dataset.i, c = +inp.dataset.c; d.items[k][c] = c === 1 || c === 3 ? +inp.value : inp.value;
+    if (c === 0) { const p = PRODUCTS.find(x => x[0] === inp.value); if (p) { d.items[k][2] = p[1]; d.items[k][3] = p[2]; renderEditor(); return; } } re(); });
+  $$("[data-del]").forEach(b => b.onclick = () => { d.items.splice(+b.dataset.del, 1); renderEditor(); });
+  $("#eAdd").onclick = () => { d.items.push(["", 1, "งาน", 0]); renderEditor(); };
+  $("#eSave").onclick = () => { const i = DOCS.findIndex(x => x.id === d.id), o = {...d}; delete o._isNew; if (i >= 0) DOCS[i] = o; else DOCS.unshift(o); editing = null; VIEW = o.type; render(); toast("บันทึก " + o.no + " แล้ว (รีเฟรชแล้วข้อมูลกลับเป็นตัวอย่างเดิม)"); };
+}
+const h0 = location.hash.slice(1); if (TYPES[h0] || MENU.some(g => g[1].some(i => i[0] === h0))) VIEW = h0;
+render();
+</script></body></html>
