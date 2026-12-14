@@ -96,13 +96,13 @@ for (let i = 0; i < 26; i++) {
   const paid = stg === "quote" || stg === "dep" ? 0 : stg === "prod" || stg === "bal" ? tot / 2 : tot;
   const d = new Date(T0); d.setDate(d.getDate() - Math.floor(i * 1.7 + rng() * 3));
   const due = new Date(d); due.setDate(due.getDate() + 21);
-  ORDERS.push({no: "N7-" + (oid++), c, team: CUST[c], type: TYPES[i % 5], qty, unit, tot, paid, cost: Math.round(tot * (0.48 + rng() * 0.1)), stg, date: d.toISOString().slice(0, 10), due: due.toISOString().slice(0, 10), pal: i % 8, src: SRC[i % 5]});
+  ORDERS.push({no: "TW-" + (oid++), c, team: CUST[c], type: TYPES[i % 5], qty, unit, tot, paid, cost: Math.round(tot * (0.48 + rng() * 0.1)), stg, date: d.toISOString().slice(0, 10), due: due.toISOString().slice(0, 10), pal: i % 8, src: SRC[i % 5]});
 }
 const DST = [["new", "รอดู"], ["talk", "กำลังคุย"], ["fac", "ส่งโรงงานแล้ว"], ["done", "เสร็จ"]];
 const DNAMES = ["เสื้อเปล่า", "HOME 2027", "AWAY 2027", "ตกปลา ซันเซ็ต", "CHAMPIONS", "YOUR TEAM", "RUN CLUB", "STAFF"];
-for (let i = 0; i < 21; i++) DESIGNS.push({code: "N7-" + ["RQ", "LP", "ZJ", "YW", "OC", "HX", "CJ", "YS", "AB", "KD", "MF"][i % 11] + (10 + i * 7 % 89), c: i % 6, name: DNAMES[i % 8], type: i % 7 === 4 ? "กระเป๋าหูรูด" : TYPES[i % 4], qty: [10, 15, 20, 25][i % 4], st: i < 8 ? "new" : i < 12 ? "talk" : i < 16 ? "fac" : "done", pal: i % 8, orig: i % 5 === 1, ago: i < 8 ? ["เมื่อวาน", "2 วันก่อน", "3 วันก่อน", "วันนี้"][i % 4] : (i + 2) + " วันก่อน"});
+for (let i = 0; i < 21; i++) DESIGNS.push({code: "TW-" + ["RQ", "LP", "ZJ", "YW", "OC", "HX", "CJ", "YS", "AB", "KD", "MF"][i % 11] + (10 + i * 7 % 89), c: i % 6, name: DNAMES[i % 8], type: i % 7 === 4 ? "กระเป๋าหูรูด" : TYPES[i % 4], qty: [10, 15, 20, 25][i % 4], st: i < 8 ? "new" : i < 12 ? "talk" : i < 16 ? "fac" : "done", pal: i % 8, orig: i % 5 === 1, ago: i < 8 ? ["เมื่อวาน", "2 วันก่อน", "3 วันก่อน", "วันนี้"][i % 4] : (i + 2) + " วันก่อน"});
 [[0, 7350, "2026-12-14"], [6, 4200, "2026-12-13"], [8, 9800, "2026-12-13"]].forEach(([o, amt, d], k) => SLIPS.push({o: ORDERS[o + 3].no, team: ORDERS[o + 3].team, amt, d, id: k}));
-const DOCS = [["QT", "N7QT-2612-018", "ทีม FC บ้านทุ่ง", 11550, "ส่งแล้ว"], ["IV", "N7IV-2612-009", "บริษัท สมมติโลจิสติกส์", 16800, "รอชำระ"], ["RC", "N7RC-2612-011", "สโมสรฟุตซอลหนองแขม", 8700, "ชำระแล้ว"], ["QT", "N7QT-2612-017", "โรงเรียนตัวอย่างวิทยา", 24500, "ร่าง"], ["RC", "N7RC-2612-010", "ชมรมวิ่งริมน้ำ", 6300, "ชำระแล้ว"], ["IV", "N7IV-2612-008", "ก๊วนบอลวันอาทิตย์", 5600, "ชำระแล้ว"]];
+const DOCS = [["QT", "TWQT-2612-018", "ทีม FC บ้านทุ่ง", 11550, "ส่งแล้ว"], ["IV", "TWIV-2612-009", "บริษัท สมมติโลจิสติกส์", 16800, "รอชำระ"], ["RC", "TWRC-2612-011", "สโมสรฟุตซอลหนองแขม", 8700, "ชำระแล้ว"], ["QT", "TWQT-2612-017", "โรงเรียนตัวอย่างวิทยา", 24500, "ร่าง"], ["RC", "TWRC-2612-010", "ชมรมวิ่งริมน้ำ", 6300, "ชำระแล้ว"], ["IV", "TWIV-2612-008", "ก๊วนบอลวันอาทิตย์", 5600, "ชำระแล้ว"]];
 
 const IC = {ov: "M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z", ord: "M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10", des: "M8 3l4 2 4-2 5 3-2 5-3-1v11H8V10l-3 1-2-5z", fin: "M3 6h18v12H3zM3 10h18M7 15h4", doc: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7", cus: "M16 11a4 4 0 10-8 0M4 21a8 8 0 0116 0M18 8a3 3 0 010 6M22 21a6 6 0 00-4-5.6", mkt: "M4 20V10M10 20V4M16 20v-7M22 20H2", set: "M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 000 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"};
 const TABS = [["ov", "ภาพรวม"], ["ord", "ออเดอร์"], ["des", "แบบจากลูกค้า"], ["fin", "การเงิน"], ["doc", "เอกสาร"], ["cus", "ลูกค้า"], ["mkt", "การตลาด"], ["set", "ตั้งค่า"]];
@@ -173,7 +173,7 @@ function openDesign(code) { const d = DESIGNS.find(x => x.code === code);
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn d" id="mkO">สร้างออเดอร์จากแบบนี้</button><button class="btn" onclick="toast('ในระบบจริง ดาวน์โหลดไฟล์ SVG ส่งโรงงาน')">ดาวน์โหลดไฟล์ส่งโรงงาน</button></div></div></div>`;
   $("#dwX").onclick = () => $("#drawer").innerHTML = ""; $("#dwBg").onclick = e => { if (e.target.id === "dwBg") $("#drawer").innerHTML = ""; };
   $$("[data-ds]").forEach(b => b.onclick = () => { d.st = b.dataset.ds; openDesign(code); render(); });
-  $("#mkO").onclick = () => { const o = {no: "N7-" + (oid++), c: d.c, team: CUST[d.c], type: d.type, qty: d.qty, unit: 350, tot: d.qty * 350, paid: 0, cost: d.qty * 180, stg: "quote", date: "2026-12-14", due: "2027-01-04", pal: d.pal, src: "เว็บไซต์"}; ORDERS.unshift(o); d.st = "talk"; $("#drawer").innerHTML = ""; TAB = "ord"; render(); openOrder(o.no); toast("สร้างออเดอร์ " + o.no + " จากแบบ " + d.code); }; }
+  $("#mkO").onclick = () => { const o = {no: "TW-" + (oid++), c: d.c, team: CUST[d.c], type: d.type, qty: d.qty, unit: 350, tot: d.qty * 350, paid: 0, cost: d.qty * 180, stg: "quote", date: "2026-12-14", due: "2027-01-04", pal: d.pal, src: "เว็บไซต์"}; ORDERS.unshift(o); d.st = "talk"; $("#drawer").innerHTML = ""; TAB = "ord"; render(); openOrder(o.no); toast("สร้างออเดอร์ " + o.no + " จากแบบ " + d.code); }; }
 
 function fin() { fbar(); const os = ORDERS.filter(inRange);
   $("#view").innerHTML = `<div class="card"><h3>รายรับ ต้นทุน กำไร <small>รายวัน</small></h3><div style="height:260px"><canvas id="c2"></canvas></div></div>
@@ -194,7 +194,7 @@ function doc() { const L = {QT: "ใบเสนอราคา", IV: "ใบว
   $$("[data-pv]").forEach(b => b.onclick = () => { const d = DOCS[+b.dataset.pv], o = ORDERS.find(x => x.team === d[2]) || ORDERS[0]; showPaper(d[0], {...o, tot: d[3], qty: Math.round(d[3] / 350), unit: 350}, d[1]); });
   $("#newD").onclick = () => showPaper("QT", ORDERS[0]); bind(); }
 function showPaper(type, o, no) { const T = {QT: ["ใบเสนอราคา", "Quotation"], IV: ["ใบวางบิล / ใบแจ้งหนี้", "Invoice"], RC: ["ใบเสร็จรับเงิน", "Receipt"]}[type];
-  no = no || "N7" + type + "-2612-0" + (20 + Math.floor(rng() * 9));
+  no = no || "TW" + type + "-2612-0" + (20 + Math.floor(rng() * 9));
   $("#drawer").innerHTML = `<div class="drawer" id="dwBg"><div class="dw" style="width:min(720px,100%)"><button class="btn sm x" id="dwX">ปิด ✕</button><h2 style="font-size:19px;margin-bottom:12px">${T[0]} · ${no}</h2>
   <div class="paper"><div class="ph"><div style="display:flex;gap:10px"><div class="brand" style="border:0;padding:0;margin:0"><div class="lg">TW</div></div><div><b>บริษัท ทีมแวร์ ตัวอย่าง จำกัด</b><br><small>99 ถนนสมมติ กรุงเทพฯ · เลขผู้เสียภาษี 0-0000-00000-00-0</small></div></div><div><h2>${T[0]}</h2><div style="text-align:right;color:#666">${T[1]}<br>เลขที่ ${no}<br>วันที่ 14 ธ.ค. 2569</div></div></div>
   <p><b>ลูกค้า</b> ${esc(o.team)}<br><small>ชื่องาน: ${o.type} ฤดูกาล 2027 · อ้างอิง ${o.no}</small></p>
