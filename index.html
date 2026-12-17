@@ -151,9 +151,17 @@ nav.open .mnav{display:flex}
 .calc .in{gap:22px}.calc .out .btn{margin-top:4px}
 .mini small+b{display:block}
 @media(max-width:700px){.task{grid-template-columns:minmax(0,1fr);gap:6px}.big b{font-size:30px}.row2,.bt{grid-template-columns:1fr}.seg button{padding:7px 8px;font-size:13px}}
+
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mem{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,border-color .25s}.mem:hover{transform:translateY(-3px);border-color:rgba(254,148,10,.5)}
+.av{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--hl);display:grid;place-items:center;font:700 30px Prompt;box-shadow:0 0 0 5px #FFF2DF;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.mem h3{font-size:22px;margin:0}.mem .role{display:inline-block;font:600 13px Prompt;color:#C46D00;margin-top:2px}.mem p{color:var(--mute);margin:8px 0 0;font-size:15px}
+.bizrow{margin-top:22px;background:var(--ink);color:#fff;border-radius:20px;padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.bizrow>span{font:600 14px Prompt;color:var(--hl);white-space:nowrap}.bizrow div{display:flex;gap:8px;flex-wrap:wrap}.bizrow i{font-style:normal;font-size:14px;background:rgba(255,255,255,.1);border-radius:99px;padding:5px 12px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}.why div{border-left:3px solid var(--hl);padding:4px 0 4px 16px;color:var(--mute);font-size:15px}.why b{display:block;font:600 17px Prompt;color:var(--ink);margin-bottom:4px}
+@media(max-width:860px){.team,.why{grid-template-columns:minmax(0,1fr)}.mem{flex-direction:row;align-items:flex-start}.av{width:58px;height:58px;font-size:24px;flex:none}}
 </style></head><body>
 
-<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#calc">คำนวณเวลาที่ได้คืน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#calc">คำนวณเวลาที่ได้คืน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div></nav>
 
 <header class="hero" id="top"><div class="wrap"><div class="htext">
   <span class="eyebrow">Daily Ops. Real Day Off. · ระบบงานสำหรับ SME</span>
@@ -230,6 +238,21 @@ nav.open .mnav{display:flex}
 </div></section>
 
 
+<section id="team"><div class="wrap">
+  <span class="kick">ทีมงาน</span><h2>เราเป็นเจ้าของธุรกิจ ก่อนจะเป็นที่ปรึกษา</h2>
+  <p class="sub">DayOps เริ่มจากปัญหาของเราเอง ทีมเรามี 3 คน ทุกคนบริหารธุรกิจของตัวเองอยู่ทุกวัน เคยติดอยู่กับงานจุกจิกที่ไม่มีใครทำแทนได้ จนลองสร้างระบบขึ้นมาใช้เอง พอเห็นว่ามันคืนเวลาให้เราได้จริง จึงอยากให้เจ้าของธุรกิจคนอื่นได้ใช้แบบเดียวกัน</p>
+  <div class="team">
+    <div class="mem"><div class="av">น</div><div><h3>นิว</h3><span class="role">ออกแบบและสร้างระบบ</span><p>เจ้าของร้านป้ายและงานติดตั้ง ค่ายฟุตบอลเยาวชนที่ญี่ปุ่น และร้านเสื้อกีฬาสั่งผลิต ระบบตัวอย่างทุกตัวในหน้านี้สร้างขึ้นเพื่อใช้ในธุรกิจของเขาเองก่อน</p></div></div>
+    <div class="mem"><div class="av">ข</div><div><h3>ขนุน</h3><span class="role">การตลาดและงานลูกค้า</span><p>เจ้าของคลินิกความงาม และเติบโตมากับธุรกิจครอบครัวที่ขายรถโฟล์คลิฟท์ เข้าใจทั้งงานบริการหน้าร้านและงานขายแบบ B2B</p></div></div>
+    <div class="mem"><div class="av">จ</div><div><h3>โจ</h3><span class="role">รับโจทย์และดูแลลูกค้า</span><p>นักวางแผนการเงินที่ดูแลลูกค้าเจ้าของธุรกิจมาโดยตรง เป็นคนลงพื้นที่คุยกับคุณ ฟังปัญหาจริง และแปลงเป็นโจทย์ที่ชัดก่อนเริ่มสร้างระบบ</p></div></div>
+  </div>
+  <div class="bizrow"><span>ธุรกิจที่ทีมเราบริหารอยู่จริง</span><div><i>ร้านป้ายและงานติดตั้ง</i><i>ค่ายฟุตบอลที่ญี่ปุ่น</i><i>เสื้อกีฬาสั่งผลิต</i><i>คลินิกความงาม</i><i>ขายรถโฟล์คลิฟท์</i><i>วางแผนการเงิน</i></div></div>
+  <div class="why">
+    <div><b>ใช้เองก่อนขาย</b>ทุกระบบที่เราเสนอ เราใช้บริหารธุรกิจตัวเองอยู่ทุกวัน รู้ว่าตรงไหนช่วยได้จริง ตรงไหนไม่คุ้ม</div>
+    <div><b>คุยภาษาเจ้าของร้าน</b>เราไม่เริ่มจากศัพท์ไอที เราเริ่มจากคำถามว่าวันนี้คุณเหนื่อยกับเรื่องไหนที่สุด</div>
+    <div><b>ไม่ขายเกินจำเป็น</b>ถ้าปัญหาของคุณแก้ได้ด้วย Google Sheet ธรรมดา เราจะบอกตรงๆ ไม่ขายระบบใหญ่ให้</div>
+  </div>
+</div></section>
 <section id="calc" class="band"><div class="wrap">
   <span class="kick">เครื่องคำนวณ</span><h2>คุณจะได้เวลาคืนเท่าไร</h2>
   <p class="sub">เลือกประเภทธุรกิจ แล้วบอกว่างานแต่ละอย่างกินเวลาคุณวันละประมาณเท่าไร ตัวเลขคำนวณจากที่คุณเลือกเท่านั้น ไม่ใช่ผลรับประกัน</p>
