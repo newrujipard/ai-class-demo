@@ -119,8 +119,8 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
 .band{background:linear-gradient(180deg,#EAF0FA,#F5F7FB)}
 .ico{width:46px;height:46px;border-radius:14px;background:#FFF2DF;display:grid;place-items:center;margin-bottom:4px}.ico svg{width:24px;height:24px;fill:none;stroke:#C46D00;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .vals .card{transition:transform .25s,box-shadow .25s,border-color .25s}.vals .card:hover{transform:translateY(-3px);border-color:rgba(254,148,10,.5);box-shadow:0 18px 40px -26px rgba(1,31,83,.45)}
-.hero{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 82% 46%,rgba(254,148,10,.16),transparent 65%),radial-gradient(900px 600px at 0% 100%,rgba(60,110,200,.25),transparent 60%),var(--ink)}
-.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.hero{position:relative;overflow:hidden;background:var(--ink)}
+.hero:before{display:none;content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
 .hero .wrap{position:relative}
 .sw{box-shadow:0 40px 80px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06)}
 .sw .stage{height:auto;display:grid}.sw .off,.sw .onv{position:static;grid-area:1/1}
@@ -157,18 +157,18 @@ nav.open .mnav{display:flex}
 .av{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--hl);display:grid;place-items:center;font:700 30px Prompt;box-shadow:0 0 0 5px #FFF2DF;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
 .mem h3{font-size:22px;margin:0}.mem .role{display:inline-block;font:600 13px Prompt;color:#C46D00;margin-top:2px}.mem p{color:var(--mute);margin:8px 0 0;font-size:15px}
 .bizrow{margin-top:22px;background:var(--ink);color:#fff;border-radius:20px;padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.bizrow>span{font:600 14px Prompt;color:var(--hl);white-space:nowrap}.bizrow div{display:flex;gap:8px;flex-wrap:wrap}.bizrow i{font-style:normal;font-size:14px;background:rgba(255,255,255,.1);border-radius:99px;padding:5px 12px}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}.why div{border-left:3px solid var(--hl);padding:4px 0 4px 16px;color:var(--mute);font-size:15px}.why b{display:block;font:600 17px Prompt;color:var(--ink);margin-bottom:4px}
+.whyp{max-width:760px;margin:22px 0 0;font-size:17px;line-height:1.75;color:var(--ink)}.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}.why div{border-left:3px solid var(--hl);padding:4px 0 4px 16px;color:var(--mute);font-size:15px}.why b{display:block;font:600 17px Prompt;color:var(--ink);margin-bottom:4px}
 @media(max-width:860px){.team,.why{grid-template-columns:minmax(0,1fr)}.mem{flex-direction:row;align-items:flex-start}.av{width:58px;height:58px;font-size:24px;flex:none}}
 </style></head><body>
 
-<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#calc">คำนวณเวลาที่ได้คืน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">ได้อะไร</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ทำงานยังไง</a><a href="#price">ราคา</a><a href="#class">คลาสเรียน</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">ได้อะไร</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#calc">เวลาที่ได้คืน</a><a href="#how">ทำงานยังไง</a><a href="#price">ราคา</a><a href="#class">คลาสเรียน</a></div></nav>
 
 <header class="hero" id="top"><div class="wrap"><div class="htext">
   <span class="eyebrow">Daily Ops. Real Day Off. · ระบบงานสำหรับ SME</span>
   <h1>จัดระบบงานรายวัน<br><em>ให้เจ้าของได้หยุดจริง</em></h1>
-  <p>ร้านส่วนใหญ่เดินได้เพราะเจ้าของคุมเองทุกจุด เราจัดงานประจำวันให้เป็นระบบที่พอดีกับขั้นตอนงานเดิมของคุณ ให้โปรแกรมปรับตามธุรกิจ ไม่ใช่ให้ธุรกิจปรับตามโปรแกรม ทีมงานแทบไม่ต้องปรับตัว และคุณได้เวลากลับคืนมา</p>
+  <p>ร้านส่วนใหญ่เดินได้เพราะเจ้าของคุมเองทุกเรื่อง เราเอางานที่ทำซ้ำทุกวันมาทำเป็นระบบ โดยใช้ขั้นตอนเดิมที่ร้านทำอยู่แล้ว ให้โปรแกรมปรับตามธุรกิจ ไม่ใช่ให้ธุรกิจปรับตามโปรแกรม พนักงานไม่ต้องเรียนวิธีใหม่ คุณก็มีเวลาไปทำอย่างอื่น</p>
   <a class="btn p" href="#contact">นัดประเมินระบบ</a><a class="btn g" href="#work">ดูผลงาน</a>
-  <div class="fact">ระบบตัวอย่างทุกระบบในหน้านี้ใช้งานจริงในธุรกิจของเราเอง ได้แก่ ร้านป้าย คลินิก ค่ายฟุตบอล และร้านเสื้อกีฬา ข้อมูลที่แสดงเป็นข้อมูลสมมติ</div>
+  <div class="fact">ระบบในหน้านี้เราใช้อยู่จริงกับร้านป้าย คลินิก ค่ายฟุตบอล และร้านเสื้อกีฬาของเราเอง</div>
 </div>
 <div class="sw" id="sw" aria-live="polite">
   <div class="top"><div>ร้านของคุณ · วันนี้<br><small>ตัวอย่างประกอบ</small></div><span class="stat" id="swStat">เจ้าของต้องอยู่ร้าน</span></div>
@@ -195,67 +195,63 @@ nav.open .mnav{display:flex}
 </div></div></header>
 
 <section id="value"><div class="wrap">
-  <span class="kick">ทำไมต้อง DayOps</span><h2>คุณค่าที่ธุรกิจของคุณจะได้รับ</h2>
-  <p class="sub">เราไม่ได้ขายโปรแกรมสำเร็จรูป แต่สร้างระบบจากวิธีทำงานจริงของคุณ</p>
+  <h2>ทำระบบกับเราแล้วได้อะไร</h2>
+  <p class="sub">เราทำระบบจากวิธีที่ร้านคุณทำงานอยู่ทุกวัน ไม่ได้เอาโปรแกรมสำเร็จรูปมาให้ปรับตาม</p>
   <div class="grid vals">
-    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><h3>ได้เวลากลับคืนมา</h3><p>ลดงานบันทึกซ้ำ การสรุปยอดด้วยมือ และการไล่ถามข้อมูลจากหลายคน ให้ทีมมีเวลาทำงานที่สร้างรายได้</p></div>
-    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span><h3>ระบบที่พอดีกับธุรกิจ</h3><p>ออกแบบตามขั้นตอนงานเดิมของคุณ ทีมงานแทบไม่ต้องเปลี่ยนวิธีทำงาน จึงเริ่มใช้งานได้เร็ว</p></div>
-    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><h3>เห็นภาพรวมได้ทุกวัน</h3><p>ผู้บริหารดูยอดขาย งานค้าง และตัวเลขสำคัญได้จากมือถือ โดยไม่ต้องรอรายงานสรุป</p></div>
-    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>ข้อมูลเป็นของคุณ</h3><p>ระบบและข้อมูลทั้งหมดอยู่ในบัญชี Google ของธุรกิจคุณ ไม่มีค่าบริการรายเดือน</p></div>
+    <div class="card"><h3>ได้เวลากลับคืนมา</h3><p>ไม่ต้องจดซ้ำหลายที่ ไม่ต้องนั่งรวมยอดเองตอนดึก ไม่ต้องไล่ถามทีละคนว่างานถึงไหน</p></div>
+    <div class="card"><h3>พนักงานใช้เป็นตั้งแต่วันแรก</h3><p>หน้าจอทำตามขั้นตอนที่ทีมทำอยู่แล้ว เลยไม่ต้องอบรมกันนาน</p></div>
+    <div class="card"><h3>ดูตัวเลขร้านจากมือถือ</h3><p>ยอดขายวันนี้ งานที่ค้าง ของที่ใกล้หมด เปิดดูได้เองตอนไหนก็ได้ ไม่ต้องรอใครสรุปส่งมา</p></div>
+    <div class="card"><h3>ข้อมูลเป็นของคุณ</h3><p>ทุกอย่างอยู่ใน Google ของร้านคุณเอง เลิกจ้างเราแล้วข้อมูลก็ยังอยู่ ไม่บังคับจ่ายรายเดือน</p></div>
   </div>
 </div></section>
 
 
 <section id="score" class="band"><div class="wrap">
-  <span class="kick">แบบทดสอบฟรี · 1 นาที</span><h2>Day Off Score · ถ้าคุณหายไป ร้านเดินต่อได้กี่วัน</h2>
-  <p class="sub">เลือกประเภทธุรกิจ แล้วตอบ 6 ข้อ ใช้เวลาไม่ถึง 1 นาที ผลที่ได้เป็นการประเมินคร่าวๆ จากคำตอบ ในการประเมินระบบเราวัดจากงานจริงหน้าร้าน</p>
+  <h2>ถ้าคุณหายไป ร้านเดินต่อได้กี่วัน</h2>
+  <p class="sub">เราเรียกตัวเลขนี้ว่า Day Off Score ตอบ 6 ข้อ ไม่ถึงนาทีก็รู้ผล เป็นการประเมินคร่าวๆ จากคำตอบ ตัวเลขจริงเราวัดตอนไปดูงานที่ร้าน</p>
   <div class="score">
     <div class="qz" id="qz"></div>
     <div class="sres" id="sres">
       <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="garc" cx="60" cy="60" r="50" fill="none" stroke="#FE940A" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/></svg><div><div class="v" id="gv">?</div><small style="color:#c3cfe6">วันที่ร้านเดินต่อได้<br>โดยไม่มีเจ้าของ</small></div></div>
       <h3 id="sh">เริ่มจากเลือกประเภทธุรกิจ</h3>
-      <p id="sp">คะแนนจะขึ้นทันทีเมื่อตอบครบ พร้อมคำแนะนำว่าควรเริ่มจัดระบบจากตรงไหน</p>
+      <p id="sp">ตอบครบแล้วจะรู้ว่าควรเริ่มจัดระบบจากเรื่องไหนก่อน</p>
       <div class="rec" id="srec" hidden></div>
       <a class="btn p" href="#contact" id="scta" hidden>นัดประเมินระบบ DayOps Check</a>
     </div>
   </div>
 </div></section>
 <section id="work" style="padding-top:0"><div class="wrap">
-  <span class="kick">ระบบที่ใช้งานจริง</span><h2>ผลงานตัวอย่าง</h2>
-  <p class="sub">ทุกระบบเปิดทดลองใช้งานได้โดยไม่ต้องเข้าสู่ระบบ ข้อมูลที่แสดงเป็นข้อมูลสมมติ</p>
+  <h2>ระบบที่เราใช้อยู่จริง</h2>
+  <p class="sub">กดเข้าไปลองใช้ได้เลย ไม่ต้องล็อกอิน ตัวเลขในนั้นเราใส่ข้อมูลสมมติแทนข้อมูลลูกค้าจริง</p>
   <div class="chips" id="wchips"><button class="chip on" data-c="all">ทั้งหมด</button><button class="chip" data-c="svc">คลินิก · ร้านบริการ</button><button class="chip" data-c="sales">ทีมขาย · เอกสาร</button><button class="chip" data-c="shop">ร้านสินค้าสั่งผลิต</button><button class="chip" data-c="trip">ค่าย · ทริป</button></div>
   <div class="grid">
     <a class="card" data-cat="svc" href="clinic.html"><div class="shot"><img src="img/shots/clinic.jpg" loading="lazy" alt=""></div><span class="tag">คลินิก / ความงาม</span><h3>แดชบอร์ดผู้บริหารคลินิก</h3><p>ยอดขาย การจองและประมาณการรายได้ การตลาดแยกตามช่องทาง คอร์สคงเหลือ และผลงานของพนักงาน</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" data-cat="svc" href="calendar.html"><div class="shot"><img src="img/shots/calendar.jpg" loading="lazy" alt=""></div><span class="tag">นัดหมาย</span><h3>ปฏิทินคิวว่างคลินิก</h3><p>แสดงคิวว่างทั้งเดือน เลือกวันเพื่อดูช่วงเวลาว่างทุก 30 นาที และคัดลอกส่งให้ลูกค้าได้ทันที</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" data-cat="sales" href="ops.html"><div class="shot"><img src="img/shots/ops.jpg" loading="lazy" alt=""></div><span class="tag">ทีมขาย / ทีมปฏิบัติการ</span><h3>บอร์ดติดตามงาน</h3><p>ติดตามทุกงานตั้งแต่ลูกค้าขอราคาจนรับชำระครบ พร้อมรายการที่ต้องติดตามประจำวัน และข้อความสำเร็จรูปสำหรับส่ง LINE</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" data-cat="sales" href="docs.html"><div class="shot"><img src="img/shots/docs.jpg" loading="lazy" alt=""></div><span class="tag">ใหม่ · งานเอกสาร</span><h3>ระบบออกเอกสารจากงานบนบอร์ด</h3><p>ใบเสนอราคา ใบวางบิล ใบกำกับ/ใบเสร็จ ใบสั่งซื้อ และ 50 ทวิ ต่อกันได้ในคลิกเดียว พร้อมสรุปส่งสำนักงานบัญชีรายเดือน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="svc" href="calendar.html"><div class="shot"><img src="img/shots/calendar.jpg" loading="lazy" alt=""></div><span class="tag">นัดหมาย</span><h3>ปฏิทินคิวว่างคลินิก</h3><p>ดูคิวว่างทั้งเดือน กดวันไหนก็เห็นช่วงว่างทีละครึ่งชั่วโมง ก๊อปส่งลูกค้าได้เลย</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="sales" href="ops.html"><div class="shot"><img src="img/shots/ops.jpg" loading="lazy" alt=""></div><span class="tag">ทีมขาย / ทีมปฏิบัติการ</span><h3>บอร์ดติดตามงาน</h3><p>เห็นทุกงานตั้งแต่ลูกค้าขอราคาจนจ่ายครบ ทุกเช้ามีรายชื่อลูกค้าที่ต้องตาม และข้อความพร้อมก๊อปส่ง LINE</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="sales" href="docs.html"><div class="shot"><img src="img/shots/docs.jpg" loading="lazy" alt=""></div><span class="tag">ใหม่ · งานเอกสาร</span><h3>ระบบออกเอกสารจากงานบนบอร์ด</h3><p>ทำใบเสนอราคาแล้วกดต่อเป็นใบวางบิล ใบเสร็จ ใบสั่งซื้อ หรือ 50 ทวิ ได้เลย สิ้นเดือนกดสรุปส่งสำนักงานบัญชี</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="svc" href="sign.html"><div class="shot"><img src="img/shots/sign.jpg" loading="lazy" alt=""></div><span class="tag">ร้านบริการ</span><h3>แดชบอร์ดการเงินธุรกิจบริการ</h3><p>รายรับ กำไร และรายจ่ายย้อนหลังหลายปี พร้อมแนวโน้มเฉลี่ย 24 เดือน งานระหว่างดำเนินการ และรายจ่ายแยกหมวด</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="trip" href="camp.html"><div class="shot"><img src="img/shots/camp.jpg" loading="lazy" alt=""></div><span class="tag">ค่าย / ทริปกลุ่ม</span><h3>ระบบบริหารค่ายกีฬาต่างประเทศ</h3><p>ผังที่นั่งพร้อมจุดคุ้มทุน การรับชำระเป็นงวด ประวัติผู้สมัคร ตั๋วเครื่องบิน ชุดและเบอร์ การเงินสองบัญชี และต้นทุนสกุลเงินเยน</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="trip" href="trip.html"><div class="shot"><img src="img/shots/trip.jpg" loading="lazy" alt=""></div><span class="tag">ทริปครอบครัว / กลุ่ม</span><h3>แผนการเดินทางกลุ่ม</h3><p>แผนรายวันพร้อมลิงก์ Google Maps ตั๋ว ที่พัก รถเช่า และการแบ่งค่าใช้จ่ายภายในกลุ่ม</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" data-cat="shop" href="https://n7sportwear.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/shots/jersey.jpg" loading="lazy" alt=""></div><span class="tag real">เว็บจริง · ใช้งานอยู่</span><h3>เว็บออกแบบเสื้อฟุตบอล</h3><p>ลูกค้าออกแบบชุดทีมแบบสามมิติ ทราบราคาทันที และส่งแบบเข้า LINE ของร้าน เว็บไซต์นี้เปิดให้บริการจริง</p><span class="go">เข้าชมเว็บไซต์</span></a>
-    <a class="card" data-cat="shop" href="n7admin.html"><div class="shot"><img src="img/shots/n7admin.jpg" loading="lazy" alt=""></div><span class="tag">ใหม่ · ร้านขายสินค้าสั่งผลิต</span><h3>หลังบ้านร้านเสื้อทีม</h3><p>รับแบบที่ลูกค้าออกแบบจากเว็บ แปลงเป็นออเดอร์ ติดตามขั้นผลิต ตรวจสลิป ออกเอกสารพร้อม QR พร้อมเพย์ และดูว่าลูกค้ามาจากช่องทางไหน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="shop" href="https://n7sportwear.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/shots/jersey.jpg" loading="lazy" alt=""></div><span class="tag real">เว็บจริง · ใช้งานอยู่</span><h3>เว็บออกแบบเสื้อฟุตบอล</h3><p>ลูกค้าออกแบบชุดทีมเองบนเว็บแบบ 3 มิติ เห็นราคาทันที แล้วส่งแบบเข้า LINE ร้าน เว็บนี้มีลูกค้าใช้อยู่จริง</p><span class="go">เข้าชมเว็บไซต์</span></a>
+    <a class="card" data-cat="shop" href="n7admin.html"><div class="shot"><img src="img/shots/n7admin.jpg" loading="lazy" alt=""></div><span class="tag">ใหม่ · ร้านขายสินค้าสั่งผลิต</span><h3>หลังบ้านร้านเสื้อทีม</h3><p>แบบที่ลูกค้าส่งจากเว็บกดเปิดเป็นออเดอร์ได้เลย ดูว่าแต่ละงานผลิตถึงไหน ตรวจสลิป ออกใบเสนอราคาที่มี QR พร้อมเพย์ และดูว่าลูกค้ามาจากช่องทางไหน</p><span class="go">ทดลองใช้งาน</span></a>
   </div>
 </div></section>
 
 
 <section id="team"><div class="wrap">
-  <span class="kick">ทีมงาน</span><h2>เราเป็นเจ้าของธุรกิจ ก่อนจะเป็นที่ปรึกษา</h2>
-  <p class="sub">DayOps เริ่มจากปัญหาของเราเอง ทีมเรามี 3 คน ทุกคนบริหารธุรกิจของตัวเองอยู่ทุกวัน เคยติดอยู่กับงานจุกจิกที่ไม่มีใครทำแทนได้ จนลองสร้างระบบขึ้นมาใช้เอง พอเห็นว่ามันคืนเวลาให้เราได้จริง จึงอยากให้เจ้าของธุรกิจคนอื่นได้ใช้แบบเดียวกัน</p>
+  <h2>เราเป็นเจ้าของร้านเหมือนคุณ</h2>
+  <p class="sub">เรามีกัน 3 คน และยังทำธุรกิจของตัวเองอยู่ทุกวัน เคยเป็นเจ้าของที่ต้องตอบไลน์เอง สรุปยอดเอง ไม่อยู่ร้านแล้วงานสะดุด เลยลองทำระบบมาใช้เองก่อน พอมันช่วยได้จริง ก็อยากเอาไปช่วยร้านอื่นบ้าง</p>
   <div class="team">
-    <div class="mem"><div class="av">น</div><div><h3>นิว</h3><span class="role">ออกแบบและสร้างระบบ</span><p>เจ้าของร้านป้ายและงานติดตั้ง ค่ายฟุตบอลเยาวชนที่ญี่ปุ่น และร้านเสื้อกีฬาสั่งผลิต ระบบตัวอย่างทุกตัวในหน้านี้สร้างขึ้นเพื่อใช้ในธุรกิจของเขาเองก่อน</p></div></div>
-    <div class="mem"><div class="av">ข</div><div><h3>ขนุน</h3><span class="role">การตลาดและงานลูกค้า</span><p>เจ้าของคลินิกความงาม และเติบโตมากับธุรกิจครอบครัวที่ขายรถโฟล์คลิฟท์ เข้าใจทั้งงานบริการหน้าร้านและงานขายแบบ B2B</p></div></div>
-    <div class="mem"><div class="av">จ</div><div><h3>โจ</h3><span class="role">รับโจทย์และดูแลลูกค้า</span><p>นักวางแผนการเงินที่ดูแลลูกค้าเจ้าของธุรกิจมาโดยตรง เป็นคนลงพื้นที่คุยกับคุณ ฟังปัญหาจริง และแปลงเป็นโจทย์ที่ชัดก่อนเริ่มสร้างระบบ</p></div></div>
+    <div class="mem"><div class="av">น</div><div><h3>นิว</h3><span class="role">ออกแบบและสร้างระบบ</span><p>ทำร้านป้ายกับงานติดตั้ง พาเด็กไปค่ายฟุตบอลที่ญี่ปุ่น และมีร้านเสื้อกีฬาสั่งผลิต ระบบในหน้านี้นิวทำขึ้นมาใช้กับร้านตัวเองก่อนทั้งหมด</p></div></div>
+    <div class="mem"><div class="av">ข</div><div><h3>ขนุน</h3><span class="role">การตลาดและงานลูกค้า</span><p>เปิดคลินิกความงาม และโตมากับธุรกิจขายรถโฟล์คลิฟท์ของที่บ้าน เลยรู้ทั้งงานบริการหน้าร้านและงานขายให้บริษัท</p></div></div>
+    <div class="mem"><div class="av">จ</div><div><h3>โจ</h3><span class="role">รับโจทย์และดูแลลูกค้า</span><p>เป็นนักวางแผนการเงิน ลูกค้าส่วนใหญ่เป็นเจ้าของธุรกิจ โจจะเป็นคนไปคุยกับคุณที่ร้าน ฟังว่าติดเรื่องอะไร แล้วสรุปเป็นงานที่ต้องทำก่อนเริ่มสร้างระบบ</p></div></div>
   </div>
   <div class="bizrow"><span>ธุรกิจที่ทีมเราบริหารอยู่จริง</span><div><i>ร้านป้ายและงานติดตั้ง</i><i>ค่ายฟุตบอลที่ญี่ปุ่น</i><i>เสื้อกีฬาสั่งผลิต</i><i>คลินิกความงาม</i><i>ขายรถโฟล์คลิฟท์</i><i>วางแผนการเงิน</i></div></div>
-  <div class="why">
-    <div><b>ใช้เองก่อนขาย</b>ทุกระบบที่เราเสนอ เราใช้บริหารธุรกิจตัวเองอยู่ทุกวัน รู้ว่าตรงไหนช่วยได้จริง ตรงไหนไม่คุ้ม</div>
-    <div><b>คุยภาษาเจ้าของร้าน</b>เราไม่เริ่มจากศัพท์ไอที เราเริ่มจากคำถามว่าวันนี้คุณเหนื่อยกับเรื่องไหนที่สุด</div>
-    <div><b>ไม่ขายเกินจำเป็น</b>ถ้าปัญหาของคุณแก้ได้ด้วย Google Sheet ธรรมดา เราจะบอกตรงๆ ไม่ขายระบบใหญ่ให้</div>
-  </div>
+  <p class="whyp">เราใช้ทุกระบบที่เสนอกับร้านตัวเองอยู่แล้ว เลยรู้ว่าอะไรช่วยได้จริงและอะไรไม่คุ้มทำ คุยกับเราไม่ต้องรู้ศัพท์ไอที เล่าแค่ว่าวันนี้เหนื่อยกับเรื่องไหนที่สุด และถ้า Google Sheet ธรรมดาแก้ได้ เราจะบอกตรงๆ ว่าไม่ต้องจ้างทำระบบใหญ่</p>
 </div></section>
 <section id="calc" class="band"><div class="wrap">
-  <span class="kick">เครื่องคำนวณ</span><h2>คุณจะได้เวลาคืนเท่าไร</h2>
-  <p class="sub">เลือกประเภทธุรกิจ แล้วบอกว่างานแต่ละอย่างกินเวลาคุณวันละประมาณเท่าไร ตัวเลขคำนวณจากที่คุณเลือกเท่านั้น ไม่ใช่ผลรับประกัน</p>
+  <h2>คุณจะได้เวลาคืนเท่าไร</h2>
+  <p class="sub">เลือกประเภทร้าน แล้วกดว่างานแต่ละอย่างกินเวลาคุณวันละเท่าไร ตัวเลขคิดจากที่คุณเลือกเท่านั้น ร้านจริงอาจได้มากหรือน้อยกว่านี้</p>
   <div class="chips" id="cbt" style="margin:0 0 18px"></div>
   <div class="calc">
     <div class="in">
@@ -265,41 +261,41 @@ nav.open .mnav{display:flex}
         <div><h3 class="ch">เงินเดือนเฉลี่ยต่อคน</h3><div class="money"><input id="sal" type="number" min="0" step="500" value="15000" inputmode="numeric"><span>บาท / เดือน</span></div></div>
       </div>
       <div><h3 class="ch">พนักงานแต่ละคนเสียเวลากับงานพวกนี้วันละ</h3><div class="seg seg2" id="sth"><button data-v="0.5">30 นาที</button><button data-v="1" class="on">1 ชม.</button><button data-v="2">2 ชม.</button><button data-v="3">3 ชม.+</button></div></div>
-      <div><h3 class="ch">คาดว่าระบบช่วยลดงานส่วนนี้ได้</h3><div class="seg seg2" id="red"><button data-v="25">น้อย · 25%</button><button data-v="40" class="on">ปานกลาง · 40%</button><button data-v="60">มาก · 60%</button></div><p class="note" style="margin:6px 0 0">งานที่ซ้ำเดิมทุกวัน เช่น ตอบราคามาตรฐาน หรือสรุปยอด มักลดได้มาก</p></div>
+      <div><h3 class="ch">คาดว่าระบบช่วยลดงานส่วนนี้ได้</h3><div class="seg seg2" id="red"><button data-v="25">น้อย · 25%</button><button data-v="40" class="on">ปานกลาง · 40%</button><button data-v="60">มาก · 60%</button></div><p class="note" style="margin:6px 0 0">งานที่ทำซ้ำเหมือนเดิมทุกวัน เช่น ตอบราคาเดิมๆ หรือสรุปยอด มักลดได้เยอะ</p></div>
     </div>
     <div class="out">
       <div class="big"><small>เวลาที่เจ้าของได้คืนต่อเดือน</small><b id="o1"></b><div class="days" id="odays"></div><small id="o1s" style="margin-top:6px"></small></div>
       <div class="mini"><div><small>ค่าแรงพนักงานที่ได้คืน</small><b id="o2"></b><small id="o2s"></small></div><div><small>งานที่กินเวลาคุณมากที่สุด</small><b id="o3" style="font-size:16px;line-height:1.35;display:block;margin-top:4px"></b></div></div>
-      <p class="note" style="margin:0">คิดจาก 26 วันทำงานต่อเดือน 1 วัน = 8 ชั่วโมง ค่าแรงคิดจากสัดส่วนเวลาของเงินเดือน ตัวเลขจริงของร้านคุณวัดใน DayOps Check</p>
+      <p class="note" style="margin:0">คิดเดือนละ 26 วันทำงาน วันละ 8 ชั่วโมง ค่าแรงคิดตามสัดส่วนเวลาจากเงินเดือน</p>
       <a class="btn p" href="#contact" style="text-align:center">ให้เราช่วยวัดจากงานจริง</a>
     </div>
   </div>
 </div></section>
 <section id="fit" style="padding-top:0"><div class="wrap">
-  <span class="kick">ก่อนเริ่มงาน</span><h2>ลูกค้าที่เราดูแล</h2>
-  <p class="sub">เราเน้นธุรกิจขนาดเล็กถึงกลางที่ข้อมูลยังกระจายอยู่หลายที่ เพื่อให้ระบบที่ส่งมอบใช้งานได้จริงตั้งแต่วันแรก</p>
+  <h2>ร้านแบบไหนที่เราช่วยได้</h2>
+  <p class="sub">เราถนัดร้านเล็กถึงกลางที่ข้อมูลยังกระจายอยู่หลายที่ ทั้งในสมุด ในไลน์ และใน Excel</p>
   <div class="fit">
-    <div class="card"><h3>เหมาะสำหรับ</h3><ul><li>ธุรกิจที่ยังบันทึกงานด้วยกระดาษ LINE หรือ Excel หลายไฟล์</li><li>คลินิกความงามและคลินิกเฉพาะทางที่ต้องการติดตามยอดขาย คิวนัด และคอร์สคงเหลือ โดยเราดูแลเฉพาะงานบริหาร ไม่จัดเก็บข้อมูลการรักษา</li><li>ธุรกิจครอบครัวที่อยู่ระหว่างส่งต่อให้คนรุ่นถัดไป</li><li>ผู้บริหารที่ต้องการเห็นตัวเลขสำคัญของธุรกิจได้ด้วยตัวเองทุกวัน</li></ul></div>
-    <div class="card no"><h3>อาจไม่เหมาะสำหรับ</h3><ul><li>องค์กรที่ต้องการระบบ ERP ครบวงจร หรือต้องเชื่อมต่อกับระบบบัญชีหลายระบบ</li><li>งานที่ต้องจัดเก็บข้อมูลส่วนบุคคลที่อ่อนไหวในปริมาณมาก</li><li>ธุรกิจที่ยังไม่มีผู้รับผิดชอบบันทึกข้อมูลเป็นประจำ</li></ul><p style="margin:16px 0 0;font-size:14.5px">หากไม่แน่ใจว่าธุรกิจของคุณเหมาะหรือไม่ สอบถามเราได้ เราจะแนะนำแนวทางที่เหมาะสมให้</p></div>
+    <div class="card"><h3>ช่วยได้มาก</h3><ul><li>ร้านที่ยังจดงานในกระดาษ ในไลน์ หรือ Excel หลายไฟล์</li><li>คลินิกที่อยากดูยอดขาย คิวนัด และคอร์สคงเหลือ (เราทำเฉพาะงานบริหาร ไม่เก็บข้อมูลการรักษา)</li><li>ธุรกิจครอบครัวที่กำลังส่งต่อให้ลูกหลาน</li><li>เจ้าของที่อยากเปิดดูตัวเลขร้านเองได้ทุกวัน</li></ul></div>
+    <div class="card no"><h3>อาจไม่ใช่เรา</h3><ul><li>บริษัทใหญ่ที่ต้องการ ERP เต็มรูปแบบ หรือต้องเชื่อมกับโปรแกรมบัญชีหลายตัว</li><li>งานที่ต้องเก็บข้อมูลส่วนตัวที่อ่อนไหวจำนวนมาก</li><li>ร้านที่ยังไม่มีใครรับหน้าที่จดข้อมูลทุกวัน</li></ul><p style="margin:16px 0 0;font-size:14.5px">ไม่แน่ใจว่าร้านคุณเข้าข่ายไหน ทักมาถามก่อนได้</p></div>
   </div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <span class="kick">4 ขั้นตอน</span><h2>ขั้นตอนการทำงาน</h2>
-  <p class="sub">ทุกโปรเจกต์เริ่มจากการประเมินระบบ (Audit) เพื่อกำหนดขอบเขตและราคาให้ชัดเจนก่อนเริ่มพัฒนา</p>
+  <h2>ทำงานกันยังไง</h2>
+  <p class="sub">ทุกงานเริ่มจากไปดูร้านจริงก่อน สรุปขอบเขตและราคาให้ชัด แล้วค่อยลงมือทำ</p>
   <div class="steps">
-    <div class="step"><h3>ประเมินหน้างาน</h3><p>เข้าศึกษาขั้นตอนงานจริง 1–2 วัน และส่งรายงานปัญหาพร้อมแผนระบบ</p><small>ประมาณ 1 สัปดาห์</small></div>
-    <div class="step"><h3>ออกแบบระบบ</h3><p>กำหนดผู้บันทึกข้อมูลแต่ละส่วน ตัวเลขที่ผู้บริหารต้องการ และหน้าจอการใช้งาน</p></div>
-    <div class="step"><h3>พัฒนาและทดลองใช้</h3><p>พัฒนาแอปบันทึกงานและแดชบอร์ด ให้ทีมทดลองใช้กับงานจริง และปรับจนเหมาะสม</p></div>
-    <div class="step"><h3>ส่งมอบและอบรม</h3><p>ส่งมอบระบบในบัญชี Google ของคุณ พร้อมคู่มือ คลิปสอนงาน และอบรมผู้ดูแลระบบ 1 คน</p></div>
+    <div class="step"><h3>ไปดูร้าน</h3><p>ไปดูงานที่ร้าน 1–2 วัน แล้วสรุปให้ว่าติดตรงไหน ควรทำระบบอะไรก่อน</p><small>ประมาณ 1 สัปดาห์</small></div>
+    <div class="step"><h3>วางระบบ</h3><p>ตกลงกันว่าใครกรอกอะไร เจ้าของอยากเห็นตัวเลขไหน และหน้าจอจะหน้าตาแบบไหน</p></div>
+    <div class="step"><h3>ทำและลองใช้</h3><p>ทำหน้ากรอกงานกับแดชบอร์ด ให้ทีมลองใช้กับงานจริง ติดตรงไหนก็แก้</p></div>
+    <div class="step"><h3>ส่งมอบ</h3><p>ย้ายทุกอย่างเข้า Google ของร้าน ให้คู่มือกับคลิปสอน และสอนคนในร้าน 1 คนให้ดูแลต่อได้</p></div>
   </div>
 </div></section>
 
 <section class="dark" id="price"><div class="wrap">
-  <span class="kick">ราคาชัดเจน</span><h2>แพ็กเกจและอัตราค่าบริการ</h2>
-  <p class="sub">ราคาเหมาตามขอบเขตงาน ชำระครั้งเดียว ไม่มีค่าบริการรายเดือน ราคาสุดท้ายสรุปหลังการประเมินระบบ</p>
+  <h2>ราคา</h2>
+  <p class="sub">ราคาเหมาตามขนาดงาน จ่ายครั้งเดียว ไม่บังคับจ่ายรายเดือน ราคาจริงสรุปหลังไปดูร้าน</p>
   <div class="pk">
-    <div class="card audit"><span class="pn">DayOps Check</span><span class="nm">จุดเริ่มต้น · ทุกโปรเจกต์เริ่มที่นี่</span><h3>ประเมินระบบ + ระบบทดลอง</h3><div class="price">9,900 <small>บาท</small></div><div class="dur">7 วัน</div><p>ศึกษางานหน้าร้าน 1–2 วัน พร้อมรายงานและแผนระบบ และรับระบบทดลอง 1 ชุดจากข้อมูลจริงของร้าน (หน้าบันทึกงาน 1 หน้า + แดชบอร์ด 1 หน้า) ใช้ต่อได้ตลอด ว่าจ้างต่อภายใน 30 วัน หักคืนเต็มจำนวน</p></div>
+    <div class="card audit"><span class="pn">DayOps Check</span><span class="nm">ทุกงานเริ่มที่นี่</span><h3>ประเมินระบบ + ระบบทดลอง</h3><div class="price">9,900 <small>บาท</small></div><div class="dur">7 วัน</div><p>ไปดูงานที่ร้าน 1–2 วัน ได้รายงานกับแผนระบบ และได้ระบบทดลอง 1 ชุดจากข้อมูลจริงของร้าน (หน้ากรอกงาน 1 หน้า + แดชบอร์ด 1 หน้า) เก็บไว้ใช้ได้ตลอด ถ้าจ้างทำต่อภายใน 30 วัน หักค่านี้คืนเต็มจำนวน</p></div>
     <div class="card"><span class="pn">Day Off</span><span class="nm">S · เห็นตัวเลขโดยไม่ต้องอยู่ร้าน</span><h3>งานหลัก 1 ชุด</h3><div class="price">เริ่ม 35,000 <small>บาท</small></div><div class="dur">2–3 สัปดาห์ · รับประกัน 30 วัน</div><p>หน้าบันทึกงานไม่เกิน 3 หน้า แดชบอร์ดเจ้าของ 1 หน้า ผู้ใช้ไม่เกิน 10 คน 1 สาขา</p></div>
     <div class="card"><span class="pn">Weekend Off</span><span class="nm">M · ทั้งร้านใช้ระบบเดียว</span><h3>งานหลัก 2 ชุดขึ้นไป</h3><div class="price">เริ่ม 89,000 <small>บาท</small></div><div class="dur">4–6 สัปดาห์ · รับประกัน 60 วัน</div><p>หน้าบันทึกงานไม่เกิน 10 หน้า แจ้งเตือน LINE สิทธิ์ผู้ใช้ไม่เกิน 3 ระดับ ผู้ใช้ไม่เกิน 30 คน งานหลักที่เพิ่ม ชุดละ 20,000</p></div>
     <div class="card"><span class="pn">Holiday</span><span class="nm">L · หลายสาขา / หลายธุรกิจ</span><h3>2 สาขาขึ้นไป</h3><div class="price">เริ่ม 200,000 <small>บาท</small></div><div class="dur">8–12 สัปดาห์ · รับประกัน 90 วัน</div><p>แดชบอร์ดรวมทุกสาขาหรือทุกธุรกิจ สิทธิ์ผู้ใช้หลายระดับ และเชื่อมต่อระบบเดิม ราคาสรุปหลังการประเมิน</p></div>
@@ -313,25 +309,25 @@ nav.open .mnav{display:flex}
 </div></section>
 
 <section id="class"><div class="wrap">
-  <span class="kick">เรียนทำเอง</span><h2>DayOps Academy · หลักสูตรสำหรับเจ้าของธุรกิจ</h2>
-  <p class="sub">สำหรับผู้ที่ต้องการสร้างระบบด้วยตนเอง เราถ่ายทอดวิธีเดียวกับที่ใช้พัฒนาระบบในธุรกิจของเรา และพร้อมดูแลต่อหากต้องการให้ทีมพัฒนาให้</p>
+  <h2>อยากทำระบบเอง มาเรียนกับเรา</h2>
+  <p class="sub">คลาส DayOps Academy สอนวิธีเดียวกับที่เราใช้ทำระบบให้ร้านตัวเอง เรียนแล้วอยากให้เราทำต่อให้ก็ได้</p>
   <div class="class">
     <div class="steps" style="grid-template-columns:1fr 1fr">
-      <div class="step"><h3>เตรียมข้อมูลใน Google Sheet</h3><p>จัดโครงสร้างตารางให้ทีมบันทึกง่าย และ AI นำไปใช้ได้</p></div>
-      <div class="step"><h3>สร้างแดชบอร์ดด้วย AI</h3><p>เริ่มจากแม่แบบของเรา และกำหนดสิ่งที่ต้องการเห็นเป็นภาษาไทย</p></div>
-      <div class="step"><h3>เชื่อมข้อมูลอัตโนมัติ</h3><p>เมื่อข้อมูลในชีตเปลี่ยน แดชบอร์ดอัปเดตตามทันที</p></div>
-      <div class="step"><h3>เผยแพร่ออนไลน์</h3><p>ได้ลิงก์ของธุรกิจคุณเอง ใช้งานจากมือถือได้ โดยไม่มีค่าใช้จ่ายรายเดือน</p></div>
+      <div class="step"><h3>เตรียมข้อมูลใน Google Sheet</h3><p>จัดตารางให้ทีมกรอกง่าย และ AI อ่านได้</p></div>
+      <div class="step"><h3>สร้างแดชบอร์ดด้วย AI</h3><p>เริ่มจากแม่แบบของเรา แล้วพิมพ์บอก AI เป็นภาษาไทยว่าอยากเห็นอะไร</p></div>
+      <div class="step"><h3>เชื่อมข้อมูลอัตโนมัติ</h3><p>กรอกข้อมูลในชีตแล้ว แดชบอร์ดเปลี่ยนตามเอง</p></div>
+      <div class="step"><h3>เผยแพร่ออนไลน์</h3><p>ได้ลิงก์ของร้านคุณเอง เปิดจากมือถือได้ ไม่มีค่ารายเดือน</p></div>
     </div>
     <div class="offer">
-      <span class="pill">รุ่นแรก · จำกัด 10 ท่าน</span>
-      <div class="price">3,900 <small>บาท / ท่าน · เรียนในห้อง 1 วัน</small></div>
+      <span class="pill">รุ่นแรก รับ 10 คน</span>
+      <div class="price">3,900 <small>บาท / คน · เรียนในห้อง 1 วัน</small></div>
       <ul>
-        <li>ฝึกปฏิบัติกับข้อมูลจริงของธุรกิจคุณ</li>
-        <li>รับแม่แบบและชุดคำสั่ง AI ที่เราใช้งานจริง</li>
-        <li>กลุ่มสอบถามหลังจบหลักสูตร</li>
-        <li>ว่าจ้างประเมินระบบภายใน 30 วันหลังเรียน หักค่าหลักสูตรคืนเต็มจำนวน</li>
+        <li>ลงมือทำกับข้อมูลจริงของร้านคุณ</li>
+        <li>ได้แม่แบบและคำสั่ง AI ชุดที่เราใช้เอง</li>
+        <li>มีกลุ่มไลน์ไว้ถามหลังเรียน</li>
+        <li>จ้างเราไปดูร้านภายใน 30 วันหลังเรียน หักค่าเรียนคืนเต็มจำนวน</li>
       </ul>
-      <p class="note">สิ่งที่ต้องเตรียม: โน้ตบุ๊ก บัญชี Google และบัญชี GitHub · วัน เวลา และสถานที่ จะประกาศเมื่อเปิดรับสมัคร</p>
+      <p class="note">เอาโน้ตบุ๊กมา และสมัคร Google กับ GitHub ไว้ก่อน วัน เวลา และสถานที่จะแจ้งตอนเปิดรับสมัคร</p>
       <a class="btn p" href="#contact" style="width:100%;text-align:center">ลงชื่อแสดงความสนใจ</a>
     </div>
   </div>
@@ -339,8 +335,8 @@ nav.open .mnav{display:flex}
 
 <section class="cta" id="contact"><div class="wrap">
   <img src="img/dayops-logo-white.png" alt="DayOps · Turn Business On" style="width:220px;max-width:60%;margin:0 auto 22px;display:block">
-  <h2>เริ่มต้นด้วยการพูดคุย</h2>
-  <p style="max-width:620px;margin:10px auto 24px">แจ้งประเภทธุรกิจ จำนวนพนักงาน และวิธีบันทึกงานในปัจจุบัน เราจะแนะนำว่าควรเริ่มจากการประเมินระบบหรือจากหลักสูตร</p>
+  <h2>คุยกันก่อน</h2>
+  <p style="max-width:620px;margin:10px auto 24px">เล่าให้ฟังว่าทำธุรกิจอะไร มีพนักงานกี่คน ตอนนี้จดงานกันยังไง เราจะบอกว่าควรเริ่มจากให้เราไปดูร้าน หรือเริ่มจากมาเรียนทำเองก่อน</p>
   <!-- TODO: ใส่ลิงก์ LINE OA และ Facebook เมื่อเปิดช่องทางแล้ว -->
   <div class="soon"><span class="sbtn"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="#06C755"/></svg>LINE Official<em>เร็วๆ นี้</em></span><span class="sbtn"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z" fill="#1877F2"/></svg>Facebook Page<em>เร็วๆ นี้</em></span></div>
 </div></section>
@@ -390,7 +386,7 @@ function res(){const t=ans.reduce((a,b)=>a+b,0),d=t<=2?0:t<=4?1:t<=6?2:t<=8?3:t<
  qz.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qn">ตอบครบแล้ว · ${BT[bt].n}</div><div class="qq">จุดที่ยังผูกอยู่กับเจ้าของ</div><div class="qo">${ans.map((a,i)=>a<2?`<div class="nt"><b class="${a?'g':'r'}">${a?'บางส่วน':'ต้องมีคุณ'}</b>${W[i]}</div>`:'').join('')||'<div class="nt"><b>ดี</b>ทุกเรื่องทีมทำต่อได้เอง</div>'}</div><button class="qback" id="qr">↻ ทำแบบทดสอบใหม่</button>`;
  $('#qr').onclick=()=>{qi=-1;ans=[];rq();$('#gv').innerHTML='?';$('#garc').style.strokeDashoffset=314;$('#sh').textContent='เริ่มจากเลือกประเภทธุรกิจ';$('#sp').textContent='คะแนนจะขึ้นทันทีเมื่อตอบครบ';$('#srec').hidden=$('#scta').hidden=true};
  $('#gv').innerHTML=(d>=7?'7+':d)+' <small>วัน</small>';$('#garc').style.strokeDashoffset=314-314*Math.min(d,7)/7;
- const [h,p,r]=d===0?["ร้านยังหยุดไม่ได้เลยสักวัน","ทุกเรื่องยังวิ่งมาที่คุณ เริ่มจากงานที่กินเวลาที่สุดก่อน มักเป็นการตอบลูกค้าและการสรุปยอด","Day Off · S"]:d<=2?["หยุดได้แบบต้องเปิดมือถือตลอด","ทีมทำงานได้บางส่วน แต่ยังต้องถามคุณเรื่องสำคัญ ระบบงานหลัก 1 ชุดจะปลดล็อกได้มาก","Day Off · S"]:d<=3?["เริ่มหยุดสุดสัปดาห์ได้แล้ว","มีพื้นฐานดี เหลือรวมข้อมูลให้อยู่ที่เดียวและให้ทีมเห็นงานร่วมกัน","Weekend Off · M"]:d<=5?["ร้านเดินเองได้เกือบทั้งสัปดาห์","ส่วนที่เหลือมักเป็นตัวเลขภาพรวมและเอกสาร ที่ทำให้คุณดูจากที่ไหนก็ได้","Weekend Off · M"]:["ร้านพร้อมให้คุณไปเที่ยว","ระบบพร้อมแล้ว ถ้ามีหลายสาขาหรือจะขยายธุรกิจ เราช่วยรวมทุกที่ให้ดูจากหน้าเดียว","Holiday · L"];
+ const [h,p,r]=d===0?["ร้านยังหยุดไม่ได้เลยสักวัน","ทุกเรื่องยังต้องผ่านคุณ เริ่มจากงานที่กินเวลาที่สุดก่อน ส่วนใหญ่คือตอบแชตลูกค้ากับสรุปยอด","Day Off · S"]:d<=2?["หยุดได้แบบต้องเปิดมือถือตลอด","ทีมทำเองได้บางเรื่อง แต่เรื่องสำคัญยังต้องโทรถามคุณ แค่ทำระบบงานหลักชุดเดียวก็หยุดได้มากขึ้นแล้ว","Day Off · S"]:d<=3?["เริ่มหยุดสุดสัปดาห์ได้แล้ว","พื้นฐานดีแล้ว เหลือรวมข้อมูลไว้ที่เดียวให้ทั้งทีมเห็นงานเหมือนกัน","Weekend Off · M"]:d<=5?["ร้านเดินเองได้เกือบทั้งสัปดาห์","ที่เหลือมักเป็นเรื่องตัวเลขกับเอกสาร ทำให้ดูจากมือถือได้ก็ไม่ต้องเข้าร้าน","Weekend Off · M"]:["ร้านพร้อมให้คุณไปเที่ยว","ร้านคุณเป็นระบบแล้ว ถ้ามีหลายสาขาหรือกำลังจะขยาย เราช่วยรวมให้ดูทุกที่ในหน้าเดียวได้","Holiday · L"];
  const dm=BT[bt].demo;
  $('#sh').textContent=h;if(innerWidth<960)$('#sres').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});$('#sp').textContent=p;$('#srec').hidden=$('#scta').hidden=false;$('#srec').innerHTML=`แพ็กเกจที่น่าจะเหมาะ: <b>${r}</b><br><span style="color:#c3cfe6;font-size:14px">ดูระบบตัวอย่างที่ใกล้กับธุรกิจคุณ: <a href="${dm[0]}" style="color:#fff">${dm[1]} →</a></span>`;}
 rq();
