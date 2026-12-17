@@ -139,6 +139,18 @@ nav .links a{position:relative}nav .links a.act{color:var(--ink)}nav .links a.ac
 nav.open .mnav{display:flex}
 @media(max-width:960px){.burger{display:flex}nav .nbtn{margin-left:auto}}
 @media(max-width:560px){nav .nbtn{padding:9px 12px;font-size:13px}.logo img{height:26px}.hero .wrap{padding-top:36px}}
+
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bt button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:left;font:600 15px Prompt;color:var(--ink);cursor:pointer;transition:all .18s}.bt button:hover,.bt button.on{border-color:var(--hl);background:#FFF7EC}
+.ch{font:600 16px Prompt;margin:0 0 10px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task span{font-size:15px}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px;gap:2px;flex-wrap:nowrap;justify-self:start}.seg button{border:0;background:transparent;border-radius:9px;padding:7px 10px;font:500 13.5px "IBM Plex Sans Thai";color:var(--mute);cursor:pointer;white-space:nowrap;transition:all .15s}.seg button:hover{color:var(--ink)}.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 2px 6px -2px rgba(1,31,83,.3)}
+.seg2 button.on{background:var(--ink);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stepper,.money{display:flex;align-items:center;gap:8px}.stepper button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 20px Prompt;color:var(--ink);cursor:pointer}.stepper input{width:64px;text-align:center}
+.stepper input,.money input{height:42px;border:1px solid var(--line);border-radius:12px;font:600 17px Prompt;color:var(--ink);padding:0 10px;background:#fff}.money input{width:130px}.stepper span,.money span{color:var(--mute);font-size:14px}
+.calc .in{gap:22px}.calc .out .btn{margin-top:4px}
+.mini small+b{display:block}
+@media(max-width:700px){.task{grid-template-columns:minmax(0,1fr);gap:6px}.big b{font-size:30px}.row2,.bt{grid-template-columns:1fr}.seg button{padding:7px 8px;font-size:13px}}
 </style></head><body>
 
 <nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#calc">คำนวณเวลาที่ได้คืน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div></nav>
@@ -188,12 +200,12 @@ nav.open .mnav{display:flex}
 
 <section id="score" class="band"><div class="wrap">
   <span class="kick">แบบทดสอบฟรี · 1 นาที</span><h2>Day Off Score · ถ้าคุณหายไป ร้านเดินต่อได้กี่วัน</h2>
-  <p class="sub">ตอบ 6 ข้อ ใช้เวลาไม่ถึง 1 นาที ผลที่ได้เป็นการประเมินคร่าวๆ จากคำตอบ ในการประเมินระบบเราวัดจากงานจริงหน้าร้าน</p>
+  <p class="sub">เลือกประเภทธุรกิจ แล้วตอบ 6 ข้อ ใช้เวลาไม่ถึง 1 นาที ผลที่ได้เป็นการประเมินคร่าวๆ จากคำตอบ ในการประเมินระบบเราวัดจากงานจริงหน้าร้าน</p>
   <div class="score">
     <div class="qz" id="qz"></div>
     <div class="sres" id="sres">
       <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="garc" cx="60" cy="60" r="50" fill="none" stroke="#FE940A" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/></svg><div><div class="v" id="gv">?</div><small style="color:#c3cfe6">วันที่ร้านเดินต่อได้<br>โดยไม่มีเจ้าของ</small></div></div>
-      <h3 id="sh">เริ่มตอบคำถามทางซ้าย</h3>
+      <h3 id="sh">เริ่มจากเลือกประเภทธุรกิจ</h3>
       <p id="sp">คะแนนจะขึ้นทันทีเมื่อตอบครบ พร้อมคำแนะนำว่าควรเริ่มจัดระบบจากตรงไหน</p>
       <div class="rec" id="srec" hidden></div>
       <a class="btn p" href="#contact" id="scta" hidden>นัดประเมินระบบ DayOps Check</a>
@@ -220,19 +232,23 @@ nav.open .mnav{display:flex}
 
 <section id="calc" class="band"><div class="wrap">
   <span class="kick">เครื่องคำนวณ</span><h2>คุณจะได้เวลาคืนเท่าไร</h2>
-  <p class="sub">เลื่อนตัวเลขให้ตรงกับร้านของคุณ ตัวเลขทั้งหมดคำนวณจากค่าที่คุณกรอก ไม่ใช่ผลรับประกัน</p>
+  <p class="sub">เลือกประเภทธุรกิจ แล้วบอกว่างานแต่ละอย่างกินเวลาคุณวันละประมาณเท่าไร ตัวเลขคำนวณจากที่คุณเลือกเท่านั้น ไม่ใช่ผลรับประกัน</p>
+  <div class="chips" id="cbt" style="margin:0 0 18px"></div>
   <div class="calc">
     <div class="in">
-      <div class="rg"><label>ชั่วโมงต่อวันที่คุณใช้กับงานซ้ำๆ <b id="v1"></b></label><input type="range" id="r1" min="0.5" max="8" step="0.5" value="3"><div class="note">ตอบแชตเรื่องเดิม สรุปยอด ทำเอกสาร ไล่ถามงาน</div></div>
-      <div class="rg"><label>พนักงานที่ทำงานแบบเดียวกัน <b id="v2"></b></label><input type="range" id="r2" min="0" max="15" step="1" value="2"></div>
-      <div class="rg"><label>ชั่วโมงต่อวันของพนักงานแต่ละคน <b id="v3"></b></label><input type="range" id="r3" min="0" max="6" step="0.5" value="1.5"></div>
-      <div class="rg"><label>ค่าแรงพนักงานต่อชั่วโมง <b id="v4"></b></label><input type="range" id="r4" min="60" max="500" step="10" value="120"></div>
-      <div class="rg"><label>สมมติว่าระบบช่วยลดงานส่วนนี้ได้ <b id="v5"></b></label><input type="range" id="r5" min="10" max="80" step="5" value="40"></div>
+      <div><h3 class="ch">งานที่คุณทำเองทุกวัน</h3><div id="tasks"></div></div>
+      <div class="row2">
+        <div><h3 class="ch">พนักงานที่ช่วยงานพวกนี้</h3><div class="stepper"><button id="stm" aria-label="ลด">−</button><input id="stf" type="number" min="0" max="30" value="2" inputmode="numeric"><button id="stp" aria-label="เพิ่ม">+</button><span>คน</span></div></div>
+        <div><h3 class="ch">เงินเดือนเฉลี่ยต่อคน</h3><div class="money"><input id="sal" type="number" min="0" step="500" value="15000" inputmode="numeric"><span>บาท / เดือน</span></div></div>
+      </div>
+      <div><h3 class="ch">พนักงานแต่ละคนเสียเวลากับงานพวกนี้วันละ</h3><div class="seg seg2" id="sth"><button data-v="0.5">30 นาที</button><button data-v="1" class="on">1 ชม.</button><button data-v="2">2 ชม.</button><button data-v="3">3 ชม.+</button></div></div>
+      <div><h3 class="ch">คาดว่าระบบช่วยลดงานส่วนนี้ได้</h3><div class="seg seg2" id="red"><button data-v="25">น้อย · 25%</button><button data-v="40" class="on">ปานกลาง · 40%</button><button data-v="60">มาก · 60%</button></div><p class="note" style="margin:6px 0 0">งานที่ซ้ำเดิมทุกวัน เช่น ตอบราคามาตรฐาน หรือสรุปยอด มักลดได้มาก</p></div>
     </div>
     <div class="out">
       <div class="big"><small>เวลาที่เจ้าของได้คืนต่อเดือน</small><b id="o1"></b><div class="days" id="odays"></div><small id="o1s" style="margin-top:6px"></small></div>
-      <div class="mini"><div><small>ชั่วโมงทีมที่ได้คืน / เดือน</small><b id="o2"></b></div><div><small>มูลค่าแรงงาน / ปี</small><b id="o3"></b></div></div>
-      <p class="note" style="margin:0">คิดจาก 26 วันทำงานต่อเดือน 1 วัน = 8 ชั่วโมง ตัวเลขจริงของร้านคุณจะวัดใน DayOps Check ก่อนเริ่มงาน</p>
+      <div class="mini"><div><small>ค่าแรงพนักงานที่ได้คืน</small><b id="o2"></b><small id="o2s"></small></div><div><small>งานที่กินเวลาคุณมากที่สุด</small><b id="o3" style="font-size:16px;line-height:1.35;display:block;margin-top:4px"></b></div></div>
+      <p class="note" style="margin:0">คิดจาก 26 วันทำงานต่อเดือน 1 วัน = 8 ชั่วโมง ค่าแรงคิดจากสัดส่วนเวลาของเงินเดือน ตัวเลขจริงของร้านคุณวัดใน DayOps Check</p>
+      <a class="btn p" href="#contact" style="text-align:center">ให้เราช่วยวัดจากงานจริง</a>
     </div>
   </div>
 </div></section>
@@ -319,32 +335,60 @@ $('#pw').onclick=()=>{touched=true;clearTimeout(timer);set(!sw.classList.contain
 timer=setTimeout(()=>{if(!touched)set(true)},2600);
 /* work filter */
 $$('#wchips .chip').forEach(c=>c.onclick=()=>{$$('#wchips .chip').forEach(x=>x.classList.toggle('on',x===c));$$('#work .card').forEach(k=>k.classList.toggle('hide',c.dataset.c!=='all'&&k.dataset.cat!==c.dataset.c))});
+/* business types (shared) */
+const BT={
+ clinic:{n:"คลินิก · ความงาม",demo:["clinic.html","แดชบอร์ดคลินิก"],tasks:[["ตอบแชตถามราคาและโปรโมชั่น",60],["จัดคิว เลื่อนนัด ยืนยันนัด",30],["สรุปยอดขายและค่ามือพนักงาน",30],["ตามลูกค้าที่คอร์สใกล้หมดหรือหายไป",15],["เช็กสต็อกยาและผลิตภัณฑ์",15]],
+  q:{3:["ลูกค้าที่คอร์สใกล้หมด หรือไม่ได้มานาน",["ระบบเตือนให้ทีมโทรตาม","พนักงานจำได้บ้าง","ไม่มีใครตาม นอกจากคุณ"]],4:["การจองคิวและเลื่อนนัด",["ทีมจัดในระบบที่ทุกคนเห็น","ทีมจัด แต่ต้องถามคุณก่อน","คุณจัดเองทั้งหมด"]]}},
+ retail:{n:"ร้านค้า · ขายส่ง · วัสดุ",demo:["docs.html","ระบบออกเอกสาร"],tasks:[["ตอบแชตเช็กราคาและของในร้าน",60],["เช็กสต็อกและสั่งของ",30],["ทำใบเสนอราคาและบิล",30],["ตามเงินลูกค้าเครดิต",15],["สรุปยอดขายและเงินสด",30]],q:{}},
+ service:{n:"รับงาน · บริการ · ช่าง",demo:["ops.html","บอร์ดติดตามงาน"],tasks:[["ตอบแชตลูกค้าขอราคา",60],["ทำใบเสนอราคา",30],["ตามงานกับช่างและทีม",60],["ตามเงินลูกค้า",15],["สรุปรายรับรายจ่าย",15]],
+  q:{3:["งานที่ส่งให้ช่างหรือทีมทำ",["ทุกคนเห็นสถานะงานในระบบเดียว","ต้องโทรถามทีละคน","มีแค่คุณที่รู้ว่างานไหนถึงไหน"]]}},
+ food:{n:"ร้านอาหาร · คาเฟ่",demo:["sign.html","แดชบอร์ดการเงิน"],tasks:[["ปิดยอดและนับเงินสดสิ้นวัน",30],["เช็กวัตถุดิบและสั่งของ",30],["จัดตารางและวันหยุดพนักงาน",15],["ตอบแชตและออเดอร์เดลิเวอรี",30],["คิดต้นทุนเมนูและกำไร",15]],
+  q:{3:["วัตถุดิบที่ต้องสั่ง",["มีรายการขั้นต่ำ ทีมสั่งเองได้","พนักงานบอกเมื่อนึกได้","รู้ตอนของหมดกลางวันขาย"]],4:["การปิดยอดและเงินสดสิ้นวัน",["ระบบสรุปให้ ตรงทุกวัน","พนักงานสรุป คุณต้องตรวจ","คุณนับและสรุปเอง"]]}},
+ made:{n:"สินค้าสั่งผลิต · ขายออนไลน์",demo:["n7admin.html","หลังบ้านร้านเสื้อทีม"],tasks:[["ตอบแชตลูกค้าและรับแบบ",60],["ทำใบเสนอราคา",30],["ตรวจสลิปและยอดค้างจ่าย",30],["ตามสถานะผลิตกับโรงงาน",30],["สรุปยอดและจัดส่ง",15]],
+  q:{4:["การตรวจสลิปและออกเอกสาร",["ทีมทำในระบบได้เอง","ทีมทำ แต่คุณต้องตรวจทุกครั้ง","คุณทำเองทั้งหมด"]]}},
+ other:{n:"ธุรกิจอื่นๆ",demo:["ops.html","บอร์ดติดตามงาน"],tasks:[["ตอบแชตลูกค้าเรื่องเดิมซ้ำๆ",60],["ทำเอกสาร ใบเสนอราคา บิล",30],["ไล่ถามงานจากทีม",30],["สรุปยอดขายหรือรายรับ",30],["เช็กของหรือทรัพยากร",15]],q:{}}};
+let bt=null;
+function setBT(k){bt=k;$$('#cbt .chip').forEach(c=>c.classList.toggle('on',c.dataset.b===k));buildTasks();}
 /* day off score */
-const Q=[["ถ้าคุณไม่รับโทรศัพท์ 1 วัน ลูกค้ายังได้คำตอบเรื่องราคาและคิวไหม",["ได้ทุกเรื่อง ทีมตอบเองได้","ได้บางเรื่อง","ไม่ได้ ต้องรอคุณ"]],
+const Q0=[["ถ้าคุณไม่รับโทรศัพท์ 1 วัน ลูกค้ายังได้คำตอบเรื่องราคาและคิวไหม",["ได้ทุกเรื่อง ทีมตอบเองได้","ได้บางเรื่อง","ไม่ได้ ต้องรอคุณ"]],
 ["ยอดขายเมื่อวาน คุณรู้ได้อย่างไร",["เปิดดูในมือถือได้ทันที","ต้องถามพนักงาน","ต้องนั่งรวมเอง"]],
 ["งานค้างและลูกค้าที่ต้องตาม ถูกเก็บไว้ที่ไหน",["ในระบบที่ทีมเห็นร่วมกัน","ในหัวหรือสมุดของพนักงานบางคน","ในหัวคุณ หรือกระจายอยู่ในแชต"]],
 ["ของที่ต้องสั่งหรือสต็อกที่ใกล้หมด",["มีระบบเตือนก่อนหมด","พนักงานบอกเมื่อนึกได้","รู้ตอนของหมดแล้ว"]],
 ["ใบเสนอราคา ใบวางบิล และใบเสร็จ",["ทีมออกเองได้ถูกต้อง","ทีมทำ แต่คุณต้องตรวจทุกใบ","คุณทำเองทุกใบ"]],
 ["พนักงานใหม่เรียนงานจากอะไร",["คู่มือหรือขั้นตอนที่เขียนไว้","ถามพนักงานรุ่นพี่","ถามคุณทุกเรื่อง"]]];
-const W=["ตอบลูกค้า","ยอดขาย","การติดตามงาน","สต็อก","เอกสาร","การสอนงาน"];
-let qi=0,ans=[];const qz=$('#qz');
-function rq(){if(qi>=Q.length)return res();const [q,o]=Q[qi];qz.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qn">ข้อ ${qi+1} / ${Q.length}</div><div class="qq">${q}</div><div class="qo">${o.map((t,i)=>`<button data-a="${2-i}">${t}</button>`).join('')}</div>${qi?'<button class="qback" id="qb">← ย้อนกลับ</button>':''}`;
- requestAnimationFrame(()=>qz.querySelector('.qbar i').style.width=(qi/Q.length*100)+'%');
- qz.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ans[qi]=+b.dataset.a;qi++;rq()});const qb=$('#qb');if(qb)qb.onclick=()=>{qi--;rq()};}
-function res(){const t=ans.reduce((a,b)=>a+b,0),d=t<=2?0:t<=4?1:t<=6?2:t<=8?3:t<=10?5:7;
- qz.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qn">ตอบครบแล้ว</div><div class="qq">จุดที่ยังผูกอยู่กับเจ้าของ</div><div class="qo">${ans.map((a,i)=>a<2?`<div class="nt"><b class="${a?'g':'r'}">${a?'บางส่วน':'ต้องมีคุณ'}</b>${W[i]}</div>`:'').join('')||'<div class="nt"><b>ดี</b>ทุกเรื่องทีมทำต่อได้เอง</div>'}</div><button class="qback" id="qr">↻ ทำแบบทดสอบใหม่</button>`;
- $('#qr').onclick=()=>{qi=0;ans=[];rq();$('#gv').innerHTML='?';$('#garc').style.strokeDashoffset=314;$('#sh').textContent='เริ่มตอบคำถามทางซ้าย';$('#sp').textContent='คะแนนจะขึ้นทันทีเมื่อตอบครบ';$('#srec').hidden=$('#scta').hidden=true};
+const W0=["ตอบลูกค้า","ยอดขาย","การติดตามงาน","สต็อก","เอกสาร","การสอนงาน"];
+const QS=()=>Q0.map((q,i)=>(BT[bt].q[i])||q), WS=()=>W0.map((w,i)=>BT[bt].q[i]?BT[bt].q[i][0].replace(/^การ/,'การ'):w);
+let qi=-1,ans=[];const qz=$('#qz');
+function rq(){if(qi<0){qz.innerHTML=`<div class="qbar"><i></i></div><div class="qn">เริ่มต้น</div><div class="qq">ธุรกิจของคุณเป็นแบบไหน</div><div class="bt">${Object.entries(BT).map(([k,v])=>`<button data-b="${k}" class="${bt===k?'on':''}">${v.n}</button>`).join('')}</div><p class="note" style="margin-top:14px">เลือกเพื่อให้คำถามตรงกับงานของคุณ</p>`;
+  qz.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{setBT(b.dataset.b);qi=0;rq()});return;}
+ const Q=QS();if(qi>=Q.length)return res();const [q,o]=Q[qi];qz.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qn">ข้อ ${qi+1} / ${Q.length} · ${BT[bt].n}</div><div class="qq">${q}</div><div class="qo">${o.map((t,i)=>`<button data-a="${2-i}">${t}</button>`).join('')}</div><button class="qback" id="qb">← ย้อนกลับ</button>`;
+ qz.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ans[qi]=+b.dataset.a;qi++;rq()});$('#qb').onclick=()=>{qi--;rq()};}
+function res(){const t=ans.reduce((a,b)=>a+b,0),d=t<=2?0:t<=4?1:t<=6?2:t<=8?3:t<=10?5:7,W=QS().map((q,i)=>BT[bt].q[i]?BT[bt].q[i][0]:W0[i]);
+ qz.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qn">ตอบครบแล้ว · ${BT[bt].n}</div><div class="qq">จุดที่ยังผูกอยู่กับเจ้าของ</div><div class="qo">${ans.map((a,i)=>a<2?`<div class="nt"><b class="${a?'g':'r'}">${a?'บางส่วน':'ต้องมีคุณ'}</b>${W[i]}</div>`:'').join('')||'<div class="nt"><b>ดี</b>ทุกเรื่องทีมทำต่อได้เอง</div>'}</div><button class="qback" id="qr">↻ ทำแบบทดสอบใหม่</button>`;
+ $('#qr').onclick=()=>{qi=-1;ans=[];rq();$('#gv').innerHTML='?';$('#garc').style.strokeDashoffset=314;$('#sh').textContent='เริ่มจากเลือกประเภทธุรกิจ';$('#sp').textContent='คะแนนจะขึ้นทันทีเมื่อตอบครบ';$('#srec').hidden=$('#scta').hidden=true};
  $('#gv').innerHTML=(d>=7?'7+':d)+' <small>วัน</small>';$('#garc').style.strokeDashoffset=314-314*Math.min(d,7)/7;
  const [h,p,r]=d===0?["ร้านยังหยุดไม่ได้เลยสักวัน","ทุกเรื่องยังวิ่งมาที่คุณ เริ่มจากงานที่กินเวลาที่สุดก่อน มักเป็นการตอบลูกค้าและการสรุปยอด","Day Off · S"]:d<=2?["หยุดได้แบบต้องเปิดมือถือตลอด","ทีมทำงานได้บางส่วน แต่ยังต้องถามคุณเรื่องสำคัญ ระบบงานหลัก 1 ชุดจะปลดล็อกได้มาก","Day Off · S"]:d<=3?["เริ่มหยุดสุดสัปดาห์ได้แล้ว","มีพื้นฐานดี เหลือรวมข้อมูลให้อยู่ที่เดียวและให้ทีมเห็นงานร่วมกัน","Weekend Off · M"]:d<=5?["ร้านเดินเองได้เกือบทั้งสัปดาห์","ส่วนที่เหลือมักเป็นตัวเลขภาพรวมและเอกสาร ที่ทำให้คุณดูจากที่ไหนก็ได้","Weekend Off · M"]:["ร้านพร้อมให้คุณไปเที่ยว","ระบบพร้อมแล้ว ถ้ามีหลายสาขาหรือจะขยายธุรกิจ เราช่วยรวมทุกที่ให้ดูจากหน้าเดียว","Holiday · L"];
- $('#sh').textContent=h;if(innerWidth<960)$('#sres').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});$('#sp').textContent=p;$('#srec').hidden=$('#scta').hidden=false;$('#srec').innerHTML=`แพ็กเกจที่น่าจะเหมาะ: <b>${r}</b><br><span style="color:#c3cfe6;font-size:14px">เริ่มจาก DayOps Check เพื่อวัดคะแนนจริงก่อนและหลังวางระบบ</span>`;}
+ const dm=BT[bt].demo;
+ $('#sh').textContent=h;if(innerWidth<960)$('#sres').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});$('#sp').textContent=p;$('#srec').hidden=$('#scta').hidden=false;$('#srec').innerHTML=`แพ็กเกจที่น่าจะเหมาะ: <b>${r}</b><br><span style="color:#c3cfe6;font-size:14px">ดูระบบตัวอย่างที่ใกล้กับธุรกิจคุณ: <a href="${dm[0]}" style="color:#fff">${dm[1]} →</a></span>`;}
 rq();
 /* calculator */
+const MO=[[0,"ไม่ได้ทำ"],[15,"15 นาที"],[30,"30 นาที"],[60,"1 ชม."],[120,"2 ชม.+"]];let TM=[];
 const odays=$('#odays');for(let i=0;i<10;i++)odays.appendChild(document.createElement('i'));
-function calc(){const v=id=>+$(id).value,h=v('#r1'),n=v('#r2'),hs=v('#r3'),w=v('#r4'),p=v('#r5')/100;
- $('#v1').textContent=h+' ชม.';$('#v2').textContent=n+' คน';$('#v3').textContent=hs+' ชม.';$('#v4').textContent='฿'+w;$('#v5').textContent=Math.round(p*100)+'%';
- const oh=h*26*p,days=oh/8,th=n*hs*26*p;$('#o1').innerHTML=`${Math.round(oh)} ชม. <em>≈ ${days.toFixed(1)} วัน</em>`;$('#o1s').textContent=days>=1?`เท่ากับวันหยุดเพิ่ม ${Math.floor(days)} วันทุกเดือน`:'ยังไม่ถึง 1 วันต่อเดือน ลองเริ่มจากงานที่ซ้ำที่สุดก่อน';
- [...odays.children].forEach((d,i)=>d.classList.toggle('on',i<Math.round(days)));$('#o2').textContent=Math.round(th)+' ชม.';$('#o3').textContent='฿'+Math.round(th*w*12).toLocaleString('th-TH');}
-$$('#calc input').forEach(i=>i.oninput=calc);calc();
+$('#cbt').innerHTML=Object.entries(BT).map(([k,v])=>`<button class="chip" data-b="${k}">${v.n}</button>`).join('');
+$$('#cbt .chip').forEach(c=>c.onclick=()=>setBT(c.dataset.b));
+function buildTasks(){const T=BT[bt||'other'].tasks;TM=T.map(t=>t[1]);
+ $('#tasks').innerHTML=T.map((t,i)=>`<div class="task"><span>${t[0]}</span><div class="seg" data-i="${i}">${MO.map(([m,l])=>`<button data-m="${m}" class="${m===TM[i]?'on':''}">${l}</button>`).join('')}</div></div>`).join('');
+ $$('#tasks .seg button').forEach(b=>b.onclick=()=>{const i=+b.parentElement.dataset.i;TM[i]=+b.dataset.m;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));calc()});calc();}
+function seg(id){return +$(id+' .on').dataset.v}
+$$('.seg2').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));calc()}));
+function step(d){const e=$('#stf');e.value=Math.max(0,Math.min(30,(+e.value||0)+d));calc()}
+buildTasks();$('#stm').onclick=()=>step(-1);$('#stp').onclick=()=>step(1);$('#stf').oninput=calc;$('#sal').oninput=calc;
+function calc(){if(!TM.length)return;const p=seg('#red')/100,ownMin=TM.reduce((a,b)=>a+b,0),n=+$('#stf').value||0,sal=+$('#sal').value||0,sh=seg('#sth');
+ const oh=ownMin/60*26*p,days=oh/8;$('#o1').innerHTML=`${Math.round(oh)} ชม. <em>≈ ${days.toFixed(1)} วัน</em>`;
+ $('#o1s').textContent=`ตอนนี้คุณใช้เวลากับงานเหล่านี้วันละ ${ownMin>=60?(ownMin/60).toFixed(1).replace('.0','')+' ชม.':ownMin+' นาที'}`+(days>=1?` · เท่ากับได้วันหยุดเพิ่ม ${Math.floor(days)} วันทุกเดือน`:'');
+ [...odays.children].forEach((d,i)=>d.classList.toggle('on',i<Math.round(days)));
+ const sv=n*sal*(sh*p/8);$('#o2').textContent='฿'+Math.round(sv).toLocaleString('th-TH');$('#o2s').textContent=sal&&sv>=sal*.5?`≈ เงินเดือนพนักงาน ${(sv/sal).toFixed(1)} คน`:'ต่อเดือน';
+ const top=BT[bt||'other'].tasks.map((t,i)=>[t[0],TM[i]]).sort((a,b)=>b[1]-a[1])[0];$('#o3').textContent=top[1]?top[0]:'-';}
 })();
 </script>
 <script>
