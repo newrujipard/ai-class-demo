@@ -111,9 +111,37 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
 @media(max-width:960px){.hero .wrap,.score,.calc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.sw{max-width:460px}}
 @media(max-width:560px){.gauge svg{width:110px;height:110px}.gauge .v{font-size:44px}.big b{font-size:36px}.qq{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.sw .off .nt,.sw:not(.on) .pw .k{animation:none}*{transition-duration:.01s!important}}
+
+/* ---- polish ---- */
+:focus-visible{outline:3px solid var(--hl);outline-offset:3px;border-radius:10px}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 13px Prompt;letter-spacing:.3px;color:#c46d00;margin-bottom:10px}.kick:before{content:"";width:18px;height:3px;border-radius:3px;background:var(--hl)}
+.dark .kick{color:var(--hl)}
+.band{background:linear-gradient(180deg,#EAF0FA,#F5F7FB)}
+.ico{width:46px;height:46px;border-radius:14px;background:#FFF2DF;display:grid;place-items:center;margin-bottom:4px}.ico svg{width:24px;height:24px;fill:none;stroke:#C46D00;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vals .card{transition:transform .25s,box-shadow .25s,border-color .25s}.vals .card:hover{transform:translateY(-3px);border-color:rgba(254,148,10,.5);box-shadow:0 18px 40px -26px rgba(1,31,83,.45)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 82% 46%,rgba(254,148,10,.16),transparent 65%),radial-gradient(900px 600px at 0% 100%,rgba(60,110,200,.25),transparent 60%),var(--ink)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.hero .wrap{position:relative}
+.sw{box-shadow:0 40px 80px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06)}
+.sw .stage{height:auto;display:grid}.sw .off,.sw .onv{position:static;grid-area:1/1}
+.nt.ok{background:#e9f8ef}
+.pk .pn{display:block;font:700 22px Prompt;color:var(--hl);margin-bottom:2px}.pk .card.audit .pn{color:var(--ink)}.pk .nm{display:block;font:500 13.5px "IBM Plex Sans Thai";opacity:.8;min-height:40px}
+.pk .card{transition:transform .25s,border-color .25s}.pk .card:hover{transform:translateY(-4px);border-color:var(--hl)}
+.pk .price{color:#fff}.pk .card.audit .price{color:var(--ink)}
+.fit ul{list-style:none;padding:0}.fit li{position:relative;padding-left:30px}.fit li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#e3f6ec;color:#1d7a46;font:700 12px/20px Prompt;text-align:center}.fit .no li:before{content:"–";background:#eef1f6;color:var(--mute)}
+.step{transition:transform .25s,border-color .25s}.step:hover{transform:translateY(-3px);border-color:rgba(254,148,10,.5)}.step:before{background:var(--hl);color:var(--ink)}
+.offer{box-shadow:0 30px 60px -40px rgba(1,31,83,.5)}
+.soon{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.sbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 18px;font:600 15px Prompt;opacity:.92}.sbtn svg{width:22px;height:22px}.sbtn em{font:600 11.5px Prompt;font-style:normal;background:#FFF2DF;color:#9a5800;border-radius:99px;padding:2px 8px}
+nav .links a{position:relative}nav .links a.act{color:var(--ink)}nav .links a.act:after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:3px;border-radius:3px;background:var(--hl)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer}.burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none;flex-direction:column;padding:6px 24px 16px;border-top:1px solid var(--line);background:#fff}.mnav a{padding:12px 0;color:var(--ink);text-decoration:none;font:500 16px "IBM Plex Sans Thai";border-bottom:1px solid var(--line)}.mnav a:last-child{border:0}
+nav.open .mnav{display:flex}
+@media(max-width:960px){.burger{display:flex}nav .nbtn{margin-left:auto}}
+@media(max-width:560px){nav .nbtn{padding:9px 12px;font-size:13px}.logo img{height:26px}.hero .wrap{padding-top:36px}}
 </style></head><body>
 
-<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#calc">คำนวณเวลาที่ได้คืน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div></nav>
 
 <header class="hero" id="top"><div class="wrap"><div class="htext">
   <span class="eyebrow">Daily Ops. Real Day Off. · ระบบงานสำหรับ SME</span>
@@ -139,6 +167,7 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
         <div class="tile"><small>ใบเสนอราคา</small><b>ทีมออกเอง</b><small>ราคามาตรฐานในระบบ</small></div>
         <div class="tile"><small>สต็อกใกล้หมด</small><b>2 รายการ</b><small>เตือนก่อนของหมด</small></div>
       </div>
+      <div class="nt ok"><b>LINE</b>ลูกค้าได้คำตอบเรื่องราคาและคิวจากทีมทันที</div>
     </div>
   </div>
   <div class="own" id="swOwn">ไม่อยู่ร้าน = งานหยุด</div>
@@ -146,19 +175,19 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
 </div></div></header>
 
 <section id="value"><div class="wrap">
-  <h2>คุณค่าที่ธุรกิจของคุณจะได้รับ</h2>
+  <span class="kick">ทำไมต้อง DayOps</span><h2>คุณค่าที่ธุรกิจของคุณจะได้รับ</h2>
   <p class="sub">เราไม่ได้ขายโปรแกรมสำเร็จรูป แต่สร้างระบบจากวิธีทำงานจริงของคุณ</p>
   <div class="grid vals">
-    <div class="card"><h3>ได้เวลากลับคืนมา</h3><p>ลดงานบันทึกซ้ำ การสรุปยอดด้วยมือ และการไล่ถามข้อมูลจากหลายคน ให้ทีมมีเวลาทำงานที่สร้างรายได้</p></div>
-    <div class="card"><h3>ระบบที่พอดีกับธุรกิจ</h3><p>ออกแบบตามขั้นตอนงานเดิมของคุณ ทีมงานแทบไม่ต้องเปลี่ยนวิธีทำงาน จึงเริ่มใช้งานได้เร็ว</p></div>
-    <div class="card"><h3>เห็นภาพรวมได้ทุกวัน</h3><p>ผู้บริหารดูยอดขาย งานค้าง และตัวเลขสำคัญได้จากมือถือ โดยไม่ต้องรอรายงานสรุป</p></div>
-    <div class="card"><h3>ข้อมูลเป็นของคุณ</h3><p>ระบบและข้อมูลทั้งหมดอยู่ในบัญชี Google ของธุรกิจคุณ ไม่มีค่าบริการรายเดือน</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><h3>ได้เวลากลับคืนมา</h3><p>ลดงานบันทึกซ้ำ การสรุปยอดด้วยมือ และการไล่ถามข้อมูลจากหลายคน ให้ทีมมีเวลาทำงานที่สร้างรายได้</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span><h3>ระบบที่พอดีกับธุรกิจ</h3><p>ออกแบบตามขั้นตอนงานเดิมของคุณ ทีมงานแทบไม่ต้องเปลี่ยนวิธีทำงาน จึงเริ่มใช้งานได้เร็ว</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><h3>เห็นภาพรวมได้ทุกวัน</h3><p>ผู้บริหารดูยอดขาย งานค้าง และตัวเลขสำคัญได้จากมือถือ โดยไม่ต้องรอรายงานสรุป</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>ข้อมูลเป็นของคุณ</h3><p>ระบบและข้อมูลทั้งหมดอยู่ในบัญชี Google ของธุรกิจคุณ ไม่มีค่าบริการรายเดือน</p></div>
   </div>
 </div></section>
 
 
-<section id="score" style="padding-top:0"><div class="wrap">
-  <h2>Day Off Score · ถ้าคุณหายไป ร้านเดินต่อได้กี่วัน</h2>
+<section id="score" class="band"><div class="wrap">
+  <span class="kick">แบบทดสอบฟรี · 1 นาที</span><h2>Day Off Score · ถ้าคุณหายไป ร้านเดินต่อได้กี่วัน</h2>
   <p class="sub">ตอบ 6 ข้อ ใช้เวลาไม่ถึง 1 นาที ผลที่ได้เป็นการประเมินคร่าวๆ จากคำตอบ ในการประเมินระบบเราวัดจากงานจริงหน้าร้าน</p>
   <div class="score">
     <div class="qz" id="qz"></div>
@@ -172,7 +201,7 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
   </div>
 </div></section>
 <section id="work" style="padding-top:0"><div class="wrap">
-  <h2>ผลงานตัวอย่าง</h2>
+  <span class="kick">ระบบที่ใช้งานจริง</span><h2>ผลงานตัวอย่าง</h2>
   <p class="sub">ทุกระบบเปิดทดลองใช้งานได้โดยไม่ต้องเข้าสู่ระบบ ข้อมูลที่แสดงเป็นข้อมูลสมมติ</p>
   <div class="chips" id="wchips"><button class="chip on" data-c="all">ทั้งหมด</button><button class="chip" data-c="svc">คลินิก · ร้านบริการ</button><button class="chip" data-c="sales">ทีมขาย · เอกสาร</button><button class="chip" data-c="shop">ร้านสินค้าสั่งผลิต</button><button class="chip" data-c="trip">ค่าย · ทริป</button></div>
   <div class="grid">
@@ -189,8 +218,8 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
 </div></section>
 
 
-<section id="calc" style="padding-top:0"><div class="wrap">
-  <h2>คุณจะได้เวลาคืนเท่าไร</h2>
+<section id="calc" class="band"><div class="wrap">
+  <span class="kick">เครื่องคำนวณ</span><h2>คุณจะได้เวลาคืนเท่าไร</h2>
   <p class="sub">เลื่อนตัวเลขให้ตรงกับร้านของคุณ ตัวเลขทั้งหมดคำนวณจากค่าที่คุณกรอก ไม่ใช่ผลรับประกัน</p>
   <div class="calc">
     <div class="in">
@@ -207,8 +236,8 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
     </div>
   </div>
 </div></section>
-<section style="padding-top:0"><div class="wrap">
-  <h2>ลูกค้าที่เราดูแล</h2>
+<section id="fit" style="padding-top:0"><div class="wrap">
+  <span class="kick">ก่อนเริ่มงาน</span><h2>ลูกค้าที่เราดูแล</h2>
   <p class="sub">เราเน้นธุรกิจขนาดเล็กถึงกลางที่ข้อมูลยังกระจายอยู่หลายที่ เพื่อให้ระบบที่ส่งมอบใช้งานได้จริงตั้งแต่วันแรก</p>
   <div class="fit">
     <div class="card"><h3>เหมาะสำหรับ</h3><ul><li>ธุรกิจที่ยังบันทึกงานด้วยกระดาษ LINE หรือ Excel หลายไฟล์</li><li>คลินิกความงามและคลินิกเฉพาะทางที่ต้องการติดตามยอดขาย คิวนัด และคอร์สคงเหลือ โดยเราดูแลเฉพาะงานบริหาร ไม่จัดเก็บข้อมูลการรักษา</li><li>ธุรกิจครอบครัวที่อยู่ระหว่างส่งต่อให้คนรุ่นถัดไป</li><li>ผู้บริหารที่ต้องการเห็นตัวเลขสำคัญของธุรกิจได้ด้วยตัวเองทุกวัน</li></ul></div>
@@ -216,8 +245,8 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
   </div>
 </div></section>
 
-<section id="how" style="padding-top:0"><div class="wrap">
-  <h2>ขั้นตอนการทำงาน</h2>
+<section id="how"><div class="wrap">
+  <span class="kick">4 ขั้นตอน</span><h2>ขั้นตอนการทำงาน</h2>
   <p class="sub">ทุกโปรเจกต์เริ่มจากการประเมินระบบ (Audit) เพื่อกำหนดขอบเขตและราคาให้ชัดเจนก่อนเริ่มพัฒนา</p>
   <div class="steps">
     <div class="step"><h3>ประเมินหน้างาน</h3><p>เข้าศึกษาขั้นตอนงานจริง 1–2 วัน และส่งรายงานปัญหาพร้อมแผนระบบ</p><small>ประมาณ 1 สัปดาห์</small></div>
@@ -228,13 +257,13 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
 </div></section>
 
 <section class="dark" id="price"><div class="wrap">
-  <h2>แพ็กเกจและอัตราค่าบริการ</h2>
+  <span class="kick">ราคาชัดเจน</span><h2>แพ็กเกจและอัตราค่าบริการ</h2>
   <p class="sub">ราคาเหมาตามขอบเขตงาน ชำระครั้งเดียว ไม่มีค่าบริการรายเดือน ราคาสุดท้ายสรุปหลังการประเมินระบบ</p>
   <div class="pk">
-    <div class="card audit"><span class="nm">จุดเริ่มต้น · DayOps Check</span><h3>ประเมินระบบ + ระบบทดลอง</h3><div class="price">9,900 <small>บาท</small></div><div class="dur">7 วัน</div><p>ศึกษางานหน้าร้าน 1–2 วัน พร้อมรายงานและแผนระบบ และรับระบบทดลอง 1 ชุดจากข้อมูลจริงของร้าน (หน้าบันทึกงาน 1 หน้า + แดชบอร์ด 1 หน้า) ใช้ต่อได้ตลอด ว่าจ้างต่อภายใน 30 วัน หักคืนเต็มจำนวน</p></div>
-    <div class="card"><span class="nm">Day Off · S · เห็นตัวเลขโดยไม่ต้องอยู่ร้าน</span><h3>งานหลัก 1 ชุด</h3><div class="price">เริ่ม 35,000 <small>บาท</small></div><div class="dur">2–3 สัปดาห์ · รับประกัน 30 วัน</div><p>หน้าบันทึกงานไม่เกิน 3 หน้า แดชบอร์ดเจ้าของ 1 หน้า ผู้ใช้ไม่เกิน 10 คน 1 สาขา</p></div>
-    <div class="card"><span class="nm">Weekend Off · M · ทั้งร้านใช้ระบบเดียว</span><h3>งานหลัก 2 ชุดขึ้นไป</h3><div class="price">เริ่ม 89,000 <small>บาท</small></div><div class="dur">4–6 สัปดาห์ · รับประกัน 60 วัน</div><p>หน้าบันทึกงานไม่เกิน 10 หน้า แจ้งเตือน LINE สิทธิ์ผู้ใช้ไม่เกิน 3 ระดับ ผู้ใช้ไม่เกิน 30 คน งานหลักที่เพิ่ม ชุดละ 20,000</p></div>
-    <div class="card"><span class="nm">Holiday · L · หลายสาขา / หลายธุรกิจ</span><h3>2 สาขาขึ้นไป</h3><div class="price">เริ่ม 200,000 <small>บาท</small></div><div class="dur">8–12 สัปดาห์ · รับประกัน 90 วัน</div><p>แดชบอร์ดรวมทุกสาขาหรือทุกธุรกิจ สิทธิ์ผู้ใช้หลายระดับ และเชื่อมต่อระบบเดิม ราคาสรุปหลังการประเมิน</p></div>
+    <div class="card audit"><span class="pn">DayOps Check</span><span class="nm">จุดเริ่มต้น · ทุกโปรเจกต์เริ่มที่นี่</span><h3>ประเมินระบบ + ระบบทดลอง</h3><div class="price">9,900 <small>บาท</small></div><div class="dur">7 วัน</div><p>ศึกษางานหน้าร้าน 1–2 วัน พร้อมรายงานและแผนระบบ และรับระบบทดลอง 1 ชุดจากข้อมูลจริงของร้าน (หน้าบันทึกงาน 1 หน้า + แดชบอร์ด 1 หน้า) ใช้ต่อได้ตลอด ว่าจ้างต่อภายใน 30 วัน หักคืนเต็มจำนวน</p></div>
+    <div class="card"><span class="pn">Day Off</span><span class="nm">S · เห็นตัวเลขโดยไม่ต้องอยู่ร้าน</span><h3>งานหลัก 1 ชุด</h3><div class="price">เริ่ม 35,000 <small>บาท</small></div><div class="dur">2–3 สัปดาห์ · รับประกัน 30 วัน</div><p>หน้าบันทึกงานไม่เกิน 3 หน้า แดชบอร์ดเจ้าของ 1 หน้า ผู้ใช้ไม่เกิน 10 คน 1 สาขา</p></div>
+    <div class="card"><span class="pn">Weekend Off</span><span class="nm">M · ทั้งร้านใช้ระบบเดียว</span><h3>งานหลัก 2 ชุดขึ้นไป</h3><div class="price">เริ่ม 89,000 <small>บาท</small></div><div class="dur">4–6 สัปดาห์ · รับประกัน 60 วัน</div><p>หน้าบันทึกงานไม่เกิน 10 หน้า แจ้งเตือน LINE สิทธิ์ผู้ใช้ไม่เกิน 3 ระดับ ผู้ใช้ไม่เกิน 30 คน งานหลักที่เพิ่ม ชุดละ 20,000</p></div>
+    <div class="card"><span class="pn">Holiday</span><span class="nm">L · หลายสาขา / หลายธุรกิจ</span><h3>2 สาขาขึ้นไป</h3><div class="price">เริ่ม 200,000 <small>บาท</small></div><div class="dur">8–12 สัปดาห์ · รับประกัน 90 วัน</div><p>แดชบอร์ดรวมทุกสาขาหรือทุกธุรกิจ สิทธิ์ผู้ใช้หลายระดับ และเชื่อมต่อระบบเดิม ราคาสรุปหลังการประเมิน</p></div>
   </div>
   <p class="note" style="color:#bdbdb6;margin-top:14px">งานหลัก 1 ชุด คือกระบวนการที่มีคนบันทึกข้อมูลชุดเดียวกัน เช่น ขายหน้าร้าน สต็อก นัดหมาย หรือติดตามงานขาย หากงานเกินเกณฑ์ข้อใดข้อหนึ่ง จะขยับเป็นไซส์ถัดไป หรือเลือกซื้อเพิ่มเป็นรายการ เช่น หน้าบันทึกงานเพิ่ม หน้าละ 3,000 บาท และแดชบอร์ดเพิ่ม หน้าละ 5,000 บาท</p>
   <div class="terms">
@@ -245,7 +274,7 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
 </div></section>
 
 <section id="class"><div class="wrap">
-  <h2>DayOps Academy · หลักสูตรสำหรับเจ้าของธุรกิจ</h2>
+  <span class="kick">เรียนทำเอง</span><h2>DayOps Academy · หลักสูตรสำหรับเจ้าของธุรกิจ</h2>
   <p class="sub">สำหรับผู้ที่ต้องการสร้างระบบด้วยตนเอง เราถ่ายทอดวิธีเดียวกับที่ใช้พัฒนาระบบในธุรกิจของเรา และพร้อมดูแลต่อหากต้องการให้ทีมพัฒนาให้</p>
   <div class="class">
     <div class="steps" style="grid-template-columns:1fr 1fr">
@@ -274,7 +303,7 @@ input[type=range]{width:100%;accent-color:var(--hl);height:26px}
   <h2>เริ่มต้นด้วยการพูดคุย</h2>
   <p style="max-width:620px;margin:10px auto 24px">แจ้งประเภทธุรกิจ จำนวนพนักงาน และวิธีบันทึกงานในปัจจุบัน เราจะแนะนำว่าควรเริ่มจากการประเมินระบบหรือจากหลักสูตร</p>
   <!-- TODO: ใส่ลิงก์ LINE OA และ Facebook เมื่อเปิดช่องทางแล้ว -->
-  <a class="btn" aria-disabled="true">LINE · เปิดเร็วๆ นี้</a><a class="btn" aria-disabled="true">Facebook · เปิดเร็วๆ นี้</a>
+  <div class="soon"><span class="sbtn"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="#06C755"/></svg>LINE Official<em>เร็วๆ นี้</em></span><span class="sbtn"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z" fill="#1877F2"/></svg>Facebook Page<em>เร็วๆ นี้</em></span></div>
 </div></section>
 
 <footer><div class="wrap" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/dayops-wordmark.png" alt="DayOps" style="height:22px">© DayOps · ข้อมูลในระบบตัวอย่างเป็นข้อมูลสมมติ ยกเว้นเว็บไซต์ออกแบบเสื้อฟุตบอลซึ่งเปิดให้บริการจริง</div></footer>
@@ -317,5 +346,12 @@ function calc(){const v=id=>+$(id).value,h=v('#r1'),n=v('#r2'),hs=v('#r3'),w=v('
  [...odays.children].forEach((d,i)=>d.classList.toggle('on',i<Math.round(days)));$('#o2').textContent=Math.round(th)+' ชม.';$('#o3').textContent='฿'+Math.round(th*w*12).toLocaleString('th-TH');}
 $$('#calc input').forEach(i=>i.oninput=calc);calc();
 })();
+</script>
+<script>
+(()=>{const nav=document.querySelector('nav'),b=document.getElementById('burger');
+b.onclick=()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+document.querySelectorAll('.mnav a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');b.setAttribute('aria-expanded',false)});
+const L=[...document.querySelectorAll('nav .links a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+L.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&io.observe(t)});})();
 </script>
 </body></html>
