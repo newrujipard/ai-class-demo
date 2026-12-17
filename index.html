@@ -53,17 +53,97 @@ footer{padding:28px 0;font-size:13.5px;color:var(--mute);border-top:1px solid va
 @media(max-width:960px){.pk{grid-template-columns:1fr 1fr}.terms,.class,.fit{grid-template-columns:1fr}nav .links{display:none}nav .nbtn{margin-left:auto}}
 @media(max-width:560px){.btn.g{margin:12px 0 0}section{padding:64px 0}.pk{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.hero .wrap>*{animation:in .7s both}.hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(4){animation-delay:.24s}@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+
+/* ---- hero switch ---- */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:48px;align-items:center}
+.sw{background:#fff;color:var(--ink);border-radius:26px;padding:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);position:relative;transition:background .5s}
+.sw .top{display:flex;justify-content:space-between;align-items:center;font:600 14px Prompt}.sw .top small{font:500 12px "IBM Plex Sans Thai";color:var(--mute)}
+.sw .stat{display:inline-flex;align-items:center;gap:6px;font:600 12px Prompt;padding:3px 10px;border-radius:99px;background:#fdecea;color:#c2412d;transition:all .4s}
+.sw .stat:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.sw.on .stat{background:#e3f6ec;color:#1d7a46}
+.sw .stage{position:relative;height:262px;margin:14px 0}
+.sw .off,.sw .onv{position:absolute;inset:0;display:grid;gap:8px;align-content:start;transition:opacity .45s,transform .45s}
+.sw .onv{opacity:0;transform:translateY(10px);pointer-events:none}
+.sw.on .off{opacity:0;transform:translateY(-10px);pointer-events:none}.sw.on .onv{opacity:1;transform:none;pointer-events:auto}
+.nt{display:flex;gap:10px;align-items:center;background:#f4f5f8;border-radius:14px;padding:9px 12px;font-size:14px}
+.nt b{font:600 11px Prompt;color:#fff;background:#06c755;border-radius:6px;padding:2px 6px;flex:none}.nt b.r{background:#e2574c}.nt b.g{background:#8a93a6}
+.sw .off .nt{animation:shake 3.2s infinite}.sw .off .nt:nth-child(2){animation-delay:.4s}.sw .off .nt:nth-child(3){animation-delay:.8s}.sw .off .nt:nth-child(4){animation-delay:1.2s}
+@keyframes shake{0%,90%,100%{transform:none}93%{transform:translateX(-3px)}96%{transform:translateX(3px)}}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:#f4f6fb;border-radius:14px;padding:10px 12px}.tile small{color:var(--mute);font-size:12px;display:block}.tile b{font:700 22px Prompt;display:block}.tile.hl{background:var(--ink);color:#fff}.tile.hl small{color:#b7c3dc}.tile.hl b{color:var(--hl)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:4px}.spark i{flex:1;background:var(--hl);border-radius:3px;height:0;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.sw .own{font:600 14px Prompt;text-align:center;padding:9px;border-radius:12px;background:#f4f5f8;transition:all .4s}.sw.on .own{background:#fff4e3;color:#9a5800}
+.pw{display:flex;align-items:center;gap:14px;margin-top:14px;border:0;background:none;cursor:pointer;width:100%;padding:0;font:inherit;color:inherit;text-align:left}
+.pw .k{width:62px;height:62px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none;transition:all .35s;box-shadow:0 0 0 0 rgba(254,148,10,.6)}
+.pw .k svg{width:28px;height:28px;stroke:#8a93a6;stroke-width:3;fill:none;stroke-linecap:round;transition:stroke .35s}
+.sw:not(.on) .pw .k{animation:pulse 1.8s infinite}.sw.on .pw .k{background:var(--hl)}.sw.on .pw .k svg{stroke:var(--ink)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(254,148,10,.55)}100%{box-shadow:0 0 0 16px rgba(254,148,10,0)}}
+.pw b{font:600 17px Prompt;display:block}.pw small{color:var(--mute)}
+.pw:active .k{transform:scale(.94)}
+/* ---- work ---- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-14px 0 24px}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font:500 14.5px "IBM Plex Sans Thai";cursor:pointer;color:var(--ink);transition:all .2s}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#work .card{padding:0;overflow:hidden}#work .card>:not(.shot){margin-left:22px;margin-right:22px}#work .card .tag{margin-top:18px}#work .card .go{margin-bottom:22px}
+.shot{aspect-ratio:16/10;overflow:hidden;background:var(--soft);border-bottom:1px solid var(--line);position:relative}.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+a.card:hover .shot img{transform:scale(1.04)}
+.shot:after{content:"เปิดดู →";position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;font:600 13px Prompt;padding:6px 12px;border-radius:99px;opacity:0;transform:translateY(6px);transition:all .25s}a.card:hover .shot:after{opacity:1;transform:none}
+#work .card.hide{display:none}
+/* ---- score ---- */
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.qz{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;min-height:390px;display:flex;flex-direction:column}
+.qbar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:18px}.qbar i{display:block;height:100%;background:var(--hl);width:0;transition:width .4s}
+.qn{font:600 13px Prompt;color:var(--mute)}.qq{font:600 21px/1.35 Prompt;margin:6px 0 18px}
+.qo{display:grid;gap:10px}.qo button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;text-align:left;font:500 15.5px "IBM Plex Sans Thai";cursor:pointer;color:var(--ink);transition:all .18s}.qo button:hover{border-color:var(--ink);transform:translateX(3px)}
+.qback{margin-top:auto;padding-top:14px;background:none;border:0;color:var(--mute);cursor:pointer;font:500 14px "IBM Plex Sans Thai";align-self:flex-start}
+.sres{background:var(--ink);color:#fff;border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.sres:after{content:"";position:absolute;right:-70px;bottom:-70px;width:240px;height:240px;border-radius:50%;border:30px solid rgba(254,148,10,.16)}
+.gauge{display:flex;align-items:center;gap:20px}.gauge svg{width:150px;height:150px;flex:none}.gauge .v{font:700 56px/1 Prompt;color:var(--hl)}.gauge .v small{font:500 18px Prompt;color:#fff}
+.sres>*{position:relative;z-index:1}.sres h3{font-size:22px;margin:14px 0 6px}.sres p{color:#c3cfe6;margin:0 0 16px}.sres .btn{align-self:flex-start;position:relative;z-index:1}
+.sres .rec{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:15px}.sres .rec b{color:var(--hl);font-family:Prompt}
+/* ---- calc ---- */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px}
+.calc .in{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:18px}
+.rg label{display:flex;justify-content:space-between;font:500 15px "IBM Plex Sans Thai";margin-bottom:6px}.rg label b{font:600 15px Prompt;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--hl);height:26px}
+.calc .out{background:var(--soft);border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start}
+.big{background:#fff;border-radius:18px;padding:18px 20px}.big small{color:var(--mute);display:block}.big b{font:700 44px/1.1 Prompt;color:var(--ink)}.big b em{font-style:normal;color:var(--hl)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini div{background:#fff;border-radius:16px;padding:14px 16px}.mini small{color:var(--mute);display:block;font-size:13px}.mini b{font:600 22px Prompt}
+.days{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.days i{width:22px;height:22px;border-radius:6px;background:var(--soft);transition:background .3s}.days i.on{background:var(--hl)}
+@media(max-width:960px){.hero .wrap,.score,.calc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.sw{max-width:460px}}
+@media(max-width:560px){.gauge svg{width:110px;height:110px}.gauge .v{font-size:44px}.big b{font-size:36px}.qq{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.sw .off .nt,.sw:not(.on) .pw .k{animation:none}*{transition-duration:.01s!important}}
 </style></head><body>
 
-<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#work">ผลงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><img src="img/dayops-wordmark.png" alt="DayOps"></a><div class="links"><a href="#value">คุณค่าที่ได้รับ</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#how">ขั้นตอน</a><a href="#price">แพ็กเกจ</a><a href="#class">หลักสูตร</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a></div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><div class="wrap"><div class="htext">
   <span class="eyebrow">Daily Ops. Real Day Off. · ระบบงานสำหรับ SME</span>
   <h1>จัดระบบงานรายวัน<br><em>ให้เจ้าของได้หยุดจริง</em></h1>
   <p>ร้านส่วนใหญ่เดินได้เพราะเจ้าของคุมเองทุกจุด เราจัดงานประจำวันให้เป็นระบบที่พอดีกับขั้นตอนงานเดิมของคุณ ให้โปรแกรมปรับตามธุรกิจ ไม่ใช่ให้ธุรกิจปรับตามโปรแกรม ทีมงานแทบไม่ต้องปรับตัว และคุณได้เวลากลับคืนมา</p>
   <a class="btn p" href="#contact">นัดประเมินระบบ</a><a class="btn g" href="#work">ดูผลงาน</a>
   <div class="fact">ระบบตัวอย่างทุกระบบในหน้านี้ใช้งานจริงในธุรกิจของเราเอง ได้แก่ ร้านป้าย คลินิก ค่ายฟุตบอล และร้านเสื้อกีฬา ข้อมูลที่แสดงเป็นข้อมูลสมมติ</div>
-</div></header>
+</div>
+<div class="sw" id="sw" aria-live="polite">
+  <div class="top"><div>ร้านของคุณ · วันนี้<br><small>ตัวอย่างประกอบ</small></div><span class="stat" id="swStat">เจ้าของต้องอยู่ร้าน</span></div>
+  <div class="stage">
+    <div class="off">
+      <div class="nt"><b>LINE</b>ลูกค้าถามราคา 14 ข้อความ รอเจ้าของตอบ</div>
+      <div class="nt"><b>LINE</b>พนักงาน: "งานนี้ต้องส่งวันไหนครับ"</div>
+      <div class="nt"><b class="r">ค้าง</b>ยอดขายเมื่อวานยังไม่ได้สรุป</div>
+      <div class="nt"><b class="g">สต็อก</b>ของหมดตอนลูกค้ามาซื้อ</div>
+      <div class="nt"><b class="r">ค้าง</b>ใบเสนอราคา 3 ใบ รอเจ้าของทำ</div>
+    </div>
+    <div class="onv">
+      <div class="tl">
+        <div class="tile hl"><small>ยอดขายวันนี้</small><b id="swSale">฿0</b><div class="spark" id="swSpark"></div></div>
+        <div class="tile"><small>งานที่ระบบเตือนทีม</small><b>3 งาน</b><small>ส่ง LINE ให้ทีมแล้ว</small></div>
+        <div class="tile"><small>ใบเสนอราคา</small><b>ทีมออกเอง</b><small>ราคามาตรฐานในระบบ</small></div>
+        <div class="tile"><small>สต็อกใกล้หมด</small><b>2 รายการ</b><small>เตือนก่อนของหมด</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="own" id="swOwn">ไม่อยู่ร้าน = งานหยุด</div>
+  <button class="pw" id="pw" type="button" aria-pressed="false"><span class="k"><svg viewBox="0 0 24 24"><path d="M7 6.5a8 8 0 1 0 10 0"/><path d="M12 3v8"/></svg></span><span><b id="pwT">Turn Business On</b><small id="pwS">กดเพื่อดูร้านเดียวกันหลังวางระบบ</small></span></button>
+</div></div></header>
 
 <section id="value"><div class="wrap">
   <h2>คุณค่าที่ธุรกิจของคุณจะได้รับ</h2>
@@ -76,22 +156,57 @@ footer{padding:28px 0;font-size:13.5px;color:var(--mute);border-top:1px solid va
   </div>
 </div></section>
 
+
+<section id="score" style="padding-top:0"><div class="wrap">
+  <h2>Day Off Score · ถ้าคุณหายไป ร้านเดินต่อได้กี่วัน</h2>
+  <p class="sub">ตอบ 6 ข้อ ใช้เวลาไม่ถึง 1 นาที ผลที่ได้เป็นการประเมินคร่าวๆ จากคำตอบ ในการประเมินระบบเราวัดจากงานจริงหน้าร้าน</p>
+  <div class="score">
+    <div class="qz" id="qz"></div>
+    <div class="sres" id="sres">
+      <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="garc" cx="60" cy="60" r="50" fill="none" stroke="#FE940A" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/></svg><div><div class="v" id="gv">?</div><small style="color:#c3cfe6">วันที่ร้านเดินต่อได้<br>โดยไม่มีเจ้าของ</small></div></div>
+      <h3 id="sh">เริ่มตอบคำถามทางซ้าย</h3>
+      <p id="sp">คะแนนจะขึ้นทันทีเมื่อตอบครบ พร้อมคำแนะนำว่าควรเริ่มจัดระบบจากตรงไหน</p>
+      <div class="rec" id="srec" hidden></div>
+      <a class="btn p" href="#contact" id="scta" hidden>นัดประเมินระบบ DayOps Check</a>
+    </div>
+  </div>
+</div></section>
 <section id="work" style="padding-top:0"><div class="wrap">
   <h2>ผลงานตัวอย่าง</h2>
   <p class="sub">ทุกระบบเปิดทดลองใช้งานได้โดยไม่ต้องเข้าสู่ระบบ ข้อมูลที่แสดงเป็นข้อมูลสมมติ</p>
+  <div class="chips" id="wchips"><button class="chip on" data-c="all">ทั้งหมด</button><button class="chip" data-c="svc">คลินิก · ร้านบริการ</button><button class="chip" data-c="sales">ทีมขาย · เอกสาร</button><button class="chip" data-c="shop">ร้านสินค้าสั่งผลิต</button><button class="chip" data-c="trip">ค่าย · ทริป</button></div>
   <div class="grid">
-    <a class="card" href="clinic.html"><span class="tag">คลินิก / ความงาม</span><h3>แดชบอร์ดผู้บริหารคลินิก</h3><p>ยอดขาย การจองและประมาณการรายได้ การตลาดแยกตามช่องทาง คอร์สคงเหลือ และผลงานของพนักงาน</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" href="calendar.html"><span class="tag">นัดหมาย</span><h3>ปฏิทินคิวว่างคลินิก</h3><p>แสดงคิวว่างทั้งเดือน เลือกวันเพื่อดูช่วงเวลาว่างทุก 30 นาที และคัดลอกส่งให้ลูกค้าได้ทันที</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" href="ops.html"><span class="tag">ทีมขาย / ทีมปฏิบัติการ</span><h3>บอร์ดติดตามงาน</h3><p>ติดตามทุกงานตั้งแต่ลูกค้าขอราคาจนรับชำระครบ พร้อมรายการที่ต้องติดตามประจำวัน และข้อความสำเร็จรูปสำหรับส่ง LINE</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" href="docs.html"><span class="tag">ใหม่ · งานเอกสาร</span><h3>ระบบออกเอกสารจากงานบนบอร์ด</h3><p>ใบเสนอราคา ใบวางบิล ใบกำกับ/ใบเสร็จ ใบสั่งซื้อ และ 50 ทวิ ต่อกันได้ในคลิกเดียว พร้อมสรุปส่งสำนักงานบัญชีรายเดือน</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" href="sign.html"><span class="tag">ร้านบริการ</span><h3>แดชบอร์ดการเงินธุรกิจบริการ</h3><p>รายรับ กำไร และรายจ่ายย้อนหลังหลายปี พร้อมแนวโน้มเฉลี่ย 24 เดือน งานระหว่างดำเนินการ และรายจ่ายแยกหมวด</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" href="camp.html"><span class="tag">ค่าย / ทริปกลุ่ม</span><h3>ระบบบริหารค่ายกีฬาต่างประเทศ</h3><p>ผังที่นั่งพร้อมจุดคุ้มทุน การรับชำระเป็นงวด ประวัติผู้สมัคร ตั๋วเครื่องบิน ชุดและเบอร์ การเงินสองบัญชี และต้นทุนสกุลเงินเยน</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" href="trip.html"><span class="tag">ทริปครอบครัว / กลุ่ม</span><h3>แผนการเดินทางกลุ่ม</h3><p>แผนรายวันพร้อมลิงก์ Google Maps ตั๋ว ที่พัก รถเช่า และการแบ่งค่าใช้จ่ายภายในกลุ่ม</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" href="https://n7sportwear.com/" target="_blank" rel="noopener"><span class="tag real">เว็บจริง · ใช้งานอยู่</span><h3>เว็บออกแบบเสื้อฟุตบอล</h3><p>ลูกค้าออกแบบชุดทีมแบบสามมิติ ทราบราคาทันที และส่งแบบเข้า LINE ของร้าน เว็บไซต์นี้เปิดให้บริการจริง</p><span class="go">เข้าชมเว็บไซต์</span></a>
-    <a class="card" href="n7admin.html"><span class="tag">ใหม่ · ร้านขายสินค้าสั่งผลิต</span><h3>หลังบ้านร้านเสื้อทีม</h3><p>รับแบบที่ลูกค้าออกแบบจากเว็บ แปลงเป็นออเดอร์ ติดตามขั้นผลิต ตรวจสลิป ออกเอกสารพร้อม QR พร้อมเพย์ และดูว่าลูกค้ามาจากช่องทางไหน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="svc" href="clinic.html"><div class="shot"><img src="img/shots/clinic.jpg" loading="lazy" alt=""></div><span class="tag">คลินิก / ความงาม</span><h3>แดชบอร์ดผู้บริหารคลินิก</h3><p>ยอดขาย การจองและประมาณการรายได้ การตลาดแยกตามช่องทาง คอร์สคงเหลือ และผลงานของพนักงาน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="svc" href="calendar.html"><div class="shot"><img src="img/shots/calendar.jpg" loading="lazy" alt=""></div><span class="tag">นัดหมาย</span><h3>ปฏิทินคิวว่างคลินิก</h3><p>แสดงคิวว่างทั้งเดือน เลือกวันเพื่อดูช่วงเวลาว่างทุก 30 นาที และคัดลอกส่งให้ลูกค้าได้ทันที</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="sales" href="ops.html"><div class="shot"><img src="img/shots/ops.jpg" loading="lazy" alt=""></div><span class="tag">ทีมขาย / ทีมปฏิบัติการ</span><h3>บอร์ดติดตามงาน</h3><p>ติดตามทุกงานตั้งแต่ลูกค้าขอราคาจนรับชำระครบ พร้อมรายการที่ต้องติดตามประจำวัน และข้อความสำเร็จรูปสำหรับส่ง LINE</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="sales" href="docs.html"><div class="shot"><img src="img/shots/docs.jpg" loading="lazy" alt=""></div><span class="tag">ใหม่ · งานเอกสาร</span><h3>ระบบออกเอกสารจากงานบนบอร์ด</h3><p>ใบเสนอราคา ใบวางบิล ใบกำกับ/ใบเสร็จ ใบสั่งซื้อ และ 50 ทวิ ต่อกันได้ในคลิกเดียว พร้อมสรุปส่งสำนักงานบัญชีรายเดือน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="svc" href="sign.html"><div class="shot"><img src="img/shots/sign.jpg" loading="lazy" alt=""></div><span class="tag">ร้านบริการ</span><h3>แดชบอร์ดการเงินธุรกิจบริการ</h3><p>รายรับ กำไร และรายจ่ายย้อนหลังหลายปี พร้อมแนวโน้มเฉลี่ย 24 เดือน งานระหว่างดำเนินการ และรายจ่ายแยกหมวด</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="trip" href="camp.html"><div class="shot"><img src="img/shots/camp.jpg" loading="lazy" alt=""></div><span class="tag">ค่าย / ทริปกลุ่ม</span><h3>ระบบบริหารค่ายกีฬาต่างประเทศ</h3><p>ผังที่นั่งพร้อมจุดคุ้มทุน การรับชำระเป็นงวด ประวัติผู้สมัคร ตั๋วเครื่องบิน ชุดและเบอร์ การเงินสองบัญชี และต้นทุนสกุลเงินเยน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="trip" href="trip.html"><div class="shot"><img src="img/shots/trip.jpg" loading="lazy" alt=""></div><span class="tag">ทริปครอบครัว / กลุ่ม</span><h3>แผนการเดินทางกลุ่ม</h3><p>แผนรายวันพร้อมลิงก์ Google Maps ตั๋ว ที่พัก รถเช่า และการแบ่งค่าใช้จ่ายภายในกลุ่ม</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="shop" href="https://n7sportwear.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/shots/jersey.jpg" loading="lazy" alt=""></div><span class="tag real">เว็บจริง · ใช้งานอยู่</span><h3>เว็บออกแบบเสื้อฟุตบอล</h3><p>ลูกค้าออกแบบชุดทีมแบบสามมิติ ทราบราคาทันที และส่งแบบเข้า LINE ของร้าน เว็บไซต์นี้เปิดให้บริการจริง</p><span class="go">เข้าชมเว็บไซต์</span></a>
+    <a class="card" data-cat="shop" href="n7admin.html"><div class="shot"><img src="img/shots/n7admin.jpg" loading="lazy" alt=""></div><span class="tag">ใหม่ · ร้านขายสินค้าสั่งผลิต</span><h3>หลังบ้านร้านเสื้อทีม</h3><p>รับแบบที่ลูกค้าออกแบบจากเว็บ แปลงเป็นออเดอร์ ติดตามขั้นผลิต ตรวจสลิป ออกเอกสารพร้อม QR พร้อมเพย์ และดูว่าลูกค้ามาจากช่องทางไหน</p><span class="go">ทดลองใช้งาน</span></a>
   </div>
 </div></section>
 
+
+<section id="calc" style="padding-top:0"><div class="wrap">
+  <h2>คุณจะได้เวลาคืนเท่าไร</h2>
+  <p class="sub">เลื่อนตัวเลขให้ตรงกับร้านของคุณ ตัวเลขทั้งหมดคำนวณจากค่าที่คุณกรอก ไม่ใช่ผลรับประกัน</p>
+  <div class="calc">
+    <div class="in">
+      <div class="rg"><label>ชั่วโมงต่อวันที่คุณใช้กับงานซ้ำๆ <b id="v1"></b></label><input type="range" id="r1" min="0.5" max="8" step="0.5" value="3"><div class="note">ตอบแชตเรื่องเดิม สรุปยอด ทำเอกสาร ไล่ถามงาน</div></div>
+      <div class="rg"><label>พนักงานที่ทำงานแบบเดียวกัน <b id="v2"></b></label><input type="range" id="r2" min="0" max="15" step="1" value="2"></div>
+      <div class="rg"><label>ชั่วโมงต่อวันของพนักงานแต่ละคน <b id="v3"></b></label><input type="range" id="r3" min="0" max="6" step="0.5" value="1.5"></div>
+      <div class="rg"><label>ค่าแรงพนักงานต่อชั่วโมง <b id="v4"></b></label><input type="range" id="r4" min="60" max="500" step="10" value="120"></div>
+      <div class="rg"><label>สมมติว่าระบบช่วยลดงานส่วนนี้ได้ <b id="v5"></b></label><input type="range" id="r5" min="10" max="80" step="5" value="40"></div>
+    </div>
+    <div class="out">
+      <div class="big"><small>เวลาที่เจ้าของได้คืนต่อเดือน</small><b id="o1"></b><div class="days" id="odays"></div><small id="o1s" style="margin-top:6px"></small></div>
+      <div class="mini"><div><small>ชั่วโมงทีมที่ได้คืน / เดือน</small><b id="o2"></b></div><div><small>มูลค่าแรงงาน / ปี</small><b id="o3"></b></div></div>
+      <p class="note" style="margin:0">คิดจาก 26 วันทำงานต่อเดือน 1 วัน = 8 ชั่วโมง ตัวเลขจริงของร้านคุณจะวัดใน DayOps Check ก่อนเริ่มงาน</p>
+    </div>
+  </div>
+</div></section>
 <section style="padding-top:0"><div class="wrap">
   <h2>ลูกค้าที่เราดูแล</h2>
   <p class="sub">เราเน้นธุรกิจขนาดเล็กถึงกลางที่ข้อมูลยังกระจายอยู่หลายที่ เพื่อให้ระบบที่ส่งมอบใช้งานได้จริงตั้งแต่วันแรก</p>
@@ -163,4 +278,44 @@ footer{padding:28px 0;font-size:13.5px;color:var(--mute);border-top:1px solid va
 </div></section>
 
 <footer><div class="wrap" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/dayops-wordmark.png" alt="DayOps" style="height:22px">© DayOps · ข้อมูลในระบบตัวอย่างเป็นข้อมูลสมมติ ยกเว้นเว็บไซต์ออกแบบเสื้อฟุตบอลซึ่งเปิดให้บริการจริง</div></footer>
+<script>
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* hero switch */
+const sw=$('#sw'),sp=$('#swSpark');for(let i=0;i<12;i++)sp.appendChild(document.createElement('i'));
+const H=[30,45,38,60,52,70,48,80,66,90,74,100];let timer,touched=false;
+function count(el,to){const t0=performance.now(),d=RM?1:900;(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent='฿'+Math.round(to*e).toLocaleString('th-TH');if(p<1)requestAnimationFrame(f)})(t0)}
+function set(on){sw.classList.toggle('on',on);$('#pw').setAttribute('aria-pressed',on);$('#swStat').textContent=on?'ร้านเดินเอง':'เจ้าของต้องอยู่ร้าน';$('#swOwn').textContent=on?'เจ้าของ: วันหยุด · ดูตัวเลขจากมือถือได้':'ไม่อยู่ร้าน = งานหยุด';$('#pwT').textContent=on?'Business is On':'Turn Business On';$('#pwS').textContent=on?'กดอีกครั้งเพื่อดูร้านก่อนวางระบบ':'กดเพื่อดูร้านเดียวกันหลังวางระบบ';
+ [...sp.children].forEach((b,i)=>setTimeout(()=>b.style.height=on?H[i]+'%':'0',RM?0:i*45));if(on)count($('#swSale'),18450);}
+$('#pw').onclick=()=>{touched=true;clearTimeout(timer);set(!sw.classList.contains('on'))};
+timer=setTimeout(()=>{if(!touched)set(true)},2600);
+/* work filter */
+$$('#wchips .chip').forEach(c=>c.onclick=()=>{$$('#wchips .chip').forEach(x=>x.classList.toggle('on',x===c));$$('#work .card').forEach(k=>k.classList.toggle('hide',c.dataset.c!=='all'&&k.dataset.cat!==c.dataset.c))});
+/* day off score */
+const Q=[["ถ้าคุณไม่รับโทรศัพท์ 1 วัน ลูกค้ายังได้คำตอบเรื่องราคาและคิวไหม",["ได้ทุกเรื่อง ทีมตอบเองได้","ได้บางเรื่อง","ไม่ได้ ต้องรอคุณ"]],
+["ยอดขายเมื่อวาน คุณรู้ได้อย่างไร",["เปิดดูในมือถือได้ทันที","ต้องถามพนักงาน","ต้องนั่งรวมเอง"]],
+["งานค้างและลูกค้าที่ต้องตาม ถูกเก็บไว้ที่ไหน",["ในระบบที่ทีมเห็นร่วมกัน","ในหัวหรือสมุดของพนักงานบางคน","ในหัวคุณ หรือกระจายอยู่ในแชต"]],
+["ของที่ต้องสั่งหรือสต็อกที่ใกล้หมด",["มีระบบเตือนก่อนหมด","พนักงานบอกเมื่อนึกได้","รู้ตอนของหมดแล้ว"]],
+["ใบเสนอราคา ใบวางบิล และใบเสร็จ",["ทีมออกเองได้ถูกต้อง","ทีมทำ แต่คุณต้องตรวจทุกใบ","คุณทำเองทุกใบ"]],
+["พนักงานใหม่เรียนงานจากอะไร",["คู่มือหรือขั้นตอนที่เขียนไว้","ถามพนักงานรุ่นพี่","ถามคุณทุกเรื่อง"]]];
+const W=["ตอบลูกค้า","ยอดขาย","การติดตามงาน","สต็อก","เอกสาร","การสอนงาน"];
+let qi=0,ans=[];const qz=$('#qz');
+function rq(){if(qi>=Q.length)return res();const [q,o]=Q[qi];qz.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qn">ข้อ ${qi+1} / ${Q.length}</div><div class="qq">${q}</div><div class="qo">${o.map((t,i)=>`<button data-a="${2-i}">${t}</button>`).join('')}</div>${qi?'<button class="qback" id="qb">← ย้อนกลับ</button>':''}`;
+ requestAnimationFrame(()=>qz.querySelector('.qbar i').style.width=(qi/Q.length*100)+'%');
+ qz.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ans[qi]=+b.dataset.a;qi++;rq()});const qb=$('#qb');if(qb)qb.onclick=()=>{qi--;rq()};}
+function res(){const t=ans.reduce((a,b)=>a+b,0),d=t<=2?0:t<=4?1:t<=6?2:t<=8?3:t<=10?5:7;
+ qz.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qn">ตอบครบแล้ว</div><div class="qq">จุดที่ยังผูกอยู่กับเจ้าของ</div><div class="qo">${ans.map((a,i)=>a<2?`<div class="nt"><b class="${a?'g':'r'}">${a?'บางส่วน':'ต้องมีคุณ'}</b>${W[i]}</div>`:'').join('')||'<div class="nt"><b>ดี</b>ทุกเรื่องทีมทำต่อได้เอง</div>'}</div><button class="qback" id="qr">↻ ทำแบบทดสอบใหม่</button>`;
+ $('#qr').onclick=()=>{qi=0;ans=[];rq();$('#gv').innerHTML='?';$('#garc').style.strokeDashoffset=314;$('#sh').textContent='เริ่มตอบคำถามทางซ้าย';$('#sp').textContent='คะแนนจะขึ้นทันทีเมื่อตอบครบ';$('#srec').hidden=$('#scta').hidden=true};
+ $('#gv').innerHTML=(d>=7?'7+':d)+' <small>วัน</small>';$('#garc').style.strokeDashoffset=314-314*Math.min(d,7)/7;
+ const [h,p,r]=d===0?["ร้านยังหยุดไม่ได้เลยสักวัน","ทุกเรื่องยังวิ่งมาที่คุณ เริ่มจากงานที่กินเวลาที่สุดก่อน มักเป็นการตอบลูกค้าและการสรุปยอด","Day Off · S"]:d<=2?["หยุดได้แบบต้องเปิดมือถือตลอด","ทีมทำงานได้บางส่วน แต่ยังต้องถามคุณเรื่องสำคัญ ระบบงานหลัก 1 ชุดจะปลดล็อกได้มาก","Day Off · S"]:d<=3?["เริ่มหยุดสุดสัปดาห์ได้แล้ว","มีพื้นฐานดี เหลือรวมข้อมูลให้อยู่ที่เดียวและให้ทีมเห็นงานร่วมกัน","Weekend Off · M"]:d<=5?["ร้านเดินเองได้เกือบทั้งสัปดาห์","ส่วนที่เหลือมักเป็นตัวเลขภาพรวมและเอกสาร ที่ทำให้คุณดูจากที่ไหนก็ได้","Weekend Off · M"]:["ร้านพร้อมให้คุณไปเที่ยว","ระบบพร้อมแล้ว ถ้ามีหลายสาขาหรือจะขยายธุรกิจ เราช่วยรวมทุกที่ให้ดูจากหน้าเดียว","Holiday · L"];
+ $('#sh').textContent=h;if(innerWidth<960)$('#sres').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});$('#sp').textContent=p;$('#srec').hidden=$('#scta').hidden=false;$('#srec').innerHTML=`แพ็กเกจที่น่าจะเหมาะ: <b>${r}</b><br><span style="color:#c3cfe6;font-size:14px">เริ่มจาก DayOps Check เพื่อวัดคะแนนจริงก่อนและหลังวางระบบ</span>`;}
+rq();
+/* calculator */
+const odays=$('#odays');for(let i=0;i<10;i++)odays.appendChild(document.createElement('i'));
+function calc(){const v=id=>+$(id).value,h=v('#r1'),n=v('#r2'),hs=v('#r3'),w=v('#r4'),p=v('#r5')/100;
+ $('#v1').textContent=h+' ชม.';$('#v2').textContent=n+' คน';$('#v3').textContent=hs+' ชม.';$('#v4').textContent='฿'+w;$('#v5').textContent=Math.round(p*100)+'%';
+ const oh=h*26*p,days=oh/8,th=n*hs*26*p;$('#o1').innerHTML=`${Math.round(oh)} ชม. <em>≈ ${days.toFixed(1)} วัน</em>`;$('#o1s').textContent=days>=1?`เท่ากับวันหยุดเพิ่ม ${Math.floor(days)} วันทุกเดือน`:'ยังไม่ถึง 1 วันต่อเดือน ลองเริ่มจากงานที่ซ้ำที่สุดก่อน';
+ [...odays.children].forEach((d,i)=>d.classList.toggle('on',i<Math.round(days)));$('#o2').textContent=Math.round(th)+' ชม.';$('#o3').textContent='฿'+Math.round(th*w*12).toLocaleString('th-TH');}
+$$('#calc input').forEach(i=>i.oninput=calc);calc();
+})();
+</script>
 </body></html>
