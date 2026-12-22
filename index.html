@@ -195,15 +195,35 @@ input[type=range]{accent-color:var(--hl)}
 .mem .ph span{font:700 64px Prompt;color:var(--hl)}.mem .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .6s}.mem:hover .ph img{transform:scale(1.04)}
 .mem .mt{padding:20px 22px 24px}
 @media(max-width:860px){.mem{flex-direction:column}.mem .ph{aspect-ratio:16/10}}
+
+/* ---- calmer, editorial layout ---- */
+.vals{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 56px;counter-reset:v}
+.vals .card{background:none!important;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0 28px;box-shadow:none!important;transform:none!important}
+.vals .card h3{font-size:21px;display:flex;gap:14px;align-items:baseline}.vals .card h3:before{counter-increment:v;content:"0" counter(v);font:600 14px Prompt;color:var(--mute);letter-spacing:.5px}
+.vals .card p{margin-left:34px}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--navy)}
+.step{background:none!important;border:0;border-radius:0;padding:22px 24px 0 0;transform:none!important}
+.step:before{width:auto;height:auto;border-radius:0;background:none!important;color:var(--mute)!important;font:600 14px Prompt;display:block;content:"ขั้นที่ " counter(s);margin-bottom:8px;place-items:unset}
+.mem:hover,.pk .card:hover,.step:hover,.vals .card:hover{transform:none}
+.tag{background:none!important;padding:0!important;border-radius:0;color:var(--mute);font:500 13px "IBM Plex Sans Thai"!important}
+.shot:after{display:none}
+a.card:hover .shot img{transform:scale(1.02)}
+.go{color:var(--navy)}
+.strip{padding:60px 0}.acad{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid var(--line);border-radius:18px;padding:24px 28px;background:var(--card)}
+.acad h3{font-size:20px;margin:0 0 4px}.acad p{margin:0;color:var(--mute)}
+.btn.ghost2{border:1.5px solid var(--ink);color:var(--ink);background:transparent;white-space:nowrap}
+nav .links{gap:26px}
+@media(max-width:860px){.vals{grid-template-columns:minmax(0,1fr)!important}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acad{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-color-scheme:dark){.steps{border-color:#FE940A}.go{color:var(--hl)}}
 </style></head><body>
 
-<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><picture><source srcset="img/dayops-wordmark-white.png" media="(prefers-color-scheme: dark)"><img src="img/dayops-wordmark.png" alt="DayOps"></picture></a><div class="links"><a href="#value">ได้อะไร</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ทำงานยังไง</a><a href="#price">ราคา</a><a href="#class">คลาสเรียน</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">ได้อะไร</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#calc">เวลาที่ได้คืน</a><a href="#how">ทำงานยังไง</a><a href="#price">ราคา</a><a href="#class">คลาสเรียน</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><picture><source srcset="img/dayops-wordmark-white.png" media="(prefers-color-scheme: dark)"><img src="img/dayops-wordmark.png" alt="DayOps"></picture></a><div class="links"><a href="#value">บริการ</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ขั้นตอน</a><a href="#price">ราคา</a><a href="academy.html">คอร์สเรียน</a></div><a class="nbtn" href="#contact">ติดต่อเรา</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">บริการ</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ขั้นตอน</a><a href="#price">ราคา</a><a href="academy.html">คอร์สเรียน</a><a href="#contact">ติดต่อเรา</a></div></nav>
 
 <header class="hero" id="top"><div class="wrap"><div class="htext">
-  <span class="eyebrow">Daily Ops. Real Day Off. · ระบบงานสำหรับ SME</span>
   <h1>จัดระบบงานรายวัน<br><em>ให้เจ้าของได้หยุดจริง</em></h1>
   <p>ร้านส่วนใหญ่เดินได้เพราะเจ้าของคุมเองทุกเรื่อง เราเอางานที่ทำซ้ำทุกวันมาทำเป็นระบบ โดยใช้ขั้นตอนเดิมที่ร้านทำอยู่แล้ว ให้โปรแกรมปรับตามธุรกิจ ไม่ใช่ให้ธุรกิจปรับตามโปรแกรม พนักงานไม่ต้องเรียนวิธีใหม่ คุณก็มีเวลาไปทำอย่างอื่น</p>
-  <a class="btn p" href="#contact">นัดประเมินระบบ</a><a class="btn g" href="#work">ดูผลงาน</a>
+  <a class="btn p" href="#contact">นัดประเมินระบบ</a><a class="btn g" href="#score">ประเมินร้านฟรี 1 นาที</a>
   <div class="fact">ระบบในหน้านี้เราใช้อยู่จริงกับร้านป้าย คลินิก ค่ายฟุตบอล และร้านเสื้อกีฬาของเราเอง</div>
 </div>
 <div class="sw" id="sw" aria-live="polite">
@@ -231,7 +251,7 @@ input[type=range]{accent-color:var(--hl)}
 </div></div></header>
 
 <section id="value"><div class="wrap">
-  <h2>ทำระบบกับเราแล้วได้อะไร</h2>
+  <h2>สิ่งที่ร้านคุณจะได้</h2>
   <p class="sub">เราทำระบบจากวิธีที่ร้านคุณทำงานอยู่ทุกวัน ไม่ได้เอาโปรแกรมสำเร็จรูปมาให้ปรับตาม</p>
   <div class="grid vals">
     <div class="card"><h3>ได้เวลากลับคืนมา</h3><p>ไม่ต้องจดซ้ำหลายที่ ไม่ต้องนั่งรวมยอดเองตอนดึก ไม่ต้องไล่ถามทีละคนว่างานถึงไหน</p></div>
@@ -264,12 +284,12 @@ input[type=range]{accent-color:var(--hl)}
     <a class="card" data-cat="svc" href="clinic.html"><div class="shot"><img src="img/shots/clinic.jpg" loading="lazy" alt=""></div><span class="tag">คลินิก / ความงาม</span><h3>แดชบอร์ดผู้บริหารคลินิก</h3><p>ยอดขาย การจองและประมาณการรายได้ การตลาดแยกตามช่องทาง คอร์สคงเหลือ และผลงานของพนักงาน</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="svc" href="calendar.html"><div class="shot"><img src="img/shots/calendar.jpg" loading="lazy" alt=""></div><span class="tag">นัดหมาย</span><h3>ปฏิทินคิวว่างคลินิก</h3><p>ดูคิวว่างทั้งเดือน กดวันไหนก็เห็นช่วงว่างทีละครึ่งชั่วโมง ก๊อปส่งลูกค้าได้เลย</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="sales" href="ops.html"><div class="shot"><img src="img/shots/ops.jpg" loading="lazy" alt=""></div><span class="tag">ทีมขาย / ทีมปฏิบัติการ</span><h3>บอร์ดติดตามงาน</h3><p>เห็นทุกงานตั้งแต่ลูกค้าขอราคาจนจ่ายครบ ทุกเช้ามีรายชื่อลูกค้าที่ต้องตาม และข้อความพร้อมก๊อปส่ง LINE</p><span class="go">ทดลองใช้งาน</span></a>
-    <a class="card" data-cat="sales" href="docs.html"><div class="shot"><img src="img/shots/docs.jpg" loading="lazy" alt=""></div><span class="tag">ใหม่ · งานเอกสาร</span><h3>ระบบออกเอกสารจากงานบนบอร์ด</h3><p>ทำใบเสนอราคาแล้วกดต่อเป็นใบวางบิล ใบเสร็จ ใบสั่งซื้อ หรือ 50 ทวิ ได้เลย สิ้นเดือนกดสรุปส่งสำนักงานบัญชี</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="sales" href="docs.html"><div class="shot"><img src="img/shots/docs.jpg" loading="lazy" alt=""></div><span class="tag">งานเอกสาร</span><h3>ระบบออกเอกสารจากงานบนบอร์ด</h3><p>ทำใบเสนอราคาแล้วกดต่อเป็นใบวางบิล ใบเสร็จ ใบสั่งซื้อ หรือ 50 ทวิ ได้เลย สิ้นเดือนกดสรุปส่งสำนักงานบัญชี</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="svc" href="sign.html"><div class="shot"><img src="img/shots/sign.jpg" loading="lazy" alt=""></div><span class="tag">ร้านบริการ</span><h3>แดชบอร์ดการเงินธุรกิจบริการ</h3><p>รายรับ กำไร และรายจ่ายย้อนหลังหลายปี พร้อมแนวโน้มเฉลี่ย 24 เดือน งานระหว่างดำเนินการ และรายจ่ายแยกหมวด</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="trip" href="camp.html"><div class="shot"><img src="img/shots/camp.jpg" loading="lazy" alt=""></div><span class="tag">ค่าย / ทริปกลุ่ม</span><h3>ระบบบริหารค่ายกีฬาต่างประเทศ</h3><p>ผังที่นั่งพร้อมจุดคุ้มทุน การรับชำระเป็นงวด ประวัติผู้สมัคร ตั๋วเครื่องบิน ชุดและเบอร์ การเงินสองบัญชี และต้นทุนสกุลเงินเยน</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="trip" href="trip.html"><div class="shot"><img src="img/shots/trip.jpg" loading="lazy" alt=""></div><span class="tag">ทริปครอบครัว / กลุ่ม</span><h3>แผนการเดินทางกลุ่ม</h3><p>แผนรายวันพร้อมลิงก์ Google Maps ตั๋ว ที่พัก รถเช่า และการแบ่งค่าใช้จ่ายภายในกลุ่ม</p><span class="go">ทดลองใช้งาน</span></a>
     <a class="card" data-cat="shop" href="https://n7sportwear.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/shots/jersey.jpg" loading="lazy" alt=""></div><span class="tag real">เว็บจริง · ใช้งานอยู่</span><h3>เว็บออกแบบเสื้อฟุตบอล</h3><p>ลูกค้าออกแบบชุดทีมเองบนเว็บแบบ 3 มิติ เห็นราคาทันที แล้วส่งแบบเข้า LINE ร้าน เว็บนี้มีลูกค้าใช้อยู่จริง</p><span class="go">เข้าชมเว็บไซต์</span></a>
-    <a class="card" data-cat="shop" href="n7admin.html"><div class="shot"><img src="img/shots/n7admin.jpg" loading="lazy" alt=""></div><span class="tag">ใหม่ · ร้านขายสินค้าสั่งผลิต</span><h3>หลังบ้านร้านเสื้อทีม</h3><p>แบบที่ลูกค้าส่งจากเว็บกดเปิดเป็นออเดอร์ได้เลย ดูว่าแต่ละงานผลิตถึงไหน ตรวจสลิป ออกใบเสนอราคาที่มี QR พร้อมเพย์ และดูว่าลูกค้ามาจากช่องทางไหน</p><span class="go">ทดลองใช้งาน</span></a>
+    <a class="card" data-cat="shop" href="n7admin.html"><div class="shot"><img src="img/shots/n7admin.jpg" loading="lazy" alt=""></div><span class="tag">ร้านขายสินค้าสั่งผลิต</span><h3>หลังบ้านร้านเสื้อทีม</h3><p>แบบที่ลูกค้าส่งจากเว็บกดเปิดเป็นออเดอร์ได้เลย ดูว่าแต่ละงานผลิตถึงไหน ตรวจสลิป ออกใบเสนอราคาที่มี QR พร้อมเพย์ และดูว่าลูกค้ามาจากช่องทางไหน</p><span class="go">ทดลองใช้งาน</span></a>
   </div>
 </div></section>
 
@@ -317,7 +337,7 @@ input[type=range]{accent-color:var(--hl)}
 </div></section>
 
 <section id="how"><div class="wrap">
-  <h2>ทำงานกันยังไง</h2>
+  <h2>ขั้นตอนการทำงาน</h2>
   <p class="sub">ทุกงานเริ่มจากไปดูร้านจริงก่อน สรุปขอบเขตและราคาให้ชัด แล้วค่อยลงมือทำ</p>
   <div class="steps">
     <div class="step"><h3>ไปดูร้าน</h3><p>ไปดูงานที่ร้าน 1–2 วัน แล้วสรุปให้ว่าติดตรงไหน ควรทำระบบอะไรก่อน</p><small>ประมาณ 1 สัปดาห์</small></div>
@@ -344,30 +364,7 @@ input[type=range]{accent-color:var(--hl)}
   </div>
 </div></section>
 
-<section id="class"><div class="wrap">
-  <h2>อยากทำระบบเอง มาเรียนกับเรา</h2>
-  <p class="sub">คลาส DayOps Academy สอนวิธีเดียวกับที่เราใช้ทำระบบให้ร้านตัวเอง เรียนแล้วอยากให้เราทำต่อให้ก็ได้</p>
-  <div class="class">
-    <div class="steps" style="grid-template-columns:1fr 1fr">
-      <div class="step"><h3>เตรียมข้อมูลใน Google Sheet</h3><p>จัดตารางให้ทีมกรอกง่าย และ AI อ่านได้</p></div>
-      <div class="step"><h3>สร้างแดชบอร์ดด้วย AI</h3><p>เริ่มจากแม่แบบของเรา แล้วพิมพ์บอก AI เป็นภาษาไทยว่าอยากเห็นอะไร</p></div>
-      <div class="step"><h3>เชื่อมข้อมูลอัตโนมัติ</h3><p>กรอกข้อมูลในชีตแล้ว แดชบอร์ดเปลี่ยนตามเอง</p></div>
-      <div class="step"><h3>เผยแพร่ออนไลน์</h3><p>ได้ลิงก์ของร้านคุณเอง เปิดจากมือถือได้ ไม่มีค่ารายเดือน</p></div>
-    </div>
-    <div class="offer">
-      <span class="pill">รุ่นแรก รับ 10 คน</span>
-      <div class="price">3,900 <small>บาท / คน · เรียนในห้อง 1 วัน</small></div>
-      <ul>
-        <li>ลงมือทำกับข้อมูลจริงของร้านคุณ</li>
-        <li>ได้แม่แบบและคำสั่ง AI ชุดที่เราใช้เอง</li>
-        <li>มีกลุ่มไลน์ไว้ถามหลังเรียน</li>
-        <li>จ้างเราไปดูร้านภายใน 30 วันหลังเรียน หักค่าเรียนคืนเต็มจำนวน</li>
-      </ul>
-      <p class="note">เอาโน้ตบุ๊กมา และสมัคร Google กับ GitHub ไว้ก่อน วัน เวลา และสถานที่จะแจ้งตอนเปิดรับสมัคร</p>
-      <a class="btn p" href="#contact" style="width:100%;text-align:center">ลงชื่อแสดงความสนใจ</a>
-    </div>
-  </div>
-</div></section>
+<section id="class" class="strip"><div class="wrap"><div class="acad"><div><h3>อยากทำระบบเองก็ได้</h3><p>DayOps Academy คอร์สเรียน 1 วันสำหรับเจ้าของร้าน สอนทำแดชบอร์ดจาก Google Sheet ด้วย AI รุ่นแรก 3,900 บาท รับ 10 คน</p></div><a class="btn ghost2" href="academy.html">ดูรายละเอียดคอร์ส</a></div></div></section>
 
 <section class="cta" id="contact"><div class="wrap">
   <img src="img/dayops-logo-white.png" alt="DayOps · Turn Business On" style="width:220px;max-width:60%;margin:0 auto 22px;display:block">
