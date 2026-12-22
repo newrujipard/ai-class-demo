@@ -190,6 +190,11 @@ nav{background:rgba(7,13,26,.92)}
 input[type=range]{accent-color:var(--hl)}
 .pk .card{background:#132A5C;border-color:#1E3A72}.pk .card.audit{background:var(--card);border:1px solid var(--hl)}.pk .card.audit .nm{color:#FFB24D}
 }
+
+.mem{padding:0;overflow:hidden;gap:0}.mem .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#011F53,#1E3F7A);display:grid;place-items:center;position:relative;overflow:hidden}
+.mem .ph span{font:700 64px Prompt;color:var(--hl)}.mem .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .6s}.mem:hover .ph img{transform:scale(1.04)}
+.mem .mt{padding:20px 22px 24px}
+@media(max-width:860px){.mem{flex-direction:column}.mem .ph{aspect-ratio:16/10}}
 </style></head><body>
 
 <nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><picture><source srcset="img/dayops-wordmark-white.png" media="(prefers-color-scheme: dark)"><img src="img/dayops-wordmark.png" alt="DayOps"></picture></a><div class="links"><a href="#value">ได้อะไร</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ทำงานยังไง</a><a href="#price">ราคา</a><a href="#class">คลาสเรียน</a></div><a class="nbtn" href="#contact">นัดประเมินระบบ</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">ได้อะไร</a><a href="#score">Day Off Score</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#calc">เวลาที่ได้คืน</a><a href="#how">ทำงานยังไง</a><a href="#price">ราคา</a><a href="#class">คลาสเรียน</a></div></nav>
@@ -270,15 +275,15 @@ input[type=range]{accent-color:var(--hl)}
 
 
 <section id="team"><div class="wrap">
-  <h2>เราเป็นเจ้าของร้านเหมือนคุณ</h2>
-  <p class="sub">เรามีกัน 3 คน และยังทำธุรกิจของตัวเองอยู่ทุกวัน เคยเป็นเจ้าของที่ต้องตอบไลน์เอง สรุปยอดเอง ไม่อยู่ร้านแล้วงานสะดุด เลยลองทำระบบมาใช้เองก่อน พอมันช่วยได้จริง ก็อยากเอาไปช่วยร้านอื่นบ้าง</p>
+  <h2>เจ้าของร้าน 3 คน ที่เบื่อการเป็นระบบเอง</h2>
+  <p class="sub">เราทำธุรกิจของตัวเองกันคนละหลายอย่าง เคยเป็นคนที่ปิดมือถือไม่ได้ ไปเที่ยวก็ยังต้องตอบไลน์ลูกค้า เลยเริ่มทำระบบให้ร้านตัวเอง ทุกอย่างที่เสนอให้คุณ เราลองกับเงินตัวเองมาก่อนแล้ว</p>
   <div class="team">
-    <div class="mem"><div class="av">น</div><div><h3>นิว</h3><span class="role">ออกแบบและสร้างระบบ</span><p>ทำร้านป้ายกับงานติดตั้ง พาเด็กไปค่ายฟุตบอลที่ญี่ปุ่น และมีร้านเสื้อกีฬาสั่งผลิต ระบบในหน้านี้นิวทำขึ้นมาใช้กับร้านตัวเองก่อนทั้งหมด</p></div></div>
-    <div class="mem"><div class="av">ข</div><div><h3>ขนุน</h3><span class="role">การตลาดและงานลูกค้า</span><p>เปิดคลินิกความงาม และโตมากับธุรกิจขายรถโฟล์คลิฟท์ของที่บ้าน เลยรู้ทั้งงานบริการหน้าร้านและงานขายให้บริษัท</p></div></div>
-    <div class="mem"><div class="av">จ</div><div><h3>โจ</h3><span class="role">รับโจทย์และดูแลลูกค้า</span><p>เป็นนักวางแผนการเงิน ลูกค้าส่วนใหญ่เป็นเจ้าของธุรกิจ โจจะเป็นคนไปคุยกับคุณที่ร้าน ฟังว่าติดเรื่องอะไร แล้วสรุปเป็นงานที่ต้องทำก่อนเริ่มสร้างระบบ</p></div></div>
+    <div class="mem"><div class="ph"><img src="img/team/new.jpg" alt="นิว" loading="lazy" onerror="this.remove()"><span>น</span></div><div class="mt"><h3>นิว</h3><span class="role">คนสร้างระบบ</span><p>ทำร้านป้ายกับงานติดตั้ง พาเด็กไปเตะบอลที่ญี่ปุ่น และขายเสื้อทีมสั่งผลิต ทุกระบบในหน้านี้นิวทำขึ้นมาใช้กับร้านตัวเองก่อน ใช้ทุกวัน พังเองก็แก้เอง</p></div></div>
+    <div class="mem"><div class="ph"><img src="img/team/khanun.jpg" alt="ขนุน" loading="lazy" onerror="this.remove()"><span>ข</span></div><div class="mt"><h3>ขนุน</h3><span class="role">การตลาดและลูกค้า</span><p>เปิดคลินิกความงาม และโตมากับธุรกิจขายรถโฟล์คลิฟท์ของที่บ้าน รู้ว่าลูกค้าหน้าร้านกับลูกค้าบริษัทคิดไม่เหมือนกัน และต้องคุยกันคนละแบบ</p></div></div>
+    <div class="mem"><div class="ph"><img src="img/team/joe.jpg" alt="โจ" loading="lazy" onerror="this.remove()"><span>จ</span></div><div class="mt"><h3>โจ</h3><span class="role">คนที่ไปนั่งคุยกับคุณ</span><p>นักวางแผนการเงินที่ลูกค้าส่วนใหญ่เป็นเจ้าของธุรกิจ ฟังปัญหาร้านมาเยอะ โจจะไปที่ร้านคุณ ฟังว่าติดตรงไหน แล้วสรุปเป็นงานที่ทำได้จริงก่อนเริ่มสร้างอะไร</p></div></div>
   </div>
   <div class="bizrow"><span>ธุรกิจที่ทีมเราบริหารอยู่จริง</span><div><i>ร้านป้ายและงานติดตั้ง</i><i>ค่ายฟุตบอลที่ญี่ปุ่น</i><i>เสื้อกีฬาสั่งผลิต</i><i>คลินิกความงาม</i><i>ขายรถโฟล์คลิฟท์</i><i>วางแผนการเงิน</i></div></div>
-  <p class="whyp">เราใช้ทุกระบบที่เสนอกับร้านตัวเองอยู่แล้ว เลยรู้ว่าอะไรช่วยได้จริงและอะไรไม่คุ้มทำ คุยกับเราไม่ต้องรู้ศัพท์ไอที เล่าแค่ว่าวันนี้เหนื่อยกับเรื่องไหนที่สุด และถ้า Google Sheet ธรรมดาแก้ได้ เราจะบอกตรงๆ ว่าไม่ต้องจ้างทำระบบใหญ่</p>
+  <p class="whyp">เราไม่เสนอระบบที่ตัวเองไม่ได้ใช้ และถ้า Google Sheet ธรรมดาแก้ปัญหาของคุณได้ เราจะบอกตรงๆ ว่าไม่ต้องจ้างเรา</p>
 </div></section>
 <section id="calc" class="band"><div class="wrap">
   <h2>คุณจะได้เวลาคืนเท่าไร</h2>
