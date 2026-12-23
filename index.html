@@ -216,10 +216,19 @@ nav .links{gap:26px}
 @media(max-width:860px){.vals{grid-template-columns:minmax(0,1fr)!important}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acad{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-color-scheme:dark){.steps{border-color:#FE940A}.go{color:var(--hl)}}
-.film{margin:0;position:relative;justify-self:end;width:100%;max-width:440px;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#EEE6DC}
-.film video{width:100%;height:100%;object-fit:cover;display:block}
-.film button{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(1,31,83,.62);display:grid;place-items:center;cursor:pointer}.film button svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:960px){.film{justify-self:start}}
+/* ---- story film ---- */
+.hero{display:block;min-height:0}.hero .wrap{display:block;padding-top:52px;padding-bottom:52px}
+.htext{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:56px;align-items:end}.htext h1{font-size:clamp(34px,4.3vw,54px)}.htext p{font-size:17px;margin:0;grid-row:1;grid-column:2}.htext .acts{margin-top:26px}.htext .fact{margin:26px 0 0}
+.story{margin-top:40px}
+.film{margin:0;position:relative;border-radius:24px;overflow:hidden;background:#EEE6DC}
+.film video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.cap{position:absolute;left:5%;top:13%;width:38%;color:#011F53;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.cap.on{opacity:1;visibility:visible}.cap.w{color:#fff}
+.cap h2{font-size:clamp(24px,3.1vw,38px);margin:0 0 14px}.hero .cap p{font-size:clamp(15px,1.5vw,18px);line-height:1.7;margin:0;color:inherit;max-width:none}
+#fp{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(1,31,83,.62);display:grid;place-items:center;cursor:pointer}#fp svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chap{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:10px}.chap button{background:none;border:0;padding:10px 0;min-height:44px;color:#b4c0d8;font:500 15px "IBM Plex Sans Thai";text-align:left;cursor:pointer}.chap button:hover,.chap .on{color:#fff}
+.chap i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-bottom:9px}.chap b{display:block;height:100%;width:100%;background:var(--hl);transform:scaleX(0);transform-origin:0 0}
+@media(max-width:960px){.htext{display:block}.htext p{margin:18px 0 0}}
+@media(max-width:700px){.hero .wrap{padding-top:36px;padding-bottom:36px}.story{margin-top:32px}.film{background:none;border-radius:0;overflow:visible}.film video{aspect-ratio:1/1;object-position:84% 50%;border-radius:20px}.caps{display:grid;margin-top:16px}.cap,.cap.w{position:static;width:auto;grid-area:1/1;color:#fff}.cap h2{margin-bottom:8px;font-size:24px}.hero .cap p{font-size:16px;color:#d3dbea}#fp{bottom:auto;top:12px;right:12px}.chap{gap:6px}.chap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.chap button{padding:20px 0}.chap i{margin:0}}
 .go:after{content:none!important}
 </style></head><body>
 
@@ -228,13 +237,14 @@ nav .links{gap:26px}
 <header class="hero" id="top"><div class="wrap"><div class="htext">
   <h1>จัดระบบงานรายวัน<br><em>ให้เจ้าของได้หยุดจริง</em></h1>
   <p>ร้านส่วนใหญ่เดินได้เพราะเจ้าของคุมเองทุกเรื่อง เราเอางานที่ทำซ้ำทุกวันมาทำเป็นระบบ โดยใช้ขั้นตอนเดิมที่ร้านทำอยู่แล้ว ให้โปรแกรมปรับตามธุรกิจ ไม่ใช่ให้ธุรกิจปรับตามโปรแกรม พนักงานไม่ต้องเรียนวิธีใหม่ คุณก็มีเวลาไปทำอย่างอื่น</p>
-  <a class="btn p" href="#contact">นัดประเมินระบบ</a><a class="btn g" href="#score">ประเมินร้านฟรี 1 นาที</a>
+  <div class="acts"><a class="btn p" href="#contact">นัดประเมินระบบ</a><a class="btn g" href="#score">ประเมินร้านฟรี 1 นาที</a></div>
   <div class="fact">ระบบในหน้านี้เราใช้อยู่จริงกับร้านป้าย คลินิก ค่ายฟุตบอล และร้านเสื้อกีฬาของเราเอง</div>
 </div>
-<figure class="film" id="film">
-  <video id="fv" muted loop playsinline preload="metadata" poster="media/hero.jpg?v=3" aria-label="วิดีโอสั้น: วันหยุดแต่งานยังตามมา เริ่มใช้ระบบ DayOps ทุกคนเห็นงานในที่เดียว ออกใบเสนอราคาได้ทันที ดูยอดขายจากมือถือ เจ้าของได้พักจริงๆ"><source src="media/hero3.mp4" type="video/mp4"></video>
+<div class="story"><figure class="film" id="film">
+  <video id="fv" muted loop playsinline preload="metadata" poster="media/wide.jpg" aria-hidden="true"><source src="media/wide1.mp4" type="video/mp4"></video>
+  <div class="caps" id="caps"><div class="cap on"><h2>วันหยุดแต่ไลน์เด้งไม่หยุด</h2><p>ลูกค้าทวงงาน ทีมรอถามราคา ยอดเมื่อวานก็ยังไม่มีใครสรุป ทุกเรื่องต้องรอเจ้าของตอบ</p></div><div class="cap w"><h2>ระบบ DayOps</h2><p>เราไปดูวิธีทำงานจริงของคุณก่อน แล้วทำระบบตามขั้นตอนที่ทีมคุ้นอยู่แล้ว</p></div><div class="cap"><h2>ทำงานไม่ซ้ำซ้อน</h2><p>ทุกคนดูบอร์ดเดียวกัน รู้ว่างานไหนกำลังทำ งานไหนเสร็จ ไม่ต้องจดหลายที่หรือโทรถามกันทีละคน</p></div><div class="cap"><h2>ออกเอกสารเองได้อัตโนมัติ</h2><p>กรอกรายการครั้งเดียว ได้ใบเสนอราคา พอลูกค้าตกลงก็ใช้ข้อมูลเดิมทำใบวางบิลและใบเสร็จต่อได้</p></div><div class="cap w"><h2>เช็คงานได้ทุกที่ทุกเวลา</h2><p>ยอดขาย งานค้าง และงานที่ต้องส่งวันนี้ เปิดดูจากมือถือได้เอง ไม่ต้องรอใครสรุปส่งมา</p></div><div class="cap"><h2>ให้วันหยุด ได้ “หยุด” จริงๆซักที</h2><p>งานประจำวันเดินต่อได้ตามระบบ คุณเข้ามาดูเฉพาะเรื่องที่ต้องตัดสินใจ</p></div></div>
   <button type="button" id="fp" aria-label="หยุดวิดีโอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
-</figure></div></header>
+</figure><div class="chap" id="chap"><button type="button" class=on aria-current=true><i><b></b></i><span>ปัญหาวันนี้</span></button><button type="button"><i><b></b></i><span>ระบบ DayOps</span></button><button type="button"><i><b></b></i><span>ติดตามงาน</span></button><button type="button"><i><b></b></i><span>ออกเอกสาร</span></button><button type="button"><i><b></b></i><span>เช็คงาน</span></button><button type="button"><i><b></b></i><span>ผลที่ได้</span></button></div></div></div></header>
 
 <section id="value"><div class="wrap">
   <h2>สิ่งที่ร้านคุณจะได้</h2>
@@ -365,6 +375,9 @@ nav .links{gap:26px}
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* hero film */
 const fv=$('#fv'),fp=$('#fp');function fs(){const p=fv.paused;fp.setAttribute('aria-label',p?'เล่นวิดีโอ':'หยุดวิดีโอ');fp.querySelector('path').setAttribute('d',p?'M8 5l11 7-11 7z':'M8 5v14M16 5v14')}
+const CT=[0,1,2,3,4,5].map(i=>i*110/24),CE=686/24,cap=$$('#caps .cap'),chb=$$('#chap button');let ci=0;
+function fc(){const t=fv.currentTime;let k=CT.length-1;while(k&&t<CT[k]-.02)k--;const e=CT[k+1]||CE;chb.forEach((x,j)=>x.querySelector('b').style.transform='scaleX('+(j<k?1:j>k?0:Math.min(1,(t-CT[k])/(e-CT[k])))+')');if(k!==ci){ci=k;cap.forEach((x,j)=>x.classList.toggle('on',j===k));chb.forEach((x,j)=>{x.classList.toggle('on',j===k);j===k?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')})}}
+(function fr(){if(!fv.paused)fc();requestAnimationFrame(fr)})();fv.onseeked=fc;chb.forEach((x,j)=>x.onclick=()=>{fv.currentTime=CT[j]+(fv.paused?2.6:.01)});
 fv.onplay=fv.onpause=fs;fp.onclick=()=>fv.paused?fv.play():fv.pause();if(!RM)fv.play().catch(()=>{});fs();
 /* work filter */
 $$('#wchips .chip').forEach(c=>c.onclick=()=>{$$('#wchips .chip').forEach(x=>x.classList.toggle('on',x===c));$$('#work .card').forEach(k=>k.classList.toggle('hide',c.dataset.c!=='all'&&k.dataset.cat!==c.dataset.c))});
