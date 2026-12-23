@@ -216,6 +216,10 @@ nav .links{gap:26px}
 @media(max-width:860px){.vals{grid-template-columns:minmax(0,1fr)!important}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acad{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-color-scheme:dark){.steps{border-color:#FE940A}.go{color:var(--hl)}}
+.film{margin:0;position:relative;justify-self:end;width:100%;max-width:440px;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#EEE6DC}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film button{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(1,31,83,.62);display:grid;place-items:center;cursor:pointer}.film button svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:960px){.film{justify-self:start}}
 </style></head><body>
 
 <nav><div class="wrap"><a class="logo" href="#top" aria-label="DayOps"><picture><source srcset="img/dayops-wordmark-white.png" media="(prefers-color-scheme: dark)"><img src="img/dayops-wordmark.png" alt="DayOps"></picture></a><div class="links"><a href="#value">บริการ</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ขั้นตอน</a><a href="#price">ราคา</a><a href="academy.html">คอร์สเรียน</a></div><a class="nbtn" href="#contact">ติดต่อเรา</a><button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><a href="#value">บริการ</a><a href="#work">ผลงาน</a><a href="#team">ทีมงาน</a><a href="#how">ขั้นตอน</a><a href="#price">ราคา</a><a href="academy.html">คอร์สเรียน</a><a href="#contact">ติดต่อเรา</a></div></nav>
@@ -226,29 +230,10 @@ nav .links{gap:26px}
   <a class="btn p" href="#contact">นัดประเมินระบบ</a><a class="btn g" href="#score">ประเมินร้านฟรี 1 นาที</a>
   <div class="fact">ระบบในหน้านี้เราใช้อยู่จริงกับร้านป้าย คลินิก ค่ายฟุตบอล และร้านเสื้อกีฬาของเราเอง</div>
 </div>
-<div class="sw" id="sw" aria-live="polite">
-  <div class="top"><div>ร้านของคุณ · วันนี้<br><small>ตัวอย่างประกอบ</small></div><span class="stat" id="swStat">เจ้าของต้องอยู่ร้าน</span></div>
-  <div class="stage">
-    <div class="off">
-      <div class="nt"><b>LINE</b>ลูกค้าถามราคา 14 ข้อความ รอเจ้าของตอบ</div>
-      <div class="nt"><b>LINE</b>พนักงาน: "งานนี้ต้องส่งวันไหนครับ"</div>
-      <div class="nt"><b class="r">ค้าง</b>ยอดขายเมื่อวานยังไม่ได้สรุป</div>
-      <div class="nt"><b class="g">สต็อก</b>ของหมดตอนลูกค้ามาซื้อ</div>
-      <div class="nt"><b class="r">ค้าง</b>ใบเสนอราคา 3 ใบ รอเจ้าของทำ</div>
-    </div>
-    <div class="onv">
-      <div class="tl">
-        <div class="tile hl"><small>ยอดขายวันนี้</small><b id="swSale">฿0</b><div class="spark" id="swSpark"></div></div>
-        <div class="tile"><small>งานที่ระบบเตือนทีม</small><b>3 งาน</b><small>ส่ง LINE ให้ทีมแล้ว</small></div>
-        <div class="tile"><small>ใบเสนอราคา</small><b>ทีมออกเอง</b><small>ราคามาตรฐานในระบบ</small></div>
-        <div class="tile"><small>สต็อกใกล้หมด</small><b>2 รายการ</b><small>เตือนก่อนของหมด</small></div>
-      </div>
-      <div class="nt ok"><b>LINE</b>ลูกค้าได้คำตอบเรื่องราคาและคิวจากทีมทันที</div>
-    </div>
-  </div>
-  <div class="own" id="swOwn">ไม่อยู่ร้าน = งานหยุด</div>
-  <button class="pw" id="pw" type="button" aria-pressed="false"><span class="k"><svg viewBox="0 0 24 24"><path d="M7 6.5a8 8 0 1 0 10 0"/><path d="M12 3v8"/></svg></span><span><b id="pwT">Turn Business On</b><small id="pwS">กดเพื่อดูร้านเดียวกันหลังวางระบบ</small></span></button>
-</div></div></header>
+<figure class="film" id="film">
+  <video id="fv" muted loop playsinline preload="metadata" poster="media/hero.jpg" aria-label="วิดีโอสั้น: แจ้งเตือนเด้งในวันหยุด กดปุ่มเปิดระบบ งานเรียงเป็นบอร์ด เอกสารออกเอง ดูยอดจากมือถือ แล้วเจ้าของได้หยุด"><source src="media/hero.mp4" type="video/mp4"></video>
+  <button type="button" id="fp" aria-label="หยุดวิดีโอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</figure></div></header>
 
 <section id="value"><div class="wrap">
   <h2>สิ่งที่ร้านคุณจะได้</h2>
@@ -295,7 +280,7 @@ nav .links{gap:26px}
 
 
 <section id="team"><div class="wrap">
-  <h2>เจ้าของร้าน 3 คน ที่เบื่อการเป็นระบบเอง</h2>
+  <h2>คนทำธุรกิจ 3 คน ที่เบื่อการเป็นระบบเอง</h2>
   <p class="sub">เราทำธุรกิจของตัวเองกันคนละหลายอย่าง เคยเป็นคนที่ปิดมือถือไม่ได้ ไปเที่ยวก็ยังต้องตอบไลน์ลูกค้า เลยเริ่มทำระบบให้ร้านตัวเอง ทุกอย่างที่เสนอให้คุณ เราลองกับเงินตัวเองมาก่อนแล้ว</p>
   <div class="team">
     <div class="mem"><div class="ph"><img src="img/team/new.jpg" alt="นิว" loading="lazy" onerror="this.remove()"><span>น</span></div><div class="mt"><h3>นิว</h3><span class="role">คนสร้างระบบ</span><p>ทำร้านป้ายกับงานติดตั้ง พาเด็กไปเตะบอลที่ญี่ปุ่น และขายเสื้อทีมสั่งผลิต ทุกระบบในหน้านี้นิวทำขึ้นมาใช้กับร้านตัวเองก่อน ใช้ทุกวัน พังเองก็แก้เอง</p></div></div>
@@ -377,14 +362,9 @@ nav .links{gap:26px}
 <footer><div class="wrap" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><picture><source srcset="img/dayops-wordmark-white.png" media="(prefers-color-scheme: dark)"><img src="img/dayops-wordmark.png" alt="DayOps" style="height:22px"></picture>© DayOps · ข้อมูลในระบบตัวอย่างเป็นข้อมูลสมมติ ยกเว้นเว็บไซต์ออกแบบเสื้อฟุตบอลซึ่งเปิดให้บริการจริง · <a href="https://www.facebook.com/dayops.th" target="_blank" rel="noopener" style="color:inherit">Facebook DayOps</a></div></footer>
 <script>
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* hero switch */
-const sw=$('#sw'),sp=$('#swSpark');for(let i=0;i<12;i++)sp.appendChild(document.createElement('i'));
-const H=[30,45,38,60,52,70,48,80,66,90,74,100];let timer,touched=false;
-function count(el,to){const t0=performance.now(),d=RM?1:900;(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent='฿'+Math.round(to*e).toLocaleString('th-TH');if(p<1)requestAnimationFrame(f)})(t0)}
-function set(on){sw.classList.toggle('on',on);$('#pw').setAttribute('aria-pressed',on);$('#swStat').textContent=on?'ร้านเดินเอง':'เจ้าของต้องอยู่ร้าน';$('#swOwn').textContent=on?'เจ้าของ: วันหยุด · ดูตัวเลขจากมือถือได้':'ไม่อยู่ร้าน = งานหยุด';$('#pwT').textContent=on?'Business is On':'Turn Business On';$('#pwS').textContent=on?'กดอีกครั้งเพื่อดูร้านก่อนวางระบบ':'กดเพื่อดูร้านเดียวกันหลังวางระบบ';
- [...sp.children].forEach((b,i)=>setTimeout(()=>b.style.height=on?H[i]+'%':'0',RM?0:i*45));if(on)count($('#swSale'),18450);}
-$('#pw').onclick=()=>{touched=true;clearTimeout(timer);set(!sw.classList.contains('on'))};
-timer=setTimeout(()=>{if(!touched)set(true)},2600);
+/* hero film */
+const fv=$('#fv'),fp=$('#fp');function fs(){const p=fv.paused;fp.setAttribute('aria-label',p?'เล่นวิดีโอ':'หยุดวิดีโอ');fp.querySelector('path').setAttribute('d',p?'M8 5l11 7-11 7z':'M8 5v14M16 5v14')}
+fv.onplay=fv.onpause=fs;fp.onclick=()=>fv.paused?fv.play():fv.pause();if(!RM)fv.play().catch(()=>{});fs();
 /* work filter */
 $$('#wchips .chip').forEach(c=>c.onclick=()=>{$$('#wchips .chip').forEach(x=>x.classList.toggle('on',x===c));$$('#work .card').forEach(k=>k.classList.toggle('hide',c.dataset.c!=='all'&&k.dataset.cat!==c.dataset.c))});
 /* business types (shared) */
