@@ -1,6 +1,6 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Sign Studio Dashboard (ตัวอย่าง)</title>
+<title>แดชบอร์ดการเงิน บริษัท สมมติดี (ตัวอย่าง)</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css?v=5">
 <style>
@@ -34,20 +34,20 @@ for (let y = 2021; y <= 2026; y++) for (let m = 0; m < 12; m++) { if (y === 2026
   M.push({y, m, key: y * 12 + m, rev, gross, exp, net: gross - exp, sup});
 }
 const LAST = M.length - 1;
-const CAT = [["วัสดุและอะคริลิก", .31], ["ค่าแรงช่าง/ติดตั้ง", .24], ["ค่าเช่าและสาธารณูปโภค", .13], ["การตลาดและโฆษณา", .09], ["ขนส่งและน้ำมัน", .08], ["เครื่องมือ/ซ่อมบำรุง", .06], ["ค่าธรรมเนียมและภาษี", .05], ["เบ็ดเตล็ด", .04]];
+const CAT = [["วัสดุและสินค้า", .31], ["ค่าแรงช่าง/ติดตั้ง", .24], ["ค่าเช่าและสาธารณูปโภค", .13], ["การตลาดและโฆษณา", .09], ["ขนส่งและน้ำมัน", .08], ["เครื่องมือ/ซ่อมบำรุง", .06], ["ค่าธรรมเนียมและภาษี", .05], ["เบ็ดเตล็ด", .04]];
 const JOBS = [
-  ["J2612-01", "ร้านกาแฟ ริมคลอง", "ตัวอักษรนูนหน้าร้าน", 46500, 23000, "กำลังผลิต", "16 ธ.ค.", 60],
-  ["J2612-02", "คลินิกฟันตัวอย่าง", "กล่องไฟ 2 ด้าน", 38000, 19000, "รอติดตั้ง", "14 ธ.ค.", 85],
-  ["J2612-03", "ร้านซ่อมรถ ทรัพย์เจริญ", "ป้ายไวนิล + โครงเหล็ก", 12800, 6400, "รอแบบลูกค้าอนุมัติ", "20 ธ.ค.", 15],
-  ["J2612-04", "โรงแรมเล็ก ริมน้ำ", "ป้ายอะคริลิกหน้าล็อบบี้", 29500, 15000, "กำลังผลิต", "18 ธ.ค.", 55],
-  ["J2612-05", "ร้านขายยา สุขใจ", "ป้ายไฟ LED วิ่ง", 21900, 11000, "รอติดตั้ง", "13 ธ.ค.", 90],
-  ["J2612-06", "ฟิตเนส ไฟว์พลัส", "สติกเกอร์กระจก 12 ตร.ม.", 17400, 0, "รอมัดจำ", "22 ธ.ค.", 5],
-  ["J2612-07", "ร้านอาหาร ครัวบ้านสวน", "ป้ายตัวอักษรสแตนเลส", 52000, 26000, "กำลังผลิต", "19 ธ.ค.", 45],
-  ["J2612-08", "โรงเรียนกวดวิชา ท็อปสกอร์", "ป้ายหน้าอาคาร 3 ป้าย", 64000, 32000, "รอแบบลูกค้าอนุมัติ", "27 ธ.ค.", 20],
-  ["J2612-09", "ร้านสะดวกซื้อ ใกล้บ้าน", "ป้ายไฟกล่อง", 18900, 18900, "รอเก็บเงินงวดสุดท้าย", "10 ธ.ค.", 100],
-  ["J2612-10", "ร้านเสริมสวย เมจิก", "ตัวอักษรนูน + ไฟหลัง", 33800, 17000, "กำลังผลิต", "21 ธ.ค.", 40]
+  ["J2612-01", "ร้านกาแฟ ริมคลอง", "เคาน์เตอร์หน้าร้าน", 46500, 23000, "กำลังผลิต", "16 ธ.ค.", 60],
+  ["J2612-02", "คลินิกฟันตัวอย่าง", "ชั้นวาง 2 ด้าน", 38000, 19000, "รอติดตั้ง", "14 ธ.ค.", 85],
+  ["J2612-03", "ร้านซ่อมรถ ทรัพย์เจริญ", "ชั้นเก็บอะไหล่ + โครงเหล็ก", 12800, 6400, "รอแบบลูกค้าอนุมัติ", "20 ธ.ค.", 15],
+  ["J2612-04", "โรงแรมเล็ก ริมน้ำ", "โต๊ะและโซฟาล็อบบี้", 29500, 15000, "กำลังผลิต", "18 ธ.ค.", 55],
+  ["J2612-05", "ร้านขายยา สุขใจ", "ตู้ยากระจก", 21900, 11000, "รอติดตั้ง", "13 ธ.ค.", 90],
+  ["J2612-06", "ฟิตเนส ไฟว์พลัส", "ตู้ล็อกเกอร์ 12 ช่อง", 17400, 0, "รอมัดจำ", "22 ธ.ค.", 5],
+  ["J2612-07", "ร้านอาหาร ครัวบ้านสวน", "ครัวสแตนเลส", 52000, 26000, "กำลังผลิต", "19 ธ.ค.", 45],
+  ["J2612-08", "โรงเรียนกวดวิชา ท็อปสกอร์", "โต๊ะเรียน 3 ห้อง", 64000, 32000, "รอแบบลูกค้าอนุมัติ", "27 ธ.ค.", 20],
+  ["J2612-09", "ร้านสะดวกซื้อ ใกล้บ้าน", "ชั้นวางสินค้า", 18900, 18900, "รอเก็บเงินงวดสุดท้าย", "10 ธ.ค.", 100],
+  ["J2612-10", "ร้านเสริมสวย เมจิก", "เคาน์เตอร์ + ชั้นหลัง", 33800, 17000, "กำลังผลิต", "21 ธ.ค.", 40]
 ];
-const SUP = [["ร้านป้ายสยาม", "พับงานอะคริลิก", 42000, 14500], ["เอเจนซี่ ครีเอทีฟวัน", "ตัดเลเซอร์ตัวอักษร", 38400, 12100], ["ร้านป้ายภาคเหนือ", "กล่องไฟ 6 ชุด", 56700, 17800], ["สตูดิโอออกแบบ แพลน", "ตัวอักษรนูนสแตนเลส", 29800, 9300], ["ร้านป้ายใต้", "ป้ายไวนิลพับ", 18200, 5400]];
+const SUP = [["ร้านเฟอร์ฯ ตัวอย่าง 1", "โครงชั้นวาง", 42000, 14500], ["เอเจนซี่ ครีเอทีฟวัน", "ตัดไม้ตามแบบ", 38400, 12100], ["ร้านเฟอร์ฯ ตัวอย่าง 2", "ตู้โชว์ 6 ชุด", 56700, 17800], ["สตูดิโอออกแบบ แพลน", "ขาโต๊ะสแตนเลส", 29800, 9300], ["ร้านเฟอร์ฯ ตัวอย่าง 3", "โต๊ะพับ", 18200, 5400]];
 const fixCost = 12000, TAX = .10, CO = .05;
 
 /* ---------- state ---------- */
@@ -64,7 +64,7 @@ const sgn = n => (n < 0 ? "-" : "") + baht(Math.abs(n));
 function ma24() { return M.map((_, i) => { const a = M.slice(Math.max(0, i - 23), i + 1); return Math.round(sum(a, x => x.net) / a.length); }); }
 
 Dash.init({
-  theme: "wine", logo: "S", brand: "Sign Studio", title: "Sign Studio Dashboard",
+  theme: "wine", logo: "S", brand: "บริษัท สมมติดี จำกัด", title: "แดชบอร์ดการเงิน",
   desc: "รายรับ กำไร รายจ่าย ตั้งแต่ปี 2564 · งานที่กำลังทำ · งานรับจ้างผลิตให้ร้านอื่น",
   tabs: [{id: "ov", label: "ภาพรวม", icon: "home"}, {id: "jb", label: "งานปัจจุบัน", icon: "list"}, {id: "sp", label: "งานซัพ", icon: "tag"}, {id: "ex", label: "รายจ่าย", icon: "wallet"}],
   render(tab, el) {
@@ -98,7 +98,7 @@ Dash.init({
     if (tab === "sp") {
       const sv = sum(s, x => x.sup);
       h += `<div class="grid g3"><div class="glass kpi card k1"><small>รายรับงานซัพ ช่วงที่เลือก</small><div class="num">${baht(sv)}</div></div><div class="glass kpi card k2"><small>สัดส่วนต่อรายรับรวม</small><div class="num">${rev ? (sv / rev * 100).toFixed(0) : 0}%</div></div><div class="glass kpi card"><small>ลูกค้าซัพที่ active</small><div class="num">${SUP.length} ร้าน</div></div></div>
-      <div class="grid g12"><div class="glass card"><h3>รายรับงานซัพรายเดือน</h3><canvas id="cs" height="130"></canvas></div><div class="glass card"><h3>ลูกค้าซัพล่าสุด</h3><table><tr><th>ร้าน</th><th>งาน</th><th class="r">ยอด</th><th class="r">กำไร</th></tr>${SUP.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${fmt(r[2])}</td><td class="r">${fmt(r[3])}</td></tr>`).join("")}</table><p class="note">งานซัพ = รับจ้างผลิตให้ร้านป้ายอื่น แยกดูเพื่อไม่ปนกับงานลูกค้าตรง</p></div></div>`;
+      <div class="grid g12"><div class="glass card"><h3>รายรับงานซัพรายเดือน</h3><canvas id="cs" height="130"></canvas></div><div class="glass card"><h3>ลูกค้าซัพล่าสุด</h3><table><tr><th>ร้าน</th><th>งาน</th><th class="r">ยอด</th><th class="r">กำไร</th></tr>${SUP.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${fmt(r[2])}</td><td class="r">${fmt(r[3])}</td></tr>`).join("")}</table><p class="note">งานซัพ = รับจ้างผลิตให้ร้านอื่น แยกดูเพื่อไม่ปนกับงานลูกค้าตรง</p></div></div>`;
     }
     if (tab === "ex") {
       h += `<div class="grid g3"><div class="glass kpi card k3"><small>รายจ่ายรวม</small><div class="num">${baht(ex)}</div></div><div class="glass kpi card"><small>เฉลี่ยต่อเดือน</small><div class="num">${baht(ex / s.length)}</div></div><div class="glass kpi card"><small>หมวดที่ใช้มากสุด</small><div class="num" style="font-size:22px">${CAT[0][0]}</div></div></div>
@@ -119,7 +119,7 @@ Dash.init({
         {label: "กำไรสุทธิ", data: s.map(x => x.net), borderColor: "#111", backgroundColor: "#111", tension: .3, pointRadius: 2, borderWidth: 3},
         {label: "เฉลี่ย 24 เดือน", data: ma, borderColor: "#999", borderDash: [6, 5], pointRadius: 0, borderWidth: 2}]},
         options: {interaction: {mode: "index", intersect: false}, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => c.dataset.label + ": " + baht(c.parsed.y)}}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});
-      const tp = ["ป้ายไฟ LED / กล่องไฟ", "ตัวอักษรนูน", "ป้ายอะคริลิก", "ไวนิลและสติกเกอร์", "อื่นๆ"], fr = [.34, .27, .18, .14, .07];
+      const tp = ["เคาน์เตอร์และตู้โชว์", "ชั้นวางสินค้า", "โต๊ะและเก้าอี้", "อุปกรณ์เสริม", "อื่นๆ"], fr = [.34, .27, .18, .14, .07];
       Dash.chart($("#cd"), {type: "doughnut", data: {labels: tp, datasets: [{data: fr.map(f => Math.round(rev * f)), backgroundColor: ["#7A1D34", "#C4566F", "#8E8E9E", "#C49A6C", "#d9d2c8"], borderWidth: 0}]}, options: {plugins: {legend: {position: "bottom"}}}});
     }
     if (tab === "sp") Dash.chart($("#cs"), {type: "bar", data: {labels: lb, datasets: [{data: s.map(x => x.sup), backgroundColor: "#7A1D34", borderRadius: 5}]}, options: {plugins: {legend: {display: false}}, scales: {y: {ticks: {callback: v => v / 1000 + "k"}}}}});

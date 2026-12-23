@@ -73,31 +73,31 @@ function bahtText(n) { n = Math.round(n * 100) / 100; const D = ["", "หนึ�
   const [b, st] = n.toFixed(2).split("."); return words(b) + "บาท" + (+st ? words(st) + "สตางค์" : "ถ้วน"); }
 
 /* ---------- ข้อมูลสมมติ ---------- */
-const CO = {name: "บริษัท ไซน์สตูดิโอ จำกัด (ตัวอย่าง)", addr: "99/9 ถนนตัวอย่าง แขวงสมมติ เขตทดลอง กรุงเทพฯ 10000", tax: "0-0000-00000-00-0 (สำนักงานใหญ่)", tel: "02-000-0000"};
+const CO = {name: "บริษัท สมมติดี จำกัด", addr: "99/9 ถนนตัวอย่าง แขวงสมมติ เขตทดลอง กรุงเทพฯ 10000", tax: "0-0000-00000-00-0 (สำนักงานใหญ่)", tel: "02-000-0000"};
 const BOOK = [
   {id: "c1", kind: "ลูกค้า", name: "บริษัท กรีนแพ็ค จำกัด", addr: "12 ถนนสมมติ แขวงตัวอย่าง กรุงเทพฯ", tax: "0-0000-00000-01-1", branch: "สำนักงานใหญ่", contact: "คุณมาลี 08x-xxx-1201", credit: 30, juristic: true},
   {id: "c2", kind: "ลูกค้า", name: "ร้านกาแฟบ้านสวน", addr: "45 ซอยสมมติ นนทบุรี", tax: "", branch: "", contact: "คุณต้น 08x-xxx-4410", credit: 0, juristic: false},
   {id: "c3", kind: "ลูกค้า", name: "คลินิกฟันยิ้มใส", addr: "88 อาคารตัวอย่าง ชั้น 2 กรุงเทพฯ", tax: "0-0000-00000-03-3", branch: "สาขา 00001", contact: "คุณแพร 08x-xxx-3310", credit: 15, juristic: true},
   {id: "c4", kind: "ลูกค้า", name: "บจก. ไทยเทคโซลูชั่น", addr: "200 อาคารสมมติ ชั้น 9 กรุงเทพฯ", tax: "0-0000-00000-04-4", branch: "สำนักงานใหญ่", contact: "ฝ่ายจัดซื้อ 02-000-0004", credit: 30, juristic: true},
-  {id: "v1", kind: "ผู้จำหน่าย", name: "ร้านอะคริลิกตัดเลเซอร์ (สมมติ)", addr: "5 ถนนตัวอย่าง สมุทรปราการ", tax: "0-0000-00000-11-1", branch: "สำนักงานใหญ่", contact: "08x-xxx-5501", credit: 30, juristic: true},
+  {id: "v1", kind: "ผู้จำหน่าย", name: "บริษัท โรงงานตัวอย่าง จำกัด", addr: "5 ถนนตัวอย่าง สมุทรปราการ", tax: "0-0000-00000-11-1", branch: "สำนักงานใหญ่", contact: "08x-xxx-5501", credit: 30, juristic: true},
   {id: "v2", kind: "ผู้จำหน่าย", name: "ช่างติดตั้ง ทีมสมชาย (บุคคล)", addr: "นนทบุรี", tax: "x-xxxx-xxxxx-xx-x", branch: "", contact: "08x-xxx-7702", credit: 0, juristic: false}];
-const PRODUCTS = [["ป้ายตัวอักษรอะคริลิก ไม่มีไฟ", "ตร.ม.", 9500], ["ป้ายตัวอักษรไฟ LED", "ตร.ม.", 18500], ["กล่องไฟ หน้าอะคริลิก", "ตร.ม.", 7800], ["สติกเกอร์ตัดคอม ติดกระจก", "ตร.ม.", 650], ["ไวนิลพิมพ์อิงค์เจ็ท พร้อมตาไก่", "ตร.ม.", 280], ["ค่าติดตั้งในเมือง", "งาน", 3500], ["ค่าออกแบบ", "งาน", 1500]];
+const PRODUCTS = [["ชั้นวางสินค้า 4 ชั้น", "ชุด", 3800], ["ชุดเคาน์เตอร์ต้อนรับ", "ชุด", 40700], ["โต๊ะบาร์ไม้", "ตัว", 2808], ["เก้าอี้สตูล", "ตัว", 325], ["กล่องเก็บของ", "ใบ", 280], ["ค่าติดตั้งในเมือง", "งาน", 3500], ["ค่าออกแบบ", "งาน", 1500]];
 const TYPES = {QT: ["ใบเสนอราคา", "Quotation"], IV: ["ใบวางบิล / ใบแจ้งหนี้", "Invoice"], RC: ["ใบกำกับภาษี / ใบเสร็จรับเงิน", "Tax Invoice / Receipt"], PO: ["ใบสั่งซื้อ", "Purchase Order"]};
 const PFX = {QT: "QT", IV: "IV", RC: "RE", PO: "PO"};
 let seq = {QT: 46, IV: 31, RC: 27, PO: 18};
 const mk = (type, no, date, pid, title, items, status, o = {}) => ({id: type + no, type, no: PFX[type] + "2612-" + String(no).padStart(3, "0"), date, pid, title, items, status, vat: true, wht: 0, deposit: 0, note: "", warranty: "รับประกันชิ้นงาน 1 ปี (ไม่รวมความเสียหายจากภัยธรรมชาติ)", ...o});
 const DOCS = [
-  mk("QT", 45, "2026-12-12", "c1", "ป้ายชื่อบริษัทหน้าอาคาร", [["ป้ายตัวอักษรอะคริลิก ไม่มีไฟ ขนาด 350x45 ซม.", 1.6, "ตร.ม.", 9500], ["ค่าติดตั้งในเมือง", 1, "งาน", 3500]], "sent"),
-  mk("QT", 44, "2026-12-10", "c2", "กล่องไฟหน้าร้าน + สติกเกอร์กระจก", [["กล่องไฟ หน้าอะคริลิก 120x60 ซม.", 0.72, "ตร.ม.", 7800], ["สติกเกอร์ตัดคอม ติดกระจก", 2.5, "ตร.ม.", 650], ["ค่าออกแบบ", 1, "งาน", 1500]], "paid", {vat: false}),
-  mk("QT", 43, "2026-12-08", "c3", "ป้ายไฟ LED หน้าคลินิก", [["ป้ายตัวอักษรไฟ LED", 2.2, "ตร.ม.", 18500], ["ค่าติดตั้งในเมือง", 1, "งาน", 3500]], "draft"),
-  mk("QT", 42, "2026-12-03", "c4", "ป้ายห้องประชุม 6 ห้อง", [["ป้ายอะคริลิกห้องประชุม 30x10 ซม.", 6, "ชิ้น", 850]], "cx"),
-  mk("IV", 30, "2026-12-11", "c1", "ป้ายชื่อบริษัทหน้าอาคาร · งวดมัดจำ 50%", [["ค่ามัดจำงานป้ายตามใบเสนอราคา QT2612-045 (50%)", 1, "งวด", 9350]], "sent", {wht: 3, ref: "QT2612-045"}),
-  mk("IV", 29, "2026-12-05", "c4", "ป้ายบอกทางในอาคาร", [["ป้ายบอกทางอะคริลิก", 12, "ชิ้น", 1200]], "paid", {wht: 3}),
-  mk("RC", 26, "2026-12-11", "c2", "กล่องไฟหน้าร้าน + สติกเกอร์กระจก", [["กล่องไฟ หน้าอะคริลิก 120x60 ซม.", 0.72, "ตร.ม.", 7800], ["สติกเกอร์ตัดคอม ติดกระจก", 2.5, "ตร.ม.", 650], ["ค่าออกแบบ", 1, "งาน", 1500]], "paid", {vat: false, ref: "QT2612-044"}),
-  mk("RC", 25, "2026-12-06", "c4", "ป้ายบอกทางในอาคาร", [["ป้ายบอกทางอะคริลิก", 12, "ชิ้น", 1200]], "paid", {wht: 3, ref: "IV2612-029"}),
-  mk("PO", 17, "2026-12-09", "v1", "ตัดอะคริลิก งานกรีนแพ็ค", [["ตัดเลเซอร์อะคริลิก 5 มม. ตามแบบ", 1, "งาน", 6400]], "sent", {payable: true, paidAmt: 0}),
-  mk("PO", 16, "2026-12-04", "v2", "ค่าแรงติดตั้ง งานไทยเทค", [["ค่าแรงติดตั้งป้าย 12 จุด", 1, "งาน", 4000]], "paid", {vat: false, wht: 3, payable: true, paidAmt: 4000})];
-const PURCH = [["2026-12-09", "ร้านอะคริลิกตัดเลเซอร์ (สมมติ)", "TX-88123", 5981.31, 418.69], ["2026-12-02", "ร้านวัสดุตัวอย่าง จำกัด", "INV-2231", 3500, 245]];
+  mk("QT", 45, "2026-12-12", "c1", "ชั้นวางสินค้าคลังใหม่", [["ชั้นวางสินค้า 4 ชั้น 120x200 ซม.", 4, "ชุด", 3800], ["ค่าติดตั้งในเมือง", 1, "งาน", 3500]], "sent"),
+  mk("QT", 44, "2026-12-10", "c2", "โต๊ะบาร์ + เก้าอี้สตูล", [["โต๊ะบาร์ไม้ 120x60 ซม.", 2, "ตัว", 2808], ["เก้าอี้สตูล", 5, "ตัว", 325], ["ค่าออกแบบ", 1, "งาน", 1500]], "paid", {vat: false}),
+  mk("QT", 43, "2026-12-08", "c3", "เคาน์เตอร์ต้อนรับคลินิก", [["ชุดเคาน์เตอร์ต้อนรับ", 1, "ชุด", 40700], ["ค่าติดตั้งในเมือง", 1, "งาน", 3500]], "draft"),
+  mk("QT", 42, "2026-12-03", "c4", "เก้าอี้ประชุม 6 ตัว", [["เก้าอี้ประชุม", 6, "ชิ้น", 850]], "cx"),
+  mk("IV", 30, "2026-12-11", "c1", "ชั้นวางสินค้าคลังใหม่ · งวดมัดจำ 50%", [["ค่ามัดจำตามใบเสนอราคา QT2612-045 (50%)", 1, "งวด", 9350]], "sent", {wht: 3, ref: "QT2612-045"}),
+  mk("IV", 29, "2026-12-05", "c4", "ตู้เอกสาร 12 ใบ", [["ตู้เอกสารเหล็ก", 12, "ชิ้น", 1200]], "paid", {wht: 3}),
+  mk("RC", 26, "2026-12-11", "c2", "โต๊ะบาร์ + เก้าอี้สตูล", [["โต๊ะบาร์ไม้ 120x60 ซม.", 2, "ตัว", 2808], ["เก้าอี้สตูล", 5, "ตัว", 325], ["ค่าออกแบบ", 1, "งาน", 1500]], "paid", {vat: false, ref: "QT2612-044"}),
+  mk("RC", 25, "2026-12-06", "c4", "ตู้เอกสาร 12 ใบ", [["ตู้เอกสารเหล็ก", 12, "ชิ้น", 1200]], "paid", {wht: 3, ref: "IV2612-029"}),
+  mk("PO", 17, "2026-12-09", "v1", "โครงชั้นวาง งานกรีนแพ็ค", [["ผลิตโครงเหล็กชั้นวาง ตามแบบ", 1, "งาน", 6400]], "sent", {payable: true, paidAmt: 0}),
+  mk("PO", 16, "2026-12-04", "v2", "ค่าแรงติดตั้ง งานไทยเทค", [["ค่าแรงประกอบและติดตั้ง 12 ใบ", 1, "งาน", 4000]], "paid", {vat: false, wht: 3, payable: true, paidAmt: 4000})];
+const PURCH = [["2026-12-09", "บริษัท โรงงานตัวอย่าง จำกัด", "TX-88123", 5981.31, 418.69], ["2026-12-02", "ร้านวัสดุตัวอย่าง จำกัด", "INV-2231", 3500, 245]];
 const WHT_IN = [["2026-12-07", "บจก. ไทยเทคโซลูชั่น", 13440, 403.2]];
 
 /* ---------- คำนวณ ---------- */
@@ -152,14 +152,14 @@ function render() { menu(); $("#editor").hidden = !editing; $("#list").hidden = 
 document.addEventListener("click", e => { if (!e.target.closest(".dd")) $$(".menu").forEach(m => m.remove()); });
 
 function paper(d) { const T = TYPES[d.type], p = party(d.pid), t = totals(d), isQT = d.type === "QT", due = addDays(d.date, isQT ? 30 : (p.credit || 0));
-  return `<div class="paper"><div class="ph"><div class="co"><div class="lg">SS</div><div><b style="font-size:12.5px">${CO.name}</b><br><small>${CO.addr}<br>เลขประจำตัวผู้เสียภาษี ${CO.tax} · โทร ${CO.tel}</small></div></div><div><h2>${T[0]}</h2><div style="text-align:right;color:#666">${T[1]}<br>ต้นฉบับ</div></div></div>
+  return `<div class="paper"><div class="ph"><div class="co"><div class="lg">SD</div><div><b style="font-size:12.5px">${CO.name}</b><br><small>${CO.addr}<br>เลขประจำตัวผู้เสียภาษี ${CO.tax} · โทร ${CO.tel}</small></div></div><div><h2>${T[0]}</h2><div style="text-align:right;color:#666">${T[1]}<br>ต้นฉบับ</div></div></div>
   <div class="meta"><div class="box"><small>${d.type === "PO" ? "ผู้จำหน่าย" : "ลูกค้า"}</small><br><b>${esc(p.name)}</b><br>${esc(p.addr)}${p.tax ? `<br>เลขผู้เสียภาษี ${esc(p.tax)} ${esc(p.branch)}` : ""}<br><small>ติดต่อ ${esc(p.contact)}</small></div>
   <div class="box">เลขที่ <b>${d.no}</b><br>วันที่ ${thD(d.date)}<br>${isQT ? "ยืนราคาถึง" : "ครบกำหนด"} ${thD(due)}${d.ref ? `<br>อ้างอิง ${d.ref}` : ""}<br>ชื่องาน ${esc(d.title || "-")}</div></div>
   <table><tr><th style="width:6%">#</th><th>รายละเอียด</th><th style="width:11%;text-align:right">จำนวน</th><th style="width:9%">หน่วย</th><th style="width:16%;text-align:right">ราคา/หน่วย</th><th style="width:17%;text-align:right">จำนวนเงิน</th></tr>${d.items.map((i, k) => `<tr><td>${k + 1}</td><td>${esc(i[0])}</td><td style="text-align:right">${(+i[1]).toLocaleString("th-TH")}</td><td>${esc(i[2])}</td><td style="text-align:right">${fmt(i[3])}</td><td style="text-align:right">${fmt(i[1] * i[3])}</td></tr>`).join("")}</table>
   <div class="tot"><div><span>รวมเป็นเงิน</span><span>${fmt(t.sub)}</span></div>${d.vat ? `<div><span>ภาษีมูลค่าเพิ่ม 7%</span><span>${fmt(t.vat)}</span></div>` : ""}<div class="g"><span>จำนวนเงินทั้งสิ้น</span><span>${fmt(t.grand)}</span></div>${d.wht ? `<div><span>หัก ณ ที่จ่าย ${d.wht}%</span><span>-${fmt(t.wht)}</span></div>` : ""}${t.dep ? `<div><span>หักมัดจำ</span><span>-${fmt(t.dep)}</span></div>` : ""}${d.wht || t.dep ? `<div class="g"><span>ยอดชำระ</span><span>${fmt(t.net)}</span></div>` : ""}</div>
   <div class="words">(${bahtText(t.grand)})</div>
   <div class="note"><b>หมายเหตุ</b> ${esc(d.note || (isQT ? "มัดจำ 50% เมื่อยืนยันงาน ส่วนที่เหลือชำระเมื่อติดตั้งเสร็จ" : "โอนเข้าบัญชี ธนาคารตัวอย่าง เลขที่ xxx-x-xxxxx-x"))}${isQT && d.warranty ? "<br>" + esc(d.warranty) : ""}</div>
-  <div class="sig"><div>${d.type === "PO" ? "ผู้รับใบสั่งซื้อ" : "ผู้รับเอกสาร / อนุมัติ"}<br><small>วันที่ ........................</small></div><div><span style="font-family:cursive;font-size:16px;color:var(--a1)">S. Studio</span><br>ผู้มีอำนาจลงนาม<br><small>${thD(d.date)}</small></div></div></div>`; }
+  <div class="sig"><div>${d.type === "PO" ? "ผู้รับใบสั่งซื้อ" : "ผู้รับเอกสาร / อนุมัติ"}<br><small>วันที่ ........................</small></div><div><span style="font-family:cursive;font-size:16px;color:var(--a1)">Sommutdee</span><br>ผู้มีอำนาจลงนาม<br><small>${thD(d.date)}</small></div></div></div>`; }
 
 function renderEditor() { const d = editing, T = TYPES[d.type];
   $("#title").innerHTML = (d._isNew ? "สร้าง" : "") + T[0] + ' <span class="demo">DEMO</span>'; $("#sub").textContent = d.no; $("#headBtn").innerHTML = "";
